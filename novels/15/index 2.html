@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+    <title>Elissa - Visual Haggard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="csrf-param" content="authenticity_token">
+<meta name="csrf-token" content="s4ArwIwdweXX9mNqBY1sibiwRudumnKzsyeD-G7_pxjF8fjWGsMw5yzdu2ytOBXMRFNdTnjficnuCtJdQdC_NQ">
+    <meta name="csp-nonce" content="IoxJkOr5/r8HNL8JY1ucCQ==">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260402c">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20260402c">
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico?v=20260402c">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260402c">
+
+    <script nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+//<![CDATA[
+
+      (function() {
+        var storageKey = "visual-haggard-theme";
+
+        try {
+          var theme = window.localStorage.getItem(storageKey);
+
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.dataset.theme = theme;
+          }
+        } catch (_error) {}
+      })();
+
+//]]>
+</script>
+    <link rel="stylesheet" href="/assets/application-a56296e9c72f980b55585f531833f1842cf0550180d117ec50b10d023f89f389.css" data-turbo-track="reload">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" data-turbo-track="reload">
+    
+    <script type="importmap" data-turbo-track="reload" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">{
+  "imports": {
+    "application": "/assets/application-37f365cbecf1fa2810a8303f4b6571676fa1f9c56c248528bc14ddb857531b95.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-3e48f1801baf343469811ff2c47889596fb8b7eb6d8fa63c4d81d0b94dc8c16d.js",
+    "@hotwired/stimulus": "/assets/stimulus.min-dd364f16ec9504dfb72672295637a1c8838773b01c0b441bd41008124c407894.js",
+    "@hotwired/stimulus-loading": "/assets/stimulus-loading-3576ce92b149ad5d6959438c6f291e2426c86df3b874c525b30faad51b0d96b3.js",
+    "photoswipe": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js",
+    "photoswipe-lightbox": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js",
+    "controllers/application": "/assets/controllers/application-368d98631bccbf2349e0d4f8269afb3fe9625118341966de054759d96ea86c7e.js",
+    "controllers/back_to_top_controller": "/assets/controllers/back_to_top_controller-54a63a568a82188829e53e95b4da358057ad5b31544160b725e01b97b31d41da.js",
+    "controllers/hello_controller": "/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js",
+    "controllers/illustration_compare_controller": "/assets/controllers/illustration_compare_controller-44f4983c69362c0dfd9ce5ee15840a55410dcdea6394cdc5462b579b6d8ec39a.js",
+    "controllers": "/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js",
+    "controllers/mobile_nav_controller": "/assets/controllers/mobile_nav_controller-6283204ad4067b92e81189423ed69d66bc90e26374e7e699d7c20c3ba8ebf531.js",
+    "controllers/motion_toggle_controller": "/assets/controllers/motion_toggle_controller-dcdea2f165e09b308896d8c887319fd0347b0356d437c681bffb7040809199a8.js",
+    "controllers/pagefind_search_controller": "/assets/controllers/pagefind_search_controller-eedbc98a563f32d792d737104480c42b811fe6741686c0e9b1071e0b54127b1f.js",
+    "controllers/photoswipe_controller": "/assets/controllers/photoswipe_controller-771eb75a1bc1429c9f4662e8890165aa518d98430bdd3bdf49b59834842bfd93.js",
+    "controllers/reels_controller": "/assets/controllers/reels_controller-756e9d6296a29b2db86a25967f8d228bc82b59be6f1b5b2e34e2f98eaadd01db.js",
+    "controllers/rotator_controller": "/assets/controllers/rotator_controller-7da4e4dfd3e338f8c56b42167d90300923a84156ffe52b531c7cbf379116c7d1.js",
+    "controllers/theme_toggle_controller": "/assets/controllers/theme_toggle_controller-134bc6f53bda6dac67e5f1e5155641f189593413d6f7aed000abc6cbc7f7314f.js",
+    "controllers/timeline_scroller_controller": "/assets/controllers/timeline_scroller_controller-4421edcffc1f2bc024aa5adfd9b8936825663d098fec0e13f2199d007abfd6c9.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-37f365cbecf1fa2810a8303f4b6571676fa1f9c56c248528bc14ddb857531b95.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/turbo.min-3e48f1801baf343469811ff2c47889596fb8b7eb6d8fa63c4d81d0b94dc8c16d.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/stimulus.min-dd364f16ec9504dfb72672295637a1c8838773b01c0b441bd41008124c407894.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/stimulus-loading-3576ce92b149ad5d6959438c6f291e2426c86df3b874c525b30faad51b0d96b3.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/application-368d98631bccbf2349e0d4f8269afb3fe9625118341966de054759d96ea86c7e.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/back_to_top_controller-54a63a568a82188829e53e95b4da358057ad5b31544160b725e01b97b31d41da.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/illustration_compare_controller-44f4983c69362c0dfd9ce5ee15840a55410dcdea6394cdc5462b579b6d8ec39a.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/mobile_nav_controller-6283204ad4067b92e81189423ed69d66bc90e26374e7e699d7c20c3ba8ebf531.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/motion_toggle_controller-dcdea2f165e09b308896d8c887319fd0347b0356d437c681bffb7040809199a8.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/pagefind_search_controller-eedbc98a563f32d792d737104480c42b811fe6741686c0e9b1071e0b54127b1f.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/photoswipe_controller-771eb75a1bc1429c9f4662e8890165aa518d98430bdd3bdf49b59834842bfd93.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/reels_controller-756e9d6296a29b2db86a25967f8d228bc82b59be6f1b5b2e34e2f98eaadd01db.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/rotator_controller-7da4e4dfd3e338f8c56b42167d90300923a84156ffe52b531c7cbf379116c7d1.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/theme_toggle_controller-134bc6f53bda6dac67e5f1e5155641f189593413d6f7aed000abc6cbc7f7314f.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<link rel="modulepreload" href="/assets/controllers/timeline_scroller_controller-4421edcffc1f2bc024aa5adfd9b8936825663d098fec0e13f2199d007abfd6c9.js" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">
+<script type="module" nonce="IoxJkOr5/r8HNL8JY1ucCQ==">import "application"</script>
+  </head>
+
+  <body class="novels-show">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header-shell">
+        <div class="site-header-panel" data-controller="mobile-nav" data-action="click@window->mobile-nav#closeOnOutside keydown.esc@window->mobile-nav#close resize@window->mobile-nav#syncForViewport">
+          <a class="site-brand" aria-label="Visual Haggard home" href="/">
+            <span class="site-brand-name">Visual Haggard</span>
+</a>
+          <div class="site-header-tools">
+            <button type="button" class="site-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode" data-controller="theme-toggle" data-action="theme-toggle#toggle">
+              <span class="sr-only">Toggle light and dark mode</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3V2"></path>
+                <path d="M17.66 6.34L18.36 5.64"></path>
+                <path d="M20 12H21"></path>
+                <path d="M17.66 17.66L18.36 18.36"></path>
+                <path d="M6.34 17.66L5.64 18.36"></path>
+                <path d="M3 12H2"></path>
+                <path d="M6.34 6.34L5.64 5.64"></path>
+                <path d="M8.35 14.85C7.48 14.08 7 13.02 7 11.83C7 9.16 9.16 7 11.83 7C14.5 7 16.66 9.16 16.66 11.83C16.66 13.02 16.18 14.08 15.31 14.85C14.61 15.46 14.15 16.28 14 17.17H9.66C9.51 16.28 9.05 15.46 8.35 14.85Z"></path>
+                <path d="M9.5 20H14.16"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="site-menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-header-controls" data-mobile-nav-target="button" data-action="mobile-nav#toggle">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="site-menu-toggle-lines" aria-hidden="true">
+                <span class="site-menu-toggle-line"></span>
+                <span class="site-menu-toggle-line"></span>
+                <span class="site-menu-toggle-line"></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="site-header-controls" id="site-header-controls" data-mobile-nav-target="panel">
+            <nav class="site-nav" aria-label="Primary">
+              <ul>
+                <li><a href="/novels">Novels</a></li>
+                <li><a href="/illustrators">Illustrators</a></li>
+                <li><a href="/biography">Biography</a></li>
+                <li><a href="/editors_statement">Editor's Statement</a></li>
+              </ul>
+            </nav>
+
+            <form class="site-search" data-turbo="false" action="/search" accept-charset="UTF-8" method="get">
+              <label class="sr-only" for="search">Search the archive</label>
+              <input class="site-search-field" id="search" placeholder="Search the archive" aria-label="Search the archive" type="search" name="search">
+              <input type="submit" name="commit" value="Search" class="site-search-submit" data-disable-with="Search">
+</form>          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content" tabindex="-1">
+      
+<div class="novel-page" data-pagefind-body="" data-controller="back-to-top" data-back-to-top-minimum-items-value="12" data-back-to-top-row-threshold-value="4" data-back-to-top-scroll-threshold-value="720">
+  <div class="pagefind-record-data sr-only"><span class="sr-only" data-pagefind-filter="record_type">novel</span><span class="sr-only" data-pagefind-meta="record_type">novel</span><span class="sr-only" data-pagefind-meta="title">Elissa</span><span class="sr-only" data-pagefind-meta="novel_name">Elissa</span><span class="sr-only" data-pagefind-meta="work_type">novel</span><span class="sr-only" data-pagefind-meta="record_label">Novel</span><span class="sr-only" data-pagefind-meta="image">https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/12/original/iHave243Cover.jpg?1530192407</span><span class="sr-only" data-pagefind-meta="summary">Elissa is a lost world romance inspired by the archaeological site of Great Zimbabwe, which documents the fall of an African civilization owing to its corrupt religion. Elissa was serialized in The Long Bow between Fe...</span><span class="sr-only" data-pagefind-meta="summary_html">&lt;em&gt;Elissa&lt;/em&gt; is a lost world romance inspired by the archaeological site of Great Zimbabwe, which documents the fall of an African civilization owing to its corrupt religion. &lt;em&gt;Elissa&lt;/em&gt; was serialized in &lt;em&gt;The Long Bow&lt;/em&gt; betweenF. H.....</span><span class="sr-only">Elissa is a lost world romance inspired by the archaeological site of Great Zimbabwe, which documents the fall of an African civilization owing to its corrupt religion. Elissa was serialized in The Long Bow between February and June 1898 in a run that included illustrations by F. H. Townsend. James Thorpe, director of the Huntington Library from 1966-1983, wrote of this serialization in English Illustration: The Nineties (1975): The Longbow deserves mention if only for the opportunity it afforded to F. H. Townsend to make some of his finest pen-illustrations for Rider Haggard' s story Elissa. Dignified, well drawn and distinguished, these were among the best work he ever did in this medium. Started on 2 February 1898, with a strong cover-design by Townsend, the paper expired on 16 November of the same year; and when the Haggard-Townsend collaboration finished on 8 June the paper showed very little reason for continuing longer (122). Elissa was frequently published with additional novellas by Haggard, including Black Heart and White Heart and The Wizard. After its initial serialization in The Longbow, Elissa appears in the Longmans, Green, London, book entitled Black Heart and White Heart and Other Stories, published on 20 May 1900. This Longmans edition includes a total of 34 illustrations by Charles Kerr and Townsend. This printing of Elissa includes 8 illustrations by Townsend (Kerr is responsible for the remaining 26 illustrations). Longmans printed 10,000 copies of this edition. A Longmans, Green, and Co., New York, edition published in 1900 titled Elissa, the Doom of Zimbabwe; Black Heart &amp; White Heart, a Zulu Idyll omits TW. This edition also includes 8 of Townsend’s illustrations for Elissa, and 5 of Kerr’s illustrations for BHWH. Further Reading Haggard, H. Rider. The Days of My Life, An Autobiography. 2 Vols. London: Longmans, Green and Co., 1926. Thorpe, James. English Illustration: The Nineties. New York: Hacker Art Books, 1975. Whatmore, D. E. H Rider Haggard: A Bibliography. Westport, CT: Meckler Publishing Co., 1987. F20, 32-33; F23, 36-37.</span></div>
+
+  <div class="page-shell">
+    <section class="novel-hero surface-panel">
+      <div class="hero-image hero-image--carousel">
+        <div class="record-cover-carousel">
+    <div class="record-cover-carousel-rotator" data-controller="rotator" data-rotator-interval-value="5600" data-action="mouseenter->rotator#pause mouseleave->rotator#resume focusin->rotator#pause focusout->rotator#resume" aria-roledescription="carousel" aria-label="Cover and dust jacket carousel for Elissa">
+      <div class="record-cover-carousel-stage">
+          <article class="record-cover-slide is-active" data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/12">
+                <img alt="Elissa - &quot;Elissa; or, The Doom of Zimbabwe&quot; from Elissa; or, The Doom of Zimbabwe; Black Heart and White Heart" class="record-cover-slide-image" loading="eager" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/12/original/iHave243Cover.jpg?1530192407">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title">"Elissa; or, The Doom of Zimbabwe" from <cite class="work-title">Elissa; or, The Doom of Zimbabwe; Black Heart and White Heart</cite></p>
+                <p class="record-cover-slide-meta">New York: Longmans, Green and Co., 1900.</p>
+            </div>
+          </article>
+          <article class="record-cover-slide " data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/203">
+                <img alt="Elissa - &quot;Elissa; or, The Doom of Zimbabwe&quot; from Black Heart and White Heart and Other Stories" class="record-cover-slide-image" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/203/original/tellMeLondonLongmans1900Cover.jpeg?1490471654">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title">"Elissa; or, The Doom of Zimbabwe" from <cite class="work-title">Black Heart and White Heart and Other Stories</cite></p>
+                <p class="record-cover-slide-meta">London: Longmans, Green, and Co., 1900.</p>
+            </div>
+          </article>
+      </div>
+
+        <div class="record-cover-carousel-controls">
+          <div class="record-cover-carousel-dots" aria-label="Cover and dust jacket carousel for Elissa slides">
+              <button type="button" class="record-cover-carousel-dot is-active" data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="0" aria-label="Show &quot;Elissa; or, The Doom of Zimbabwe&quot; from Elissa; or, The Doom of Zimbabwe; Black Heart and White Heart cover"></button>
+              <button type="button" class="record-cover-carousel-dot " data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="1" aria-label="Show &quot;Elissa; or, The Doom of Zimbabwe&quot; from Black Heart and White Heart and Other Stories cover"></button>
+          </div>
+
+          <button type="button" class="record-cover-carousel-pause" data-rotator-target="pauseButton" data-action="rotator#togglePause" aria-pressed="false">
+            Pause motion
+          </button>
+        </div>
+    </div>
+</div>
+
+      </div>
+
+      <div class="hero-content">
+        <p class="page-eyebrow">Novel record</p>
+        <h1 class="page-title novel-title"><cite class="work-title">Elissa</cite></h1>
+
+        <div class="meta-chip-row novel-meta-row">
+          <a class="meta-chip meta-chip-link" href="#edition-archive">2 editions</a>
+          <a class="meta-chip meta-chip-link" href="#illustrator-archive">1 illustrator</a>
+          <a class="meta-chip meta-chip-link" href="#illustration-archive">16 illustrations</a>
+        </div>
+
+          <div class="novel-description">
+            <p><em>Elissa</em> is a lost world romance inspired by the archaeological site of Great Zimbabwe, which documents the fall of an African civilization owing to its corrupt religion. 
+
+<em>Elissa</em> was serialized in <em>The Long Bow</em> between February and June 1898 in a run that included illustrations by <a href="/illustrators/17">F. H. Townsend</a>. James Thorpe, director of the Huntington Library from 1966-1983, wrote of this serialization in <em>English Illustration: The Nineties</em> (1975):
+
+</p><p><em>The Longbow</em> deserves mention if only for the opportunity it afforded to F. H. Townsend to make some of his finest pen-illustrations for Rider Haggard' s story <em>Elissa</em>. Dignified, well drawn and distinguished, these were among the best work he ever did in this medium. Started on 2 February 1898, with a strong cover-design by Townsend, the paper expired on 16 November of the same year; and when the Haggard-Townsend collaboration finished on 8 June the paper showed very little reason for continuing longer (122).</p><p><em>Elissa</em> was frequently published with additional novellas by Haggard, including <a href="/novels/3"><em>Black Heart and White Heart</em></a> and <a href="/novels/45"><em>The Wizard</em></a>. After its initial serialization in <em>The Longbow</em>, <em>Elissa</em> appears in the Longmans, Green, London, book entitled <em>Black Heart and White Heart and Other Stories</em>, published on 20 May 1900. This Longmans edition includes a total of 34 illustrations by <a href="/illustrators/3">Charles Kerr</a> and Townsend. This printing of <em>Elissa</em> includes 8 illustrations by Townsend (Kerr is responsible for the remaining 26 illustrations). Longmans printed 10,000 copies of this edition. A Longmans, Green, and Co., New York, edition published in 1900 titled <em>Elissa, the Doom of Zimbabwe; Black Heart &amp; White Heart, a Zulu Idyll</em> omits <em>TW</em>. This edition also includes 8 of Townsend’s illustrations for <em>Elissa</em>, and 5 of Kerr’s illustrations for <em>BHWH</em>.
+
+</p><h4>Further Reading</h4><p>Haggard, H. Rider. <em>The Days of My Life, An Autobiography</em>. 2 Vols. London: Longmans, Green and Co., 1926.</p><p>Thorpe, James. <em>English Illustration: The Nineties</em>. New York: Hacker Art Books, 1975.</p><p>Whatmore, D. E. <em>H Rider Haggard: A Bibliography</em>. Westport, CT: Meckler Publishing Co., 1987. F20, 32-33; F23, 36-37.</p>
+          </div>
+
+
+      </div>
+    </section>
+
+      <section class="surface-panel novel-section" id="edition-archive">
+        <div class="section-heading">
+          <div>
+            <p class="page-eyebrow">Edition archive</p>
+            <h2>Editions of <cite class="work-title">Elissa</cite></h2>
+          </div>
+        </div>
+
+        <div class="editions-grid">
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/12">
+                <div class="edition-thumbnail">
+                    <img alt="&quot;Elissa; or, The Doom of Zimbabwe&quot; from Elissa; or, The Doom of Zimbabwe; Black Heart and White Heart" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/12/original/iHave243Cover.jpg?1530192407">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3>"Elissa; or, The Doom of Zimbabwe" from <cite class="work-title">Elissa; or, The Doom of Zimbabwe; Black Heart and White Heart</cite></h3>
+                    <p class="edition-details">New York: Longmans, Green and Co., 1900.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/203">
+                <div class="edition-thumbnail">
+                    <img alt="&quot;Elissa; or, The Doom of Zimbabwe&quot; from Black Heart and White Heart and Other Stories" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/203/original/tellMeLondonLongmans1900Cover.jpeg?1490471654">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3>"Elissa; or, The Doom of Zimbabwe" from <cite class="work-title">Black Heart and White Heart and Other Stories</cite></h3>
+                    <p class="edition-details">London: Longmans, Green, and Co., 1900.</p>
+                </div>
+</a>            </article>
+        </div>
+      </section>
+
+      <section class="surface-panel novel-section" id="illustrator-archive">
+        <div class="section-heading">
+          <div>
+            <p class="page-eyebrow">Illustrator archive</p>
+            <h2>Illustrators of <cite class="work-title">Elissa</cite></h2>
+          </div>
+        </div>
+
+        <div class="novel-illustrators-grid">
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/17">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by F. H. Townsend from Elissa" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/metemNoted115.jpg">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>F. H. Townsend</h3>
+                  <p class="novel-illustrator-meta">16 illustrations in this novel</p>
+                </div>
+</a>            </article>
+        </div>
+      </section>
+
+      <section class="surface-panel novel-section" id="illustration-archive">
+        <div class="section-heading">
+          <div>
+            <p class="page-eyebrow">Illustration archive</p>
+            <h2>Illustrations from <cite class="work-title">Elissa</cite></h2>
+          </div>
+        </div>
+
+        <div class="illustrations-grid">
+
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/81">
+                <div class="illustration-thumbnail">
+                  <img alt="Metem noted that there hung the body of a black dwarf" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/metemNoted115.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Metem noted that there hung the body of a black dwarf</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/77">
+                <div class="illustration-thumbnail">
+                  <img alt="And taking the incense he cast it into the flames" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/andTaking193.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">And taking the incense he cast it into the flames</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/78">
+                <div class="illustration-thumbnail">
+                  <img alt="'Hold!' he cried" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/holdHe65.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Hold!' he cried</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/2083">
+                <div class="illustration-thumbnail">
+                  <img alt="After the priests came a second procession" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/2083/original/afterThe54.jpeg?1530149292">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">After the priests came a second procession</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/2082">
+                <div class="illustration-thumbnail">
+                  <img alt="Fixed through the palm of her right hand ... a little ivory-pointed arrow" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/2082/original/fixedThrough102.jpg?1530140196">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Fixed through the palm of her right hand ... a little ivory-pointed arrow</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/2084">
+                <div class="illustration-thumbnail">
+                  <img alt="'Away with you woman,' answered Aziel" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/2084/original/awayWith68.jpg?1530150882">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Away with you woman,' answered Aziel</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/79">
+                <div class="illustration-thumbnail">
+                  <img alt="'I have kept faith, keep it also, Aziel'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/iHave243.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'I have kept faith, keep it also, Aziel'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/80">
+                <div class="illustration-thumbnail">
+                  <img alt="In front of this procession.. walked Elissa" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/inFront209.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">In front of this procession.. walked Elissa</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/770">
+                <div class="illustration-thumbnail">
+                  <img alt="'The arrow is poisoned'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/770/original/theArrow_LondonLongmans1900_136.jpeg?1384716220">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'The arrow is poisoned'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/769">
+                <div class="illustration-thumbnail">
+                  <img alt="'Tell me, Metem,... what mummery is this?'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/769/original/tellMeLondonLongmans1900105.jpeg?1384716010">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Tell me, Metem,... what mummery is this?'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/789">
+                <div class="illustration-thumbnail">
+                  <img alt="'Away with you, woman'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/789/original/awayWithLondonLongmans1900113.jpeg?1385251838">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Away with you, woman'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/795">
+                <div class="illustration-thumbnail">
+                  <img alt="'Doom is upon you!'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/795/original/doomIsLondonLongmans1900112.jpeg?1385315341">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Doom is upon you!'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/794">
+                <div class="illustration-thumbnail">
+                  <img alt="'I will do sacrifice'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/794/original/iWillLondonLongmans1900196.jpeg?1385253157">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'I will do sacrifice'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/774">
+                <div class="illustration-thumbnail">
+                  <img alt="'The trees in this camp of yours bear evil fruit, O King.' " loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/774/original/theTreesLondonLongmans1900146.jpeg?1384717331">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'The trees in this camp of yours bear evil fruit, O King.' </span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/792">
+                <div class="illustration-thumbnail">
+                  <img alt="'I have kept faith, keep it also, Aziel'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/792/original/iHaveLondonLongmans1900230.jpeg?1385252513">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'I have kept faith, keep it also, Aziel'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/793">
+                <div class="illustration-thumbnail">
+                  <img alt="In front of this procession.. walked Elissa" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/793/original/inFrontLondonLongmans1900208.jpeg?1385252759">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">In front of this procession.. walked Elissa</span></h3>
+                </div>
+</a>            </article>
+        </div>
+      </section>
+
+    <div class="record-back-link">
+      <a class="ui-button ui-button--secondary" href="/novels">Back to novels</a>
+    </div>
+
+    <button type="button" class="ui-button ui-button--secondary back-to-top-button" data-back-to-top-target="button" data-action="back-to-top#scroll" hidden="">
+      Back to top
+    </button>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-shell">
+        <div class="site-footer-copy">
+          <p>Visual Haggard is a digital archive created by <a target="_blank" rel="noopener noreferrer" href="https://kateholterhoff.com/">Kate Holterhoff</a> and dedicated to the illustrated works of H. Rider Haggard.</p>
+          <div class="site-footer-mark">
+            <img alt="Creative Commons Public Domain" src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/publicdomain.svg">
+          </div>
+        </div>
+
+        <div class="site-footer-socials" aria-label="Kate Holterhoff social links">
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on Twitter" href="https://twitter.com/KateHolterhoff">
+            <span class="sr-only">Twitter</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.953 4.57a10 10 0 0 1-2.825.775a4.958 4.958 0 0 0 2.163-2.723a10.01 10.01 0 0 1-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827a4.996 4.996 0 0 1-2.212.085a4.936 4.936 0 0 0 4.604 3.417a9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985c0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"></path>
+            </svg>
+</a>
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on LinkedIn" href="https://linkedin.com/in/kateholterhoff">
+            <span class="sr-only">LinkedIn</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065c0-1.138.92-2.063 2.063-2.063c1.14 0 2.064.925 2.064 2.063c0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+            </svg>
+</a>
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on Bluesky" href="https://bsky.app/profile/kateholterhoff.bsky.social">
+            <span class="sr-only">Bluesky</span>
+            <svg viewBox="0 0 512 512" aria-hidden="true">
+              <path d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"></path>
+            </svg>
+</a>
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on GitHub" href="https://github.com/kholterhoff">
+            <span class="sr-only">GitHub</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0c-6.626 0-12 5.373-12 12c0 5.302 3.438 9.8 8.207 11.387c.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416c-.546-1.387-1.333-1.756-1.333-1.756c-1.089-.745.083-.729.083-.729c1.205.084 1.839 1.237 1.839 1.237c1.07 1.834 2.807 1.304 3.492.997c.107-.775.418-1.305.762-1.604c-2.665-.305-5.467-1.334-5.467-5.931c0-1.311.469-2.381 1.236-3.221c-.124-.303-.535-1.524.117-3.176c0 0 1.008-.322 3.301 1.23c.957-.266 1.983-.399 3.003-.404c1.02.005 2.047.138 3.006.404c2.291-1.552 3.297-1.23 3.297-1.23c.653 1.653.242 2.874.118 3.176c.77.84 1.235 1.911 1.235 3.221c0 4.609-2.807 5.624-5.479 5.921c.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576c4.765-1.589 8.199-6.086 8.199-11.386c0-6.627-5.373-12-12-12z"></path>
+            </svg>
+</a>        </div>
+      </div>
+    </footer>
+  
+
+</body></html>

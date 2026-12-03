@@ -1,0 +1,1204 @@
+<!DOCTYPE html><html lang="en"><head>
+    <title>Nada the Lily - Visual Haggard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="csrf-param" content="authenticity_token">
+<meta name="csrf-token" content="j0oRegjjNrclg1RXOBvUckio-j2ovXQcvHvzkNsVdVj5O8Jsnj3Htd6ojFGQrq03tEvhlL74j2bhVqI19DptdQ">
+    <meta name="csp-nonce" content="cfh/VWjN+piBavBOttUcsQ==">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260402c">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20260402c">
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico?v=20260402c">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260402c">
+
+    <script nonce="cfh/VWjN+piBavBOttUcsQ==">
+//<![CDATA[
+
+      (function() {
+        var storageKey = "visual-haggard-theme";
+
+        try {
+          var theme = window.localStorage.getItem(storageKey);
+
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.dataset.theme = theme;
+          }
+        } catch (_error) {}
+      })();
+
+//]]>
+</script>
+    <link rel="stylesheet" href="/assets/application-a56296e9c72f980b55585f531833f1842cf0550180d117ec50b10d023f89f389.css" data-turbo-track="reload">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" data-turbo-track="reload">
+    
+    <script type="importmap" data-turbo-track="reload" nonce="cfh/VWjN+piBavBOttUcsQ==">{
+  "imports": {
+    "application": "/assets/application-37f365cbecf1fa2810a8303f4b6571676fa1f9c56c248528bc14ddb857531b95.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-3e48f1801baf343469811ff2c47889596fb8b7eb6d8fa63c4d81d0b94dc8c16d.js",
+    "@hotwired/stimulus": "/assets/stimulus.min-dd364f16ec9504dfb72672295637a1c8838773b01c0b441bd41008124c407894.js",
+    "@hotwired/stimulus-loading": "/assets/stimulus-loading-3576ce92b149ad5d6959438c6f291e2426c86df3b874c525b30faad51b0d96b3.js",
+    "photoswipe": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js",
+    "photoswipe-lightbox": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js",
+    "controllers/application": "/assets/controllers/application-368d98631bccbf2349e0d4f8269afb3fe9625118341966de054759d96ea86c7e.js",
+    "controllers/back_to_top_controller": "/assets/controllers/back_to_top_controller-54a63a568a82188829e53e95b4da358057ad5b31544160b725e01b97b31d41da.js",
+    "controllers/hello_controller": "/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js",
+    "controllers/illustration_compare_controller": "/assets/controllers/illustration_compare_controller-44f4983c69362c0dfd9ce5ee15840a55410dcdea6394cdc5462b579b6d8ec39a.js",
+    "controllers": "/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js",
+    "controllers/mobile_nav_controller": "/assets/controllers/mobile_nav_controller-6283204ad4067b92e81189423ed69d66bc90e26374e7e699d7c20c3ba8ebf531.js",
+    "controllers/motion_toggle_controller": "/assets/controllers/motion_toggle_controller-dcdea2f165e09b308896d8c887319fd0347b0356d437c681bffb7040809199a8.js",
+    "controllers/pagefind_search_controller": "/assets/controllers/pagefind_search_controller-eedbc98a563f32d792d737104480c42b811fe6741686c0e9b1071e0b54127b1f.js",
+    "controllers/photoswipe_controller": "/assets/controllers/photoswipe_controller-771eb75a1bc1429c9f4662e8890165aa518d98430bdd3bdf49b59834842bfd93.js",
+    "controllers/reels_controller": "/assets/controllers/reels_controller-756e9d6296a29b2db86a25967f8d228bc82b59be6f1b5b2e34e2f98eaadd01db.js",
+    "controllers/rotator_controller": "/assets/controllers/rotator_controller-7da4e4dfd3e338f8c56b42167d90300923a84156ffe52b531c7cbf379116c7d1.js",
+    "controllers/theme_toggle_controller": "/assets/controllers/theme_toggle_controller-134bc6f53bda6dac67e5f1e5155641f189593413d6f7aed000abc6cbc7f7314f.js",
+    "controllers/timeline_scroller_controller": "/assets/controllers/timeline_scroller_controller-4421edcffc1f2bc024aa5adfd9b8936825663d098fec0e13f2199d007abfd6c9.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-37f365cbecf1fa2810a8303f4b6571676fa1f9c56c248528bc14ddb857531b95.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/turbo.min-3e48f1801baf343469811ff2c47889596fb8b7eb6d8fa63c4d81d0b94dc8c16d.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/stimulus.min-dd364f16ec9504dfb72672295637a1c8838773b01c0b441bd41008124c407894.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/stimulus-loading-3576ce92b149ad5d6959438c6f291e2426c86df3b874c525b30faad51b0d96b3.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/application-368d98631bccbf2349e0d4f8269afb3fe9625118341966de054759d96ea86c7e.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/back_to_top_controller-54a63a568a82188829e53e95b4da358057ad5b31544160b725e01b97b31d41da.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/illustration_compare_controller-44f4983c69362c0dfd9ce5ee15840a55410dcdea6394cdc5462b579b6d8ec39a.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/mobile_nav_controller-6283204ad4067b92e81189423ed69d66bc90e26374e7e699d7c20c3ba8ebf531.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/motion_toggle_controller-dcdea2f165e09b308896d8c887319fd0347b0356d437c681bffb7040809199a8.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/pagefind_search_controller-eedbc98a563f32d792d737104480c42b811fe6741686c0e9b1071e0b54127b1f.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/photoswipe_controller-771eb75a1bc1429c9f4662e8890165aa518d98430bdd3bdf49b59834842bfd93.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/reels_controller-756e9d6296a29b2db86a25967f8d228bc82b59be6f1b5b2e34e2f98eaadd01db.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/rotator_controller-7da4e4dfd3e338f8c56b42167d90300923a84156ffe52b531c7cbf379116c7d1.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/theme_toggle_controller-134bc6f53bda6dac67e5f1e5155641f189593413d6f7aed000abc6cbc7f7314f.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<link rel="modulepreload" href="/assets/controllers/timeline_scroller_controller-4421edcffc1f2bc024aa5adfd9b8936825663d098fec0e13f2199d007abfd6c9.js" nonce="cfh/VWjN+piBavBOttUcsQ==">
+<script type="module" nonce="cfh/VWjN+piBavBOttUcsQ==">import "application"</script>
+  </head>
+
+  <body class="novels-show">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header-shell">
+        <div class="site-header-panel" data-controller="mobile-nav" data-action="click@window->mobile-nav#closeOnOutside keydown.esc@window->mobile-nav#close resize@window->mobile-nav#syncForViewport">
+          <a class="site-brand" aria-label="Visual Haggard home" href="/">
+            <span class="site-brand-name">Visual Haggard</span>
+</a>
+          <div class="site-header-tools">
+            <button type="button" class="site-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode" data-controller="theme-toggle" data-action="theme-toggle#toggle">
+              <span class="sr-only">Toggle light and dark mode</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3V2"></path>
+                <path d="M17.66 6.34L18.36 5.64"></path>
+                <path d="M20 12H21"></path>
+                <path d="M17.66 17.66L18.36 18.36"></path>
+                <path d="M6.34 17.66L5.64 18.36"></path>
+                <path d="M3 12H2"></path>
+                <path d="M6.34 6.34L5.64 5.64"></path>
+                <path d="M8.35 14.85C7.48 14.08 7 13.02 7 11.83C7 9.16 9.16 7 11.83 7C14.5 7 16.66 9.16 16.66 11.83C16.66 13.02 16.18 14.08 15.31 14.85C14.61 15.46 14.15 16.28 14 17.17H9.66C9.51 16.28 9.05 15.46 8.35 14.85Z"></path>
+                <path d="M9.5 20H14.16"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="site-menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-header-controls" data-mobile-nav-target="button" data-action="mobile-nav#toggle">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="site-menu-toggle-lines" aria-hidden="true">
+                <span class="site-menu-toggle-line"></span>
+                <span class="site-menu-toggle-line"></span>
+                <span class="site-menu-toggle-line"></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="site-header-controls" id="site-header-controls" data-mobile-nav-target="panel">
+            <nav class="site-nav" aria-label="Primary">
+              <ul>
+                <li><a href="/novels">Novels</a></li>
+                <li><a href="/illustrators">Illustrators</a></li>
+                <li><a href="/biography">Biography</a></li>
+                <li><a href="/editors_statement">Editor's Statement</a></li>
+              </ul>
+            </nav>
+
+            <form class="site-search" data-turbo="false" action="/search" accept-charset="UTF-8" method="get">
+              <label class="sr-only" for="search">Search the archive</label>
+              <input class="site-search-field" id="search" placeholder="Search the archive" aria-label="Search the archive" type="search" name="search">
+              <input type="submit" name="commit" value="Search" class="site-search-submit" data-disable-with="Search">
+</form>          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content" tabindex="-1">
+      
+<div class="novel-page" data-pagefind-body="" data-controller="back-to-top" data-back-to-top-minimum-items-value="12" data-back-to-top-row-threshold-value="4" data-back-to-top-scroll-threshold-value="720">
+  <div class="pagefind-record-data sr-only"><span class="sr-only" data-pagefind-filter="record_type">novel</span><span class="sr-only" data-pagefind-meta="record_type">novel</span><span class="sr-only" data-pagefind-meta="title">Nada the Lily</span><span class="sr-only" data-pagefind-meta="novel_name">Nada the Lily</span><span class="sr-only" data-pagefind-meta="work_type">novel</span><span class="sr-only" data-pagefind-meta="record_label">Novel</span><span class="sr-only" data-pagefind-meta="image">https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/132/original/thenTheILN9.jpg?1485117352</span><span class="sr-only" data-pagefind-meta="summary">Nada the Lily is a Zulu romance which develops Umslopogaas's backstory. While it does not concern Allan Quatermain directly, NL, precedes Marie (1912), Child of Storm (1913), and Finished (1917). Haggard thought it on...</span><span class="sr-only" data-pagefind-meta="summary_html">&lt;em&gt;Nada the Lily&lt;/em&gt; is a Zulu romance which develops Umslopogaas's backstory. While it does not concern Allan Quatermain directly, &lt;em&gt;NL&lt;/em&gt;, precedes &lt;em&gt;Marie&lt;/em&gt; (1912), &lt;em&gt;Child of Storm&lt;/em&gt; (1913), and &lt;em&gt;Finished&lt;/em&gt; (1917). Haggard thought it one&lt;em&gt;Il&lt;/em&gt;...</span><span class="sr-only">Nada the Lily is a Zulu romance which develops Umslopogaas's backstory. While it does not concern Allan Quatermain directly, NL, precedes Marie (1912), Child of Storm (1913), and Finished (1917). Haggard thought it one of his best novels and called it “a pure Zulu story,” probably because Europeans and white Africans play a minimal role to the plot. The Illustrated London News serialized NL from 2 January 1892 through 7 May 1892 and it was illustrated by R. Caton Woodville. James Thorpe, director of the Huntington Library from 1966-1983, complimented the ILN illustrations as "fine drawings" (35). Longmans, Green, and Co., London, published the first edition on 9 May 1892 in a print issue of 10,000 copies. This edition featured 23 full-page illustrations by Charles Kerr. Macdonald &amp; Co., London, published an edition of NL illustrated by Hookway Cowles in June 1949, 1st thus, with a 4th imprint appearing in January 1958. Further Reading Haggard, H. Rider. The Days of My Life, An Autobiography. 2 Vols. London: Longmans, Green and Co., 1926. I: 56, II: 16. Print. Monsman, Gerald. "H. Rider Haggard's Nada the Lily: A Triumph of Translation." English Literature in Transition, 1880-1920 47.4 (2004): 371-397. Pocock, Tom. Rider Haggard and the Lost Empire. London: Weidenfeld and Nicolson, 1993. 79, 89, 109. Print. Thorpe, James. English Illustration: The Nineties. New York: Hacker Art Books, 1975. Print. Whatmore, D. E. H Rider Haggard: A Bibliography. Westport, CT: Meckler Publishing Co., 1987. F15, 25-26. Print.</span></div>
+
+  <div class="page-shell">
+    <section class="novel-hero surface-panel">
+      <div class="hero-image hero-image--carousel">
+        <div class="record-cover-carousel">
+    <div class="record-cover-carousel-rotator" data-controller="rotator" data-rotator-interval-value="5600" data-action="mouseenter->rotator#pause mouseleave->rotator#resume focusin->rotator#pause focusout->rotator#resume" aria-roledescription="carousel" aria-label="Cover and dust jacket carousel for Nada the Lily">
+      <div class="record-cover-carousel-stage">
+          <article class="record-cover-slide is-active" data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/132">
+                <img alt="Nada the Lily - Illustrated London News, vol. C no. 2750" class="record-cover-slide-image" loading="eager" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/132/original/thenTheILN9.jpg?1485117352">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title"><cite class="work-title">Illustrated London News</cite>, vol. C no. 2750</p>
+                <p class="record-cover-slide-meta">London: Ingram Brothers, 2 January 1892.</p>
+            </div>
+          </article>
+          <article class="record-cover-slide " data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/133">
+                <img alt="Nada the Lily - Illustrated London News, vol. C no. 2751" class="record-cover-slide-image" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/133/original/beQuietILN41.jpg?1485117698">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title"><cite class="work-title">Illustrated London News</cite>, vol. C no. 2751</p>
+                <p class="record-cover-slide-meta">London: Ingram Brothers, 9 January 1892.</p>
+            </div>
+          </article>
+          <article class="record-cover-slide " data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/134">
+                <img alt="Nada the Lily - Illustrated London News, vol. C no. 2752" class="record-cover-slide-image" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/134/original/thenAgainNadaILN73.jpg?1485117246">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title"><cite class="work-title">Illustrated London News</cite>, vol. C no. 2752</p>
+                <p class="record-cover-slide-meta">London: Ingram Brothers, 16 January 1892.</p>
+            </div>
+          </article>
+          <article class="record-cover-slide " data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/135">
+                <img alt="Nada the Lily - Illustrated London News, vol. C no. 2754" class="record-cover-slide-image" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/135/original/umslopogaasSetNadaILN137.jpg?1485117581">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title"><cite class="work-title">Illustrated London News</cite>, vol. C no. 2754</p>
+                <p class="record-cover-slide-meta">London: Ingram Brothers, 30 January 1892.</p>
+            </div>
+          </article>
+          <article class="record-cover-slide " data-rotator-target="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+            <div class="record-cover-slide-visual">
+              <a class="record-cover-slide-link" href="/editions/136">
+                <img alt="Nada the Lily - Illustrated London News, vol. C no. 2755" class="record-cover-slide-image" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/136/original/catchHimNadaILN169.jpg?1485117932">
+</a>            </div>
+
+            <div class="record-cover-slide-copy">
+                <p class="record-cover-slide-eyebrow">Cover</p>
+                <p class="record-cover-slide-title"><cite class="work-title">Illustrated London News</cite>, vol. C no. 2755</p>
+                <p class="record-cover-slide-meta">London: Ingram Brothers, 6 February 1892.</p>
+            </div>
+          </article>
+      </div>
+
+        <div class="record-cover-carousel-controls">
+          <div class="record-cover-carousel-dots" aria-label="Cover and dust jacket carousel for Nada the Lily slides">
+              <button type="button" class="record-cover-carousel-dot is-active" data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="0" aria-label="Show Illustrated London News, vol. C no. 2750 cover"></button>
+              <button type="button" class="record-cover-carousel-dot " data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="1" aria-label="Show Illustrated London News, vol. C no. 2751 cover"></button>
+              <button type="button" class="record-cover-carousel-dot " data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="2" aria-label="Show Illustrated London News, vol. C no. 2752 cover"></button>
+              <button type="button" class="record-cover-carousel-dot " data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="3" aria-label="Show Illustrated London News, vol. C no. 2754 cover"></button>
+              <button type="button" class="record-cover-carousel-dot " data-rotator-target="dot" data-action="rotator#select" data-rotator-index-param="4" aria-label="Show Illustrated London News, vol. C no. 2755 cover"></button>
+          </div>
+
+          <button type="button" class="record-cover-carousel-pause" data-rotator-target="pauseButton" data-action="rotator#togglePause" aria-pressed="false">
+            Pause motion
+          </button>
+        </div>
+    </div>
+</div>
+
+      </div>
+
+      <div class="hero-content">
+        <p class="page-eyebrow">Novel record</p>
+        <h1 class="page-title novel-title"><cite class="work-title">Nada the Lily</cite></h1>
+
+        <div class="meta-chip-row novel-meta-row">
+          <a class="meta-chip meta-chip-link" href="#edition-archive">19 editions</a>
+          <a class="meta-chip meta-chip-link" href="#illustrator-archive">6 illustrators</a>
+          <a class="meta-chip meta-chip-link" href="#illustration-archive">60 illustrations</a>
+        </div>
+
+          <div class="novel-description">
+            <p><em>Nada the Lily</em> is a Zulu romance which develops Umslopogaas's backstory. While it does not concern Allan Quatermain directly, <em>NL</em>,  precedes <a href="/novels/31"><em>Marie</em></a> (1912), <a href="/novels/19"><em>Child of Storm</em></a> (1913), and <a href="/novels/53"><em>Finished</em></a> (1917). Haggard thought it one of his best novels and called it  “a pure Zulu story,” probably because Europeans and white Africans play a minimal role to the plot. The <em>Illustrated London News</em> serialized <em>NL</em> from 2 January 1892 through 7 May 1892 and it was illustrated by <a href="/illustrators/29">R. Caton Woodville</a>. James Thorpe, director of the Huntington Library from 1966-1983, complimented the <em>ILN</em> illustrations as "fine drawings" (35). Longmans, Green, and Co., London, published the first edition on 9 May 1892 in a print issue of 10,000 copies. This edition featured 23 full-page illustrations by <a href="/illustrators/3">Charles Kerr</a>. Macdonald &amp; Co., London, published an edition of <em>NL</em> illustrated by <a href="/illustrators/51">Hookway Cowles</a> in June 1949, 1st thus, with a 4th imprint appearing in January 1958.
+
+</p><h4>Further Reading</h4><p>Haggard, H. Rider. <em>The Days of My Life, An Autobiography</em>. 2 Vols. London: Longmans, Green and Co., 1926. I: 56, II: 16. Print.</p><p><a href="http://muse.jhu.edu/article/366444">Monsman, Gerald. "H. Rider Haggard's <em>Nada the Lily</em>: A Triumph of Translation." <em>English Literature in Transition, 1880-1920</em> 47.4 (2004): 371-397.</a></p><p>Pocock, Tom. <em>Rider Haggard and the Lost Empire</em>. London: Weidenfeld and Nicolson, 1993. 79, 89, 109. Print.</p><p>Thorpe, James. <em>English Illustration: The Nineties</em>. New York: Hacker Art Books, 1975. Print.</p><p>Whatmore, D. E. <em>H Rider Haggard: A Bibliography</em>. Westport, CT: Meckler Publishing Co., 1987. F15, 25-26. Print.</p>
+          </div>
+
+
+      </div>
+    </section>
+
+      <section class="surface-panel novel-section" id="edition-archive">
+        <div class="section-heading">
+          <div>
+            <p class="page-eyebrow">Edition archive</p>
+            <h2>Editions of <cite class="work-title">Nada the Lily</cite></h2>
+          </div>
+        </div>
+
+        <div class="editions-grid">
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/132">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2750" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/132/original/thenTheILN9.jpg?1485117352">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2750</h3>
+                    <p class="edition-details">London: Ingram Brothers, 2 January 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/133">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2751" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/133/original/beQuietILN41.jpg?1485117698">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2751</h3>
+                    <p class="edition-details">London: Ingram Brothers, 9 January 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/134">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2752" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/134/original/thenAgainNadaILN73.jpg?1485117246">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2752</h3>
+                    <p class="edition-details">London: Ingram Brothers, 16 January 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/135">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2754" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/135/original/umslopogaasSetNadaILN137.jpg?1485117581">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2754</h3>
+                    <p class="edition-details">London: Ingram Brothers, 30 January 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/136">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2755" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/136/original/catchHimNadaILN169.jpg?1485117932">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2755</h3>
+                    <p class="edition-details">London: Ingram Brothers, 6 February 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/137">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2756" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/137/original/iWhisperedNadaILN201.jpg?1485117137">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2756</h3>
+                    <p class="edition-details">London: Ingram Brothers, 13 February 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/138">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2757" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/138/original/theWolfNadaILN233.jpg?1485117387">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2757</h3>
+                    <p class="edition-details">London: Ingram Brothers, 20 February 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/139">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2758" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/139/original/umslopogaasSmoteNadaILN265.jpg?1485117460">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2758</h3>
+                    <p class="edition-details">London: Ingram Brothers, 27 February 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/140">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2759" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/140/original/theWatcherNadaILN293.jpg?1485117652">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2759</h3>
+                    <p class="edition-details">London: Ingram Brothers, 5 March 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/141">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2760" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/141/original/chakaSankNadaILN357.jpg?1485117310">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2760</h3>
+                    <p class="edition-details">London: Ingram Brothers, 19 March 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/144">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2764" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/144/original/theCaptainNadaILN453.jpg?1485117735">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2764</h3>
+                    <p class="edition-details">London: Ingram Brothers, 9 April 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/155">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2765" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/155/original/gazingAtNadaILN481.jpg?1484759814">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2765</h3>
+                    <p class="edition-details">London: Ingram Brothers, 16 April 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/142">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2766" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/142/original/theyLookedNadaILN513.jpg?1485117425">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2766</h3>
+                    <p class="edition-details">London: Ingram Brothers, 23 April 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/154">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2767" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/154/original/nadaInNadaILN545.jpg?1484758011">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2767</h3>
+                    <p class="edition-details">London: Ingram Brothers, 30 April 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/143">
+                <div class="edition-thumbnail">
+                    <img alt="Illustrated London News, vol. C no. 2768" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/143/original/umslopogaasStoopedNadaILN564.jpg?1485118002">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3><cite class="work-title">Illustrated London News</cite>, vol. C no. 2768</h3>
+                    <p class="edition-details">London: Ingram Brothers, 7 May 1892.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/10">
+                <div class="edition-thumbnail">
+                    <img alt="New Edition" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/heLiftedFrontispieceCover.jpg">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3>New Edition</h3>
+                    <p class="edition-details">London: Longmans, Green and Co., 1895.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/217">
+                <div class="edition-thumbnail">
+                    <img alt="George Newnes" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/217/original/nadaTheLilyGeorgeNewnesCover.jpg?1491187361">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3>George Newnes</h3>
+                    <p class="edition-details">London: George Newnes, 1906.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/536">
+                <div class="edition-thumbnail">
+                    <img alt="1st Edition Thus" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/536/original/nadaTheLilyHarrap1933DustJacket.jpg?1526066989">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3>1st Edition Thus</h3>
+                    <p class="edition-details">London: Harrap and Co., 1933.</p>
+                </div>
+</a>            </article>
+            <article class="edition-card">
+              <a class="edition-link" href="/editions/254">
+                <div class="edition-thumbnail">
+                    <img alt="Macdonald Illustrated Edition, 4th imprint" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/editions/images/000/000/254/original/nadaTheLilyMacdonaldCover.jpg?1507076968">
+                </div>
+                <div class="edition-info">
+                  <p class="edition-label">Edition</p>
+                  <h3>Macdonald Illustrated Edition, 4th imprint</h3>
+                    <p class="edition-details">London: Macdonald &amp; Co, 1958.</p>
+                </div>
+</a>            </article>
+        </div>
+      </section>
+
+      <section class="surface-panel novel-section" id="illustrator-archive">
+        <div class="section-heading">
+          <div>
+            <p class="page-eyebrow">Illustrator archive</p>
+            <h2>Illustrators of <cite class="work-title">Nada the Lily</cite></h2>
+          </div>
+        </div>
+
+        <div class="novel-illustrators-grid">
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/51">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by Hookway Cowles from Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1469/original/nadaTheLilyMacdonaldDustJacket.jpg?1507076929">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>Hookway Cowles</h3>
+                  <p class="novel-illustrator-meta">1 illustration in this novel</p>
+                </div>
+</a>            </article>
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/12">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by Cyrus Cuneo from Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1386/original/sheLiftedGeorgeNewnesFrontispiece.jpg?1491187483">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>Cyrus Cuneo</h3>
+                  <p class="novel-illustrator-meta">8 illustrations in this novel</p>
+                </div>
+</a>            </article>
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/4">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by Maurice Greiffenhagen from Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/302/original/nadaTheFrontispiece2.jpg?1371685731">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>Maurice Greiffenhagen</h3>
+                  <p class="novel-illustrator-meta">5 illustrations in this novel</p>
+                </div>
+</a>            </article>
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/3">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by Charles Kerr from Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/315/original/galaziSat266.jpg?1371777513">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>Charles Kerr</h3>
+                  <p class="novel-illustrator-meta">19 illustrations in this novel</p>
+                </div>
+</a>            </article>
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/66">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by Ellis Silas from Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/2081/original/nadaTheLilyHarrap1933DustJacket.jpg?1526067153">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>Ellis Silas</h3>
+                  <p class="novel-illustrator-meta">1 illustration in this novel</p>
+                </div>
+</a>            </article>
+            <article class="novel-illustrator-card">
+              <a class="novel-illustrator-link" href="/illustrators/29">
+                <div class="novel-illustrator-thumbnail">
+                    <img alt="Illustration by R. Caton Woodville from Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1145/original/thenTheNadaILN9.jpg?1484104229">
+                </div>
+                <div class="novel-illustrator-copy">
+                  <p class="novel-illustrator-label">Illustrator</p>
+                  <h3>R. Caton Woodville</h3>
+                  <p class="novel-illustrator-meta">26 illustrations in this novel</p>
+                </div>
+</a>            </article>
+        </div>
+      </section>
+
+      <section class="surface-panel novel-section" id="illustration-archive">
+        <div class="section-heading">
+          <div>
+            <p class="page-eyebrow">Illustration archive</p>
+            <h2>Illustrations from <cite class="work-title">Nada the Lily</cite></h2>
+          </div>
+        </div>
+
+        <div class="illustrations-grid">
+
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1145">
+                <div class="illustration-thumbnail">
+                  <img alt="Then the old man told him the tale that is set out here" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1145/original/thenTheNadaILN9.jpg?1484104229">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then the old man told him the tale that is set out here</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1144">
+                <div class="illustration-thumbnail">
+                  <img alt="The oxen are lost in the snow" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1144/original/theOxenNadaILN10.jpg?1484104087">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">The oxen are lost in the snow</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1157">
+                <div class="illustration-thumbnail">
+                  <img alt="'Be quite, Koos!' I whispered to him" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1157/original/beQuietILN41.jpg?1484108883">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Be quite, Koos!' I whispered to him</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1158">
+                <div class="illustration-thumbnail">
+                  <img alt="This man shouted out loud and charged me, shield and spear up" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1158/original/thisManNadaILN42.jpg?1484109285">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">This man shouted out loud and charged me, shield and spear up</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1185">
+                <div class="illustration-thumbnail">
+                  <img alt="All were dead. The host of Zuide was no more." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1185/original/allWereNadaILN74.jpg?1484748799">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">All were dead. The host of Zuide was no more.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1147">
+                <div class="illustration-thumbnail">
+                  <img alt="Then again Chaka speaks: &quot;Charge! Children of the Zulu!&quot;" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1147/original/thenAgainNadaILN73.jpg?1485117266">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then again Chaka speaks: "Charge! Children of the Zulu!"</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1154">
+                <div class="illustration-thumbnail">
+                  <img alt="Umslopogaas set his teeth and charged at her. She lifted a great stone and hurled it at him" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1154/original/umslopogaasSetNadaILN137.jpg?1484107875">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Umslopogaas set his teeth and charged at her. She lifted a great stone and hurled it at him</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1186">
+                <div class="illustration-thumbnail">
+                  <img alt="'Thou hast said it,' he cried, 'and thou alone! Listen, ye people! I did the deed!'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1186/original/thouHastNadaILN139.jpg?1484757469">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Thou hast said it,' he cried, 'and thou alone! Listen, ye people! I did the deed!'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1155">
+                <div class="illustration-thumbnail">
+                  <img alt="'Catch him on the spears!' cried Umslopogaas" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1155/original/catchHimNadaILN169.jpg?1484108376">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Catch him on the spears!' cried Umslopogaas</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1146">
+                <div class="illustration-thumbnail">
+                  <img alt="I whispered her name, and she drew aside behind an aloe bush, and, making pretense that her foot was pierced with a thorn, she lingered till the other women were gone by" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1146/original/iWhisperedNadaILN201.jpg?1484104628">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I whispered her name, and she drew aside behind an aloe bush, and, making pretense that her foot was pierced with a thorn, she lingered till the other women were gone by</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1159">
+                <div class="illustration-thumbnail">
+                  <img alt="Then the lioness sprang upon him and worried at him. Still, because of the shield, as yet she could not come to him to slay him" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1159/original/thenTheNadaILN202.jpg?1484152065">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then the lioness sprang upon him and worried at him. Still, because of the shield, as yet she could not come to him to slay him</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1153">
+                <div class="illustration-thumbnail">
+                  <img alt="Then he lifted the spear in his hand, and drove it down between the bull's shoulders" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1153/original/thenHeNadaILN235.jpg?1484107568">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then he lifted the spear in his hand, and drove it down between the bull's shoulders</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1152">
+                <div class="illustration-thumbnail">
+                  <img alt="The wolf, knowing that she was hurt, seized her by the throat and worried her" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1152/original/theWolfNadaILN233.jpg?1484107262">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">The wolf, knowing that she was hurt, seized her by the throat and worried her</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1149">
+                <div class="illustration-thumbnail">
+                  <img alt="Umslopogaas smote as he rushed, and the blade of the great spar that was lifted to pierce him fell to the ground hewen from its haft" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1149/original/umslopogaasSmoteNadaILN265.jpg?1484105528">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Umslopogaas smote as he rushed, and the blade of the great spar that was lifted to pierce him fell to the ground hewen from its haft</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1160">
+                <div class="illustration-thumbnail">
+                  <img alt="Wondering at the greatness and the fierce eyes of the man who spoke to her, 'Who are you?' she asked" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1160/original/wonderingAtNadaILN266.jpg?1484153623">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Wondering at the greatness and the fierce eyes of the man who spoke to her, 'Who are you?' she asked</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1150">
+                <div class="illustration-thumbnail">
+                  <img alt="The Watcher also was up; but he fell like a fallen tree, and was the death of one" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1150/original/theWatcherNadaILN293.jpg?1484106011">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">The Watcher also was up; but he fell like a fallen tree, and was the death of one</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1151">
+                <div class="illustration-thumbnail">
+                  <img alt="They began to fall in a torrent of men, women, and children, far back into the black depths below" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1151/original/theyBeganNadaILN295.jpg?1484106289">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">They began to fall in a torrent of men, women, and children, far back into the black depths below</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1148">
+                <div class="illustration-thumbnail">
+                  <img alt="Chaka sank down on the tanned ox-hide, and lay there dying" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1148/original/chakaSankNadaILN357.jpg?1484105061">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Chaka sank down on the tanned ox-hide, and lay there dying</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1163">
+                <div class="illustration-thumbnail">
+                  <img alt="The captain neared the raging fire; we saw him lift his shield to keep off the heat; then he was gone" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1163/original/theCaptainNadaILN453.jpg?1484249784">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">The captain neared the raging fire; we saw him lift his shield to keep off the heat; then he was gone</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1164">
+                <div class="illustration-thumbnail">
+                  <img alt="Umslopogaas leaped upon him, and seized him with his hands, lifting no weapon" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1164/original/umslopogaasLeapedNadaILN454.jpg?1484252184">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Umslopogaas leaped upon him, and seized him with his hands, lifting no weapon</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1189">
+                <div class="illustration-thumbnail">
+                  <img alt="Gazing at the huts was a man, tall and slim, holding an assegai in one hand and a little shield in the other. | Zinita had climbed the hut, and now lay there in the dark, her ear upon the smoke-hole, listening to every word that passed." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1189/original/gazingAtNadaILN481.jpg?1484760042">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Gazing at the huts was a man, tall and slim, holding an assegai in one hand and a little shield in the other. | Zinita had climbed the hut, and now lay there in the dark, her ear upon the smoke-hole, listening to every word that passed.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1156">
+                <div class="illustration-thumbnail">
+                  <img alt="They looked up and saw Nada pass, very fair to see, having flowers twined among her hair" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1156/original/theyLookedNadaILN513.jpg?1484108576">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">They looked up and saw Nada pass, very fair to see, having flowers twined among her hair</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1187">
+                <div class="illustration-thumbnail">
+                  <img alt="Nada, in her fear and folly, seized the stone and dragged on it.... It shook, it slipped over the socket ledge, and rolled home" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1187/original/nadaInNadaILN545.jpg?1484758596">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Nada, in her fear and folly, seized the stone and dragged on it.... It shook, it slipped over the socket ledge, and rolled home</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1188">
+                <div class="illustration-thumbnail">
+                  <img alt="Galazi spoke in the circle of the wolves, while Umslopogaas leaned upon his axe" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1188/original/galaziSpokeNadaILN546.jpg?1484759549">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Galazi spoke in the circle of the wolves, while Umslopogaas leaned upon his axe</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1161">
+                <div class="illustration-thumbnail">
+                  <img alt="Umslopogaas stooped his shattered head, and kissed the Lily's little hand" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1161/original/umslopogaasStoopedNadaILN564.jpg?1484164874">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Umslopogaas stooped his shattered head, and kissed the Lily's little hand</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1162">
+                <div class="illustration-thumbnail">
+                  <img alt="The End" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1162/original/theEndNadaILN566.jpg?1484166282">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">The End</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/315">
+                <div class="illustration-thumbnail">
+                  <img alt="Galazi sat on the lap of the Stone Witch Greysnout whined at his side" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/315/original/galaziSat266.jpg?1371777513">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Galazi sat on the lap of the Stone Witch Greysnout whined at his side</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/314">
+                <div class="illustration-thumbnail">
+                  <img alt="I have made me a mat of men to sleep on... Victory! Victory!" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/314/original/iHave282.jpg?1371775362">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I have made me a mat of men to sleep on... Victory! Victory!</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/95">
+                <div class="illustration-thumbnail">
+                  <img alt="A rush, a light of downward falling steel." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/aRush134.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">A rush, a light of downward falling steel.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/106">
+                <div class="illustration-thumbnail">
+                  <img alt="That was the end of Dingaan, my father" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/thatWas292.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">That was the end of Dingaan, my father</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/302">
+                <div class="illustration-thumbnail">
+                  <img alt="Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/302/original/nadaTheFrontispiece2.jpg?1371685731">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Nada the Lily</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/303">
+                <div class="illustration-thumbnail">
+                  <img alt="I swear it, O King! I swear it by thy head" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/303/original/iSwear82.jpg?1371686767">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I swear it, O King! I swear it by thy head</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/305">
+                <div class="illustration-thumbnail">
+                  <img alt="Oh! my father, I thought you dead" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/305/original/ohMy192.jpg?1371688684">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Oh! my father, I thought you dead</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/304">
+                <div class="illustration-thumbnail">
+                  <img alt="I did up the bundle fast— fast" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/304/original/iDid44.jpg?1371687807">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I did up the bundle fast— fast</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/306">
+                <div class="illustration-thumbnail">
+                  <img alt="How are you named, who are so fair?" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/306/original/howAre216.jpg?1371688906">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">How are you named, who are so fair?</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/104">
+                <div class="illustration-thumbnail">
+                  <img alt="O! people of the Langeni tribe... I am avenged upon you." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/oPeople154.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">O! people of the Langeni tribe... I am avenged upon you.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/94">
+                <div class="illustration-thumbnail">
+                  <img alt="And so, farewell." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/andSo72.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">And so, farewell.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/96">
+                <div class="illustration-thumbnail">
+                  <img alt="Baleka looked up, and gave a cry of fear." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/balekaLooked24.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Baleka looked up, and gave a cry of fear.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/98">
+                <div class="illustration-thumbnail">
+                  <img alt="He ran in upon her and smote her on the head." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/heRan92.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">He ran in upon her and smote her on the head.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/103">
+                <div class="illustration-thumbnail">
+                  <img alt="Now I knew that I had no more to fear, for I was king of the ghost-wolves" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/nowI112.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Now I knew that I had no more to fear, for I was king of the ghost-wolves</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/107">
+                <div class="illustration-thumbnail">
+                  <img alt="The ghost-wolves are at hand, damsel." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/theGhost126.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">The ghost-wolves are at hand, damsel.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/100">
+                <div class="illustration-thumbnail">
+                  <img alt="I gave it to both of you, O twin stars of the morning... in the dream of Chaka I gave it to both of you." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/iGave166.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I gave it to both of you, O twin stars of the morning... in the dream of Chaka I gave it to both of you.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/110">
+                <div class="illustration-thumbnail">
+                  <img alt="They smite upwards... but he has swept over them like a swooping bird." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/theySmite210.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">They smite upwards... but he has swept over them like a swooping bird.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/105">
+                <div class="illustration-thumbnail">
+                  <img alt="Take thy servant, king: surely he 'sleeps in thy shadow.'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/takeThy234.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Take thy servant, king: surely he 'sleeps in thy shadow.'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/101">
+                <div class="illustration-thumbnail">
+                  <img alt="I shook my withered hand before him" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/iShook172.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I shook my withered hand before him</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/108">
+                <div class="illustration-thumbnail">
+                  <img alt="Then it quivered, and was still for ever." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/thenIt288.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then it quivered, and was still for ever.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/111">
+                <div class="illustration-thumbnail">
+                  <img alt="Wife of a dog of a Zulu... Begone!" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/wifeOf8.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Wife of a dog of a Zulu... Begone!</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/102">
+                <div class="illustration-thumbnail">
+                  <img alt="I smell out the Heavens above me." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/iSmell62.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">I smell out the Heavens above me.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/97">
+                <div class="illustration-thumbnail">
+                  <img alt="He lifted the spear... and drove it down between the shoulders." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/heLiftedFrontispiece.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">He lifted the spear... and drove it down between the shoulders.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/109">
+                <div class="illustration-thumbnail">
+                  <img alt="Then the old man told him the tale that is set out here." loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/thenThe4.jpg">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then the old man told him the tale that is set out here.</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1386">
+                <div class="illustration-thumbnail">
+                  <img alt="She lifted a great stone and hurled it at him" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1386/original/sheLiftedGeorgeNewnesFrontispiece.jpg?1491187483">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">She lifted a great stone and hurled it at him</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1387">
+                <div class="illustration-thumbnail">
+                  <img alt="'Then, my father, I stretched out my left hand and plunged it into the fire'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1387/original/thenMyGeorgeNewnes68.jpg?1491187600">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Then, my father, I stretched out my left hand and plunged it into the fire'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1389">
+                <div class="illustration-thumbnail">
+                  <img alt="Whirling the watcher aloft, I smote with all my strength" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1389/original/whirlingTheGeorgeNewnes84.jpg?1491188394">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Whirling the watcher aloft, I smote with all my strength</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1388">
+                <div class="illustration-thumbnail">
+                  <img alt="'Think of my words, when the assegai reddens before thee for the last time, King'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1388/original/thinkOfGeorgeNewnes57.jpg?1491187752">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'Think of my words, when the assegai reddens before thee for the last time, King'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1390">
+                <div class="illustration-thumbnail">
+                  <img alt="'I think also that the hate upon my face as I shook my withered hand before him was more fearful to him than the fear of death'" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1390/original/iThinkGeorgeNewnes129.jpg?1491189175">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">'I think also that the hate upon my face as I shook my withered hand before him was more fearful to him than the fear of death'</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1391">
+                <div class="illustration-thumbnail">
+                  <img alt="He looked at the girl in all her loveliness, and she looked at him in his fierceness and might" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1391/original/heLookedGeorgeNewnes158.jpg?1491190079">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">He looked at the girl in all her loveliness, and she looked at him in his fierceness and might</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1392">
+                <div class="illustration-thumbnail">
+                  <img alt="Galazi the Wolf struggled to his knees, and for the last time shook the Watcher above his head" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1392/original/galaziTheGeorgeNewnes201.jpg?1491190935">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Galazi the Wolf struggled to his knees, and for the last time shook the Watcher above his head</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1393">
+                <div class="illustration-thumbnail">
+                  <img alt="Then we cast him into the cleft" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1393/original/thenWeGeorgeNewnes209.jpg?1491191606">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Then we cast him into the cleft</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/2081">
+                <div class="illustration-thumbnail">
+                  <img alt="Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/2081/original/nadaTheLilyHarrap1933DustJacket.jpg?1526067153">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Nada the Lily</span></h3>
+                </div>
+</a>            </article>
+            <article class="illustration-tile" data-back-to-top-target="item">
+              <a class="illustration-tile-link" href="/illustrations/1469">
+                <div class="illustration-thumbnail">
+                  <img alt="Nada the Lily" loading="lazy" decoding="async" src="https://s3-us-west-2.amazonaws.com/haggard/illustrations/images/000/000/1469/original/nadaTheLilyMacdonaldDustJacket.jpg?1507076929">
+                </div>
+                <div class="illustration-tile-copy">
+                  <p class="illustration-tile-label">Illustration</p>
+                  <h3><span class="illustration-tile-title">Nada the Lily</span></h3>
+                </div>
+</a>            </article>
+        </div>
+      </section>
+
+    <div class="record-back-link">
+      <a class="ui-button ui-button--secondary" href="/novels">Back to novels</a>
+    </div>
+
+    <button type="button" class="ui-button ui-button--secondary back-to-top-button" data-back-to-top-target="button" data-action="back-to-top#scroll" hidden="">
+      Back to top
+    </button>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-shell">
+        <div class="site-footer-copy">
+          <p>Visual Haggard is a digital archive created by <a target="_blank" rel="noopener noreferrer" href="https://kateholterhoff.com/">Kate Holterhoff</a> and dedicated to the illustrated works of H. Rider Haggard.</p>
+          <div class="site-footer-mark">
+            <img alt="Creative Commons Public Domain" src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/publicdomain.svg">
+          </div>
+        </div>
+
+        <div class="site-footer-socials" aria-label="Kate Holterhoff social links">
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on Twitter" href="https://twitter.com/KateHolterhoff">
+            <span class="sr-only">Twitter</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.953 4.57a10 10 0 0 1-2.825.775a4.958 4.958 0 0 0 2.163-2.723a10.01 10.01 0 0 1-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827a4.996 4.996 0 0 1-2.212.085a4.936 4.936 0 0 0 4.604 3.417a9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985c0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"></path>
+            </svg>
+</a>
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on LinkedIn" href="https://linkedin.com/in/kateholterhoff">
+            <span class="sr-only">LinkedIn</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065c0-1.138.92-2.063 2.063-2.063c1.14 0 2.064.925 2.064 2.063c0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+            </svg>
+</a>
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on Bluesky" href="https://bsky.app/profile/kateholterhoff.bsky.social">
+            <span class="sr-only">Bluesky</span>
+            <svg viewBox="0 0 512 512" aria-hidden="true">
+              <path d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"></path>
+            </svg>
+</a>
+          <a class="site-footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kate Holterhoff on GitHub" href="https://github.com/kholterhoff">
+            <span class="sr-only">GitHub</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0c-6.626 0-12 5.373-12 12c0 5.302 3.438 9.8 8.207 11.387c.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416c-.546-1.387-1.333-1.756-1.333-1.756c-1.089-.745.083-.729.083-.729c1.205.084 1.839 1.237 1.839 1.237c1.07 1.834 2.807 1.304 3.492.997c.107-.775.418-1.305.762-1.604c-2.665-.305-5.467-1.334-5.467-5.931c0-1.311.469-2.381 1.236-3.221c-.124-.303-.535-1.524.117-3.176c0 0 1.008-.322 3.301 1.23c.957-.266 1.983-.399 3.003-.404c1.02.005 2.047.138 3.006.404c2.291-1.552 3.297-1.23 3.297-1.23c.653 1.653.242 2.874.118 3.176c.77.84 1.235 1.911 1.235 3.221c0 4.609-2.807 5.624-5.479 5.921c.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576c4.765-1.589 8.199-6.086 8.199-11.386c0-6.627-5.373-12-12-12z"></path>
+            </svg>
+</a>        </div>
+      </div>
+    </footer>
+  
+
+</body></html>
