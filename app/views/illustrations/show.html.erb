@@ -4,6 +4,36 @@
   original_source = @illustration.display_image_source(style: :original)
   illustration_artist = @illustration.illustrator&.name.presence || @illustration.artist
 %>
+<%
+  seo_novel_title = novel_title_text(@illustration.novel)
+  seo_summary = seo_excerpt(@illustration.description.presence || @illustration.editor_notes, length: 200)
+  content_for :description,
+    [
+      "\"#{@illustration.name}\"#{illustration_artist.present? ? ", illustrated by #{illustration_artist}," : ''} " \
+      "from #{edition.display_title} of H. Rider Haggard's #{seo_novel_title}" \
+      "#{@illustration.page_number.present? ? " (p. #{@illustration.page_number})" : ''}.",
+      seo_summary
+    ].compact.join(" ")
+  content_for :social_image, absolute_image_url(original_source) if original_source.present?
+  add_structured_data(
+    {
+      "@type" => "VisualArtwork",
+      "name" => @illustration.name,
+      "url" => canonical_url,
+      "description" => page_description,
+      "artform" => "Book illustration",
+      "image" => absolute_image_url(original_source),
+      "creator" => illustrator_reference(@illustration.illustrator, fallback_name: @illustration.artist.presence),
+      "isPartOf" => edition_reference(edition),
+      "about" => novel_reference(@illustration.novel),
+      "dateCreated" => edition.publication_year_value&.to_s
+    }.compact
+  )
+  add_structured_data(breadcrumb_structured_data([
+    ["Home", root_path], ["Novels", novels_path], [seo_novel_title, novel_path(@illustration.novel)],
+    [edition.display_title, edition_path(edition)], [@illustration.name, nil]
+  ]))
+%>
 
 <div class="illustration-page" data-pagefind-body>
   <%= pagefind_record_data(

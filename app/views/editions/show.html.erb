@@ -1,5 +1,33 @@
 <% content_for :title, @edition.display_title %>
 <%
+  seo_novel_title = novel_title_text(@edition.novel)
+  seo_citation = @edition.publication_citation
+  content_for :description,
+    "#{@edition.display_title}: an illustrated edition of H. Rider Haggard's #{seo_novel_title}" \
+    "#{seo_citation.present? ? " (#{seo_citation.chomp('.')})" : ''}, with its illustrations and illustrators."
+  seo_image = @edition.display_cover_source(style: :original).presence ||
+    @edition.illustrations.map { |illustration| illustration.display_image_source(style: :original) }.find(&:present?)
+  content_for :social_image, absolute_image_url(seo_image) if seo_image.present?
+  seo_illustrators = @edition.illustrations.filter_map(&:illustrator).uniq.reject(&:synthetic_placeholder?)
+  seo_publisher = @edition.publisher.presence unless @edition.publisher == "Unknown"
+  add_structured_data(
+    edition_reference(@edition).merge(
+      {
+        "url" => canonical_url,
+        "description" => page_description,
+        "publisher" => (seo_publisher && { "@type" => "Organization", "name" => seo_publisher }),
+        "locationCreated" => (@edition.publication_city.presence && { "@type" => "Place", "name" => @edition.publication_city }),
+        "illustrator" => seo_illustrators.map { |illustrator| illustrator_reference(illustrator) }.presence,
+        "image" => absolute_image_url(seo_image),
+        "isPartOf" => website_reference
+      }.compact
+    )
+  )
+  add_structured_data(breadcrumb_structured_data([
+    ["Home", root_path], ["Novels", novels_path], [seo_novel_title, novel_path(@edition.novel)], [@edition.display_title, nil]
+  ]))
+%>
+<%
   cover_source = @edition.display_cover_source(style: :original)
   lead_illustration_source = nil
 

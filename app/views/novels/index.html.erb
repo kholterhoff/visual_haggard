@@ -1,4 +1,16 @@
 <% content_for :title, "Novels" %>
+<% content_for :description, "Browse H. Rider Haggard's novels and short stories by their illustrated editions, from serial publication in periodicals to book editions, in Visual Haggard: The Illustration Archive." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Novels of H. Rider Haggard",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference,
+    "about" => haggard_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Novels", nil]]))
+%>
 
 <div
   class="novels-archive-page"

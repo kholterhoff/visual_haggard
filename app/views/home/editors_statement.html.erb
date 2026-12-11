@@ -1,4 +1,35 @@
 <% content_for :title, "Editor's Statement" %>
+<% content_for :description, "Kate Holterhoff's editor's statement for Visual Haggard: why the illustrations of H. Rider Haggard's novels matter to literary, art-historical, and cultural studies, and how the archive approaches illustration studies and the digital humanities." %>
+<% content_for :og_type, "article" %>
+<% content_for :citation_meta do %>
+  <%= tag.meta(name: "citation_title", content: "Editor's Statement") %>
+  <%= tag.meta(name: "citation_author", content: SeoHelper::EDITOR_NAME) %>
+  <%= tag.meta(name: "citation_publication_date", content: "2015/11/04") %>
+  <%= tag.meta(name: "citation_journal_title", content: SeoHelper::SITE_FULL_NAME) %>
+  <%= tag.meta(name: "citation_public_url", content: canonical_url) %>
+  <%= tag.meta(name: "citation_language", content: "en") %>
+<% end %>
+<%
+  add_structured_data(
+    "@type" => "ScholarlyArticle",
+    "headline" => "Editor's Statement",
+    "name" => "Editor's Statement: Visual Haggard: The Illustration Archive",
+    "description" => page_description,
+    "author" => editor_structured_data,
+    "datePublished" => "2015-11-04",
+    "inLanguage" => "en",
+    "url" => canonical_url,
+    "mainEntityOfPage" => canonical_url,
+    "isPartOf" => website_reference,
+    "about" => [
+      haggard_reference,
+      { "@type" => "Thing", "name" => "Book illustration" },
+      { "@type" => "Thing", "name" => "Illustration studies" },
+      { "@type" => "Thing", "name" => "Digital humanities" }
+    ]
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Editor's Statement", nil]]))
+%>
 
 <div
   class="prose-page editor-statement-page"

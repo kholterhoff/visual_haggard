@@ -69,6 +69,8 @@ class StaticSiteExporter
     copy_public_files! if @copy_public_assets
     write_github_pages_files!
     export_routes!
+    write_sitemap!
+    write_llms_txt!
     index_search! if @run_pagefind
     write_report!
   ensure
@@ -228,6 +230,83 @@ class StaticSiteExporter
       FileUtils.mkdir_p(route_spec.output_path.dirname)
       route_spec.output_path.write(html)
     end
+  end
+
+  def site_url
+    "https://#{host}"
+  end
+
+  # Public URL (with trailing slash) for an exported route.
+  def public_url_for(route_spec)
+    relative = route_spec.output_path.relative_path_from(output_root).dirname.to_s
+    relative == "." ? "#{site_url}/" : "#{site_url}/#{relative}/"
+  end
+
+  def sitemap_route_specs
+    excluded = [search_path].map { |path| output_path_for(path) }
+    route_specs.reject { |route_spec| excluded.include?(route_spec.output_path) }
+  end
+
+  def write_sitemap!
+    urls = sitemap_route_specs.map { |route_spec| public_url_for(route_spec) }.uniq
+    builder = Nokogiri::XML::Builder.new(encoding: "UTF-8") do |xml|
+      xml.urlset(xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9") do
+        urls.each do |url|
+          xml.url { xml.loc url }
+        end
+      end
+    end
+
+    output_root.join("sitemap.xml").write(builder.to_xml)
+  end
+
+  def write_llms_txt!
+    novels = Novel.publicly_visible.order(:name).to_a
+    illustrators = Illustrator.publicly_visible.order(:name).to_a
+    illustration_count = Illustration.browseable.count
+    edition_count = Edition.publicly_visible.count
+
+    lines = []
+    lines << "# Visual Haggard: The Illustration Archive"
+    lines << ""
+    lines << "> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the " \
+             "illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical " \
+             "and book editions. It currently holds #{illustration_count} illustrations from " \
+             "#{edition_count} editions of #{novels.size} works by #{illustrators.size} illustrators."
+    lines << ""
+    lines << "Each illustration page records its artist, edition, page number, publication date, publisher, " \
+             "publication city, and image source, and links to its novel, edition, and illustrator pages. " \
+             "Many illustrations also link to digitized copies of the text on Google Books, Project Gutenberg, " \
+             "or the Internet Archive."
+    lines << ""
+    lines << "## About the archive"
+    lines << ""
+    lines << "- [Editor's Statement](#{site_url}/editors_statement/): Kate Holterhoff's scholarly essay on why Haggard's illustrations matter, illustration studies, and the digital humanities (2015)"
+    lines << "- [Biography of H. Rider Haggard](#{site_url}/biography/): The author's life and career"
+    lines << "- [Novels](#{site_url}/novels/): All works in the archive, by illustrated edition"
+    lines << "- [Illustrators](#{site_url}/illustrators/): The artists who illustrated Haggard's fiction"
+    lines << "- [Illustrations](#{site_url}/illustrations/): Browse individual illustrations"
+    lines << "- [Sitemap](#{site_url}/sitemap.xml): Every page in the archive"
+    lines << ""
+    lines << "## How to cite"
+    lines << ""
+    lines << "Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. #{site_url}/. " \
+             "Cite individual illustrations by title, illustrator, edition, and page number, using the illustration page's URL."
+    lines << ""
+    lines << "## Works"
+    lines << ""
+    novels.each do |novel|
+      label = novel.short_story? ? "short story" : "novel"
+      lines << "- [#{novel.name}](#{site_url}/novels/#{novel.id}/): #{label} by H. Rider Haggard"
+    end
+    lines << ""
+    lines << "## Illustrators"
+    lines << ""
+    illustrators.each do |illustrator|
+      lines << "- [#{illustrator.name}](#{site_url}/illustrators/#{illustrator.id}/)"
+    end
+
+    output_root.join("llms.txt").write(lines.join("\n") + "\n")
   end
 
   def index_search!

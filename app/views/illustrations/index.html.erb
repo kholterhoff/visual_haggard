@@ -1,4 +1,15 @@
 <% content_for :title, "Illustrations" %>
+<% content_for :description, "Browse individual illustrations from H. Rider Haggard's novels, each linked to its edition, novel, and illustrator with full bibliographic details." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Illustrations from H. Rider Haggard's novels",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Illustrations", nil]]))
+%>
 
 <div class="illustrations-page">
   <div class="page-shell">

@@ -1,5 +1,7 @@
 <% current_query = @search.query %>
 <% content_for :title, current_query.present? ? "Search: #{current_query}" : "Search" %>
+<% content_for :description, "Search Visual Haggard's novels, editions, illustrations, and illustrators." %>
+<% content_for :robots, "noindex, follow" %>
 
 <div
   class="search-page"

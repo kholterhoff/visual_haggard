@@ -1,4 +1,17 @@
 <% content_for :title, "Biography - H. Rider Haggard" %>
+<% content_for :description, "A biography of H. Rider Haggard (1856–1925), author of King Solomon's Mines and She, whose novels were illustrated in both their periodical and book editions." %>
+<%
+  add_structured_data(
+    "@type" => "ProfilePage",
+    "name" => "Biography of H. Rider Haggard",
+    "url" => canonical_url,
+    "isPartOf" => website_reference,
+    "mainEntity" => SeoHelper::HAGGARD_PERSON.merge(
+      "description" => "English writer of adventure romances, including King Solomon's Mines (1885) and She (1887)."
+    )
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Biography", nil]]))
+%>
 
 <div class="prose-page biography-page">
   <div class="prose-shell">

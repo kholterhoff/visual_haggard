@@ -1,4 +1,15 @@
 <% content_for :title, "Illustrators" %>
+<% content_for :description, "The artists who illustrated H. Rider Haggard's fiction, including Maurice Greiffenhagen, Charles Kerr, and E. K. Johnson, with the novels, editions, and images each contributed." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Illustrators of H. Rider Haggard's fiction",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Illustrators", nil]]))
+%>
 
 <div class="illustrators-page">
   <div class="page-shell">

@@ -1,5 +1,28 @@
 <% content_for :title, novel_title_text(@novel) %>
 <%
+  seo_editions = @novel.visible_editions.to_a.sort_by(&:publication_sort_key)
+  seo_title = novel_title_text(@novel)
+  content_for :description,
+    seo_excerpt(@novel.description, length: 220).presence ||
+      "Illustrated editions of H. Rider Haggard's #{@novel.record_label.downcase} #{seo_title}, with every edition's illustrations, illustrators, and bibliographic details."
+  seo_cover = @novel.display_cover_source(style: :original)
+  content_for :social_image, absolute_image_url(seo_cover) if seo_cover.present?
+  add_structured_data(
+    {
+      "@type" => "Book",
+      "name" => @novel.name,
+      "author" => haggard_reference,
+      "url" => canonical_url,
+      "description" => page_description,
+      "genre" => (@novel.short_story? ? "Short story" : "Novel"),
+      "image" => absolute_image_url(seo_cover),
+      "isPartOf" => website_reference,
+      "workExample" => seo_editions.map { |edition| edition_reference(edition).except("exampleOfWork") }
+    }.compact
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Novels", novels_path], [seo_title, nil]]))
+%>
+<%
   visible_editions = @novel.visible_editions.to_a.sort_by(&:publication_sort_key)
   visible_illustrations = visible_editions.flat_map(&:illustrations)
   all_illustrations = visible_illustrations.select do |illustration|

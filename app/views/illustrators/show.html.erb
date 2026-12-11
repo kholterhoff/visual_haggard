@@ -1,5 +1,27 @@
 <% content_for :title, @illustrator.name %>
 <%
+  content_for :description,
+    seo_excerpt(@illustrator.bio, length: 220).presence ||
+      "#{@illustrator.name}, illustrator of H. Rider Haggard's fiction: the novels, editions, and illustrations in Visual Haggard."
+  seo_image = @illustrator.representative_image_source(style: :original)
+  content_for :social_image, absolute_image_url(seo_image) if seo_image.present?
+  add_structured_data(
+    "@type" => "ProfilePage",
+    "name" => @illustrator.name,
+    "url" => canonical_url,
+    "isPartOf" => website_reference,
+    "mainEntity" => {
+      "@type" => "Person",
+      "name" => @illustrator.name,
+      "description" => page_description,
+      "jobTitle" => "Illustrator",
+      "url" => canonical_url,
+      "image" => absolute_image_url(seo_image)
+    }.compact
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Illustrators", illustrators_path], [@illustrator.name, nil]]))
+%>
+<%
   carousel_entries = @illustrator.showcase_carousel_entries(style: :original, limit: 5)
   hero_image = carousel_entries.first&.dig(:source) || @illustrator.representative_image_source(style: :original)
   illustrator_cover_carousel_entries = carousel_entries.map do |entry|

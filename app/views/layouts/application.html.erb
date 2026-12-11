@@ -2,9 +2,11 @@
 <html lang="en">
   <head>
     <% favicon_version = "20260402c" %>
-    <title><%= content_for?(:title) ? yield(:title) + " - Visual Haggard" : "Visual Haggard" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta charset="utf-8">
+    <title><%= full_page_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= seo_head_tags %>
+    <%= structured_data_tags %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= tag.link rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=#{favicon_version}" %>
