@@ -99,6 +99,20 @@ class SeoMetadataTest < ActionDispatch::IntegrationTest
     assert_select %(meta[name="description"][content="An artist of adventure fiction."])
   end
 
+  test "social image URLs with apostrophes are escaped only once" do
+    novel = Novel.create!(name: "Apostrophe Novel")
+    edition = novel.editions.create!(name: "Apostrophe Edition")
+    illustration = edition.illustrations.create!(
+      name: "Apostrophe plate",
+      image_url: "https://example.com/wisdom's-daughter.jpg"
+    )
+
+    get illustration_path(illustration)
+
+    assert_select %(meta[property="og:image"][content="https://example.com/wisdom's-daughter.jpg"])
+    refute_includes response.body, "&amp;#39;"
+  end
+
   test "search page is kept out of search indexes" do
     get search_path
 

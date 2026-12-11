@@ -83,7 +83,7 @@ module SeoHelper
     url = canonical_url
     title = full_page_title
     description = page_description
-    image = content_for?(:social_image) ? content_for(:social_image).to_s.strip.presence : nil
+    image = content_for_text(:social_image).presence
 
     tags = []
     tags << tag.meta(name: "description", content: description)
