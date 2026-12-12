@@ -1,0 +1,159 @@
+# Visual Haggard: The Illustration Archive
+
+> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2179 illustrations from 556 editions of 64 works by 71 illustrators.
+
+Each illustration page records its artist, edition, page number, publication date, publisher, publication city, and image source, and links to its novel, edition, and illustrator pages. Many illustrations also link to digitized copies of the text on Google Books, Project Gutenberg, or the Internet Archive.
+
+## About the archive
+
+- [Editor's Statement](https://www.visualhaggard.org/editors_statement/): Kate Holterhoff's scholarly essay on why Haggard's illustrations matter, illustration studies, and the digital humanities (2015)
+- [Biography of H. Rider Haggard](https://www.visualhaggard.org/biography/): The author's life and career
+- [Novels](https://www.visualhaggard.org/novels/): All works in the archive, by illustrated edition
+- [Illustrators](https://www.visualhaggard.org/illustrators/): The artists who illustrated Haggard's fiction
+- [Illustrations](https://www.visualhaggard.org/illustrations/): Browse individual illustrations
+- [Sitemap](https://www.visualhaggard.org/sitemap.xml): Every page in the archive
+
+## How to cite
+
+Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.visualhaggard.org/. Cite individual illustrations by title, illustrator, edition, and page number, using the illustration page's URL.
+
+## Works
+
+- [A Tale of Three Lions](https://www.visualhaggard.org/novels/59/): short story by H. Rider Haggard
+- [Allan Quatermain](https://www.visualhaggard.org/novels/41/): novel by H. Rider Haggard
+- [Allan and the Holy Flower [The Holy Flower]](https://www.visualhaggard.org/novels/4/): novel by H. Rider Haggard
+- [Allan and the Ice Gods](https://www.visualhaggard.org/novels/66/): novel by H. Rider Haggard
+- [Allan's Wife](https://www.visualhaggard.org/novels/28/): novel by H. Rider Haggard
+- [Ayesha](https://www.visualhaggard.org/novels/35/): novel by H. Rider Haggard
+- [Beatrice](https://www.visualhaggard.org/novels/56/): novel by H. Rider Haggard
+- [Belshazzar](https://www.visualhaggard.org/novels/65/): novel by H. Rider Haggard
+- [Benita [The Spirit of Bambatse]](https://www.visualhaggard.org/novels/1/): novel by H. Rider Haggard
+- [Black Heart and White Heart](https://www.visualhaggard.org/novels/3/): novel by H. Rider Haggard
+- [Child of Storm](https://www.visualhaggard.org/novels/19/): novel by H. Rider Haggard
+- [Cleopatra](https://www.visualhaggard.org/novels/12/): novel by H. Rider Haggard
+- [Colonel Quaritch V. C.](https://www.visualhaggard.org/novels/6/): novel by H. Rider Haggard
+- [Dawn](https://www.visualhaggard.org/novels/21/): novel by H. Rider Haggard
+- [Dr. Therne](https://www.visualhaggard.org/novels/57/): novel by H. Rider Haggard
+- [Elissa](https://www.visualhaggard.org/novels/15/): novel by H. Rider Haggard
+- [Eric Brighteyes](https://www.visualhaggard.org/novels/20/): novel by H. Rider Haggard
+- [Fair Margaret [Margaret]](https://www.visualhaggard.org/novels/39/): novel by H. Rider Haggard
+- [Finished](https://www.visualhaggard.org/novels/53/): novel by H. Rider Haggard
+- [Heu-Heu](https://www.visualhaggard.org/novels/61/): novel by H. Rider Haggard
+- [Hunter Quatermain's Story](https://www.visualhaggard.org/novels/58/): short story by H. Rider Haggard
+- [Jess](https://www.visualhaggard.org/novels/22/): novel by H. Rider Haggard
+- [Joan Haste](https://www.visualhaggard.org/novels/23/): novel by H. Rider Haggard
+- [King Solomon's Mines](https://www.visualhaggard.org/novels/54/): novel by H. Rider Haggard
+- [Long Odds](https://www.visualhaggard.org/novels/60/): short story by H. Rider Haggard
+- [Love Eternal](https://www.visualhaggard.org/novels/37/): novel by H. Rider Haggard
+- [Lysbeth, A Tale of the Dutch](https://www.visualhaggard.org/novels/32/): novel by H. Rider Haggard
+- [Magepa the Buck](https://www.visualhaggard.org/novels/42/): short story by H. Rider Haggard
+- [Maiwa's Revenge; Or, The War of the Little Hand](https://www.visualhaggard.org/novels/29/): novel by H. Rider Haggard
+- [Marie](https://www.visualhaggard.org/novels/31/): novel by H. Rider Haggard
+- [Mary of Marion Isle](https://www.visualhaggard.org/novels/64/): novel by H. Rider Haggard
+- [Montezuma's Daughter](https://www.visualhaggard.org/novels/8/): novel by H. Rider Haggard
+- [Moon of Israel](https://www.visualhaggard.org/novels/49/): novel by H. Rider Haggard
+- [Morning Star](https://www.visualhaggard.org/novels/43/): novel by H. Rider Haggard
+- [Mr. Meeson's Will](https://www.visualhaggard.org/novels/55/): novel by H. Rider Haggard
+- [My First Book](https://www.visualhaggard.org/novels/71/): novel by H. Rider Haggard
+- [Nada the Lily](https://www.visualhaggard.org/novels/13/): novel by H. Rider Haggard
+- [Pearl-Maiden: A Tale of the Fall of Jerusalem](https://www.visualhaggard.org/novels/18/): novel by H. Rider Haggard
+- [Queen Of The Dawn](https://www.visualhaggard.org/novels/62/): novel by H. Rider Haggard
+- [Queen Sheba's Ring](https://www.visualhaggard.org/novels/10/): novel by H. Rider Haggard
+- [Red Eve](https://www.visualhaggard.org/novels/48/): novel by H. Rider Haggard
+- [She and Allan](https://www.visualhaggard.org/novels/33/): novel by H. Rider Haggard
+- [She, A History of Adventure](https://www.visualhaggard.org/novels/34/): novel by H. Rider Haggard
+- [Smith and the Pharaohs](https://www.visualhaggard.org/novels/68/): novel by H. Rider Haggard
+- [Stella Fregelius](https://www.visualhaggard.org/novels/24/): novel by H. Rider Haggard
+- [Suggested Prologue to a Dramatized Version of "She"](https://www.visualhaggard.org/novels/70/): short story by H. Rider Haggard
+- [Swallow](https://www.visualhaggard.org/novels/16/): novel by H. Rider Haggard
+- [The Ancient Allan](https://www.visualhaggard.org/novels/40/): novel by H. Rider Haggard
+- [The Brethren](https://www.visualhaggard.org/novels/47/): novel by H. Rider Haggard
+- [The Ghost Kings [The Lady of the Heavens]](https://www.visualhaggard.org/novels/44/): novel by H. Rider Haggard
+- [The Heart of the World](https://www.visualhaggard.org/novels/25/): novel by H. Rider Haggard
+- [The Ivory Child](https://www.visualhaggard.org/novels/46/): novel by H. Rider Haggard
+- [The Lady of Blossholme](https://www.visualhaggard.org/novels/36/): novel by H. Rider Haggard
+- [The Mahatma and the Hare, A Dream Story](https://www.visualhaggard.org/novels/38/): novel by H. Rider Haggard
+- [The People of the Mist](https://www.visualhaggard.org/novels/26/): novel by H. Rider Haggard
+- [The Treasure of the Lake](https://www.visualhaggard.org/novels/67/): novel by H. Rider Haggard
+- [The Virgin of the Sun](https://www.visualhaggard.org/novels/69/): novel by H. Rider Haggard
+- [The Wanderer's Necklace](https://www.visualhaggard.org/novels/27/): novel by H. Rider Haggard
+- [The Witch's Head](https://www.visualhaggard.org/novels/14/): novel by H. Rider Haggard
+- [The Wizard](https://www.visualhaggard.org/novels/45/): novel by H. Rider Haggard
+- [The World's Desire](https://www.visualhaggard.org/novels/11/): novel by H. Rider Haggard
+- [The Yellow God](https://www.visualhaggard.org/novels/17/): novel by H. Rider Haggard
+- [When the World Shook](https://www.visualhaggard.org/novels/52/): novel by H. Rider Haggard
+- [Wisdomʹs Daughter](https://www.visualhaggard.org/novels/63/): novel by H. Rider Haggard
+
+## Illustrators
+
+- [A. C. Michael](https://www.visualhaggard.org/illustrators/6/)
+- [Albert Morrow](https://www.visualhaggard.org/illustrators/7/)
+- [Alec Ball](https://www.visualhaggard.org/illustrators/52/)
+- [Amedée Forrestier](https://www.visualhaggard.org/illustrators/40/)
+- [Amy Sawyer](https://www.visualhaggard.org/illustrators/9/)
+- [Arthur Layard](https://www.visualhaggard.org/illustrators/8/)
+- [Byam Shaw](https://www.visualhaggard.org/illustrators/10/)
+- [C. Whymper](https://www.visualhaggard.org/illustrators/11/)
+- [Charles Kerr](https://www.visualhaggard.org/illustrators/3/)
+- [Cyrus Cuneo](https://www.visualhaggard.org/illustrators/12/)
+- [D. Murray Smith](https://www.visualhaggard.org/illustrators/13/)
+- [Darrell Sweet](https://www.visualhaggard.org/illustrators/62/)
+- [Dean Ellis](https://www.visualhaggard.org/illustrators/70/)
+- [E. Hume](https://www.visualhaggard.org/illustrators/39/)
+- [E. K. Johnson](https://www.visualhaggard.org/illustrators/14/)
+- [Edmund Frederick](https://www.visualhaggard.org/illustrators/60/)
+- [Edward Whymper](https://www.visualhaggard.org/illustrators/15/)
+- [Ellis Silas](https://www.visualhaggard.org/illustrators/66/)
+- [Enos B. Comstock](https://www.visualhaggard.org/illustrators/16/)
+- [Esteban Maroto](https://www.visualhaggard.org/illustrators/73/)
+- [F. H. Townsend](https://www.visualhaggard.org/illustrators/17/)
+- [F. S. Wilson](https://www.visualhaggard.org/illustrators/19/)
+- [Frank T. Merrill](https://www.visualhaggard.org/illustrators/18/)
+- [François Batet](https://www.visualhaggard.org/illustrators/57/)
+- [G. Montbard](https://www.visualhaggard.org/illustrators/41/)
+- [G. P. Jacomb Hood](https://www.visualhaggard.org/illustrators/20/)
+- [Geoffrey Whittam](https://www.visualhaggard.org/illustrators/50/)
+- [Gordon Browne](https://www.visualhaggard.org/illustrators/21/)
+- [H. M Brock](https://www.visualhaggard.org/illustrators/22/)
+- [H. R. Millar](https://www.visualhaggard.org/illustrators/23/)
+- [H. Rider Haggard](https://www.visualhaggard.org/illustrators/24/)
+- [Hamilton King](https://www.visualhaggard.org/illustrators/56/)
+- [Henri Dochy](https://www.visualhaggard.org/illustrators/76/)
+- [Henry French](https://www.visualhaggard.org/illustrators/25/)
+- [Heywood Hardy](https://www.visualhaggard.org/illustrators/47/)
+- [Hookway Cowles](https://www.visualhaggard.org/illustrators/51/)
+- [J. R. Skelton](https://www.visualhaggard.org/illustrators/26/)
+- [Jack Matthew](https://www.visualhaggard.org/illustrators/49/)
+- [John L. Bennett](https://www.visualhaggard.org/illustrators/74/)
+- [John Reinhard Weguelin](https://www.visualhaggard.org/illustrators/55/)
+- [Jose Luis Salinas](https://www.visualhaggard.org/illustrators/65/)
+- [Ken Barr](https://www.visualhaggard.org/illustrators/61/)
+- [Lancelot Speed](https://www.visualhaggard.org/illustrators/27/)
+- [Laslett John Pott](https://www.visualhaggard.org/illustrators/53/)
+- [Lee-Bradford](https://www.visualhaggard.org/illustrators/36/)
+- [Martin](https://www.visualhaggard.org/illustrators/71/)
+- [Maurice Greiffenhagen](https://www.visualhaggard.org/illustrators/4/)
+- [McEvoy](https://www.visualhaggard.org/illustrators/72/)
+- [Metro-Goldwyn-Mayer](https://www.visualhaggard.org/illustrators/58/)
+- [Michael Herring](https://www.visualhaggard.org/illustrators/68/)
+- [N. C. Wyeth](https://www.visualhaggard.org/illustrators/67/)
+- [Quint](https://www.visualhaggard.org/illustrators/42/)
+- [R. Caton Woodville](https://www.visualhaggard.org/illustrators/29/)
+- [Robert Abbett](https://www.visualhaggard.org/illustrators/75/)
+- [Russell Flint](https://www.visualhaggard.org/illustrators/28/)
+- [S. Carter](https://www.visualhaggard.org/illustrators/31/)
+- [Seymour Lucas](https://www.visualhaggard.org/illustrators/54/)
+- [Sigurd Schou](https://www.visualhaggard.org/illustrators/30/)
+- [T. Dart Walker](https://www.visualhaggard.org/illustrators/32/)
+- [Thure de Thulstrup](https://www.visualhaggard.org/illustrators/46/)
+- [Tom Beecham](https://www.visualhaggard.org/illustrators/64/)
+- [Tony Gleeson](https://www.visualhaggard.org/illustrators/1/)
+- [Unknown](https://www.visualhaggard.org/illustrators/33/)
+- [Vincent Aderente](https://www.visualhaggard.org/illustrators/63/)
+- [Virgil Finlay](https://www.visualhaggard.org/illustrators/69/)
+- [W. S. Stacey](https://www.visualhaggard.org/illustrators/48/)
+- [W.T. Horton](https://www.visualhaggard.org/illustrators/35/)
+- [Walter Paget](https://www.visualhaggard.org/illustrators/34/)
+- [William Allen Rogers](https://www.visualhaggard.org/illustrators/59/)
+- [William Hatherell](https://www.visualhaggard.org/illustrators/43/)
+- [Édouard Riou](https://www.visualhaggard.org/illustrators/77/)

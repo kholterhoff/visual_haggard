@@ -1,1 +1,9 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# Visual Haggard: The Illustration Archive
+# Search engines and AI crawlers are welcome to index the archive.
+# See https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://www.visualhaggard.org/sitemap.xml
