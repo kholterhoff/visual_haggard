@@ -18,7 +18,7 @@ module ApplicationHelper
     return "".html_safe if content.blank?
 
     normalized_content = normalize_legacy_rich_text(content)
-    return normalized_content if normalized_content_contains_block_html?(normalized_content)
+    return mark_bibliography_entries(normalized_content) if normalized_content_contains_block_html?(normalized_content)
 
     simple_format(normalized_content, {}, sanitize: false)
   end
