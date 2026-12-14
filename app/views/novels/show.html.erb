@@ -1,6 +1,6 @@
 <% content_for :title, novel_title_text(@novel) %>
 <%
-  seo_editions = @novel.visible_editions.to_a.sort_by(&:publication_sort_key)
+  seo_editions = Edition.in_publication_order(@novel.visible_editions.to_a)
   seo_title = novel_title_text(@novel)
   content_for :description,
     seo_excerpt(@novel.description, length: 220).presence ||
@@ -23,7 +23,7 @@
   add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Novels", novels_path], [seo_title, nil]]))
 %>
 <%
-  visible_editions = @novel.visible_editions.to_a.sort_by(&:publication_sort_key)
+  visible_editions = Edition.in_publication_order(@novel.visible_editions.to_a)
   visible_illustrations = visible_editions.flat_map(&:ordered_illustrations)
   all_illustrations = visible_illustrations.select do |illustration|
     illustration.display_image_source(style: :original).present?

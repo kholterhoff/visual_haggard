@@ -197,6 +197,55 @@ class Edition < ApplicationRecord
     publication_date_parts[:year]
   end
 
+  # Consecutive issues of one periodical more than this far apart are treated
+  # as separate serial runs.
+  SERIAL_RUN_GAP_MONTHS = 24
+
+  # Editions in publication order, except that each serial run (dated issues
+  # of the same periodical) stays together at the position of its first issue.
+  # Without this, a book dated only by year (e.g. "1923") sorts ahead of the
+  # January 1923 issue and splits a serial that crosses into the new year.
+  def self.in_publication_order(editions)
+    sorted = editions.sort_by(&:publication_sort_key)
+    run_for = {}.compare_by_identity
+    open_runs = {}
+
+    sorted.each do |edition|
+      key = edition.serial_run_key
+      next unless key
+
+      run = open_runs[key]
+      if run.nil? || edition.publication_month_index - run.last.publication_month_index > SERIAL_RUN_GAP_MONTHS
+        run = []
+        open_runs[key] = run
+      end
+      run << edition
+      run_for[edition] = run
+    end
+
+    sorted.each_with_object([]) do |edition, ordered|
+      run = run_for[edition]
+      if run.nil?
+        ordered << edition
+      elsif run.first.equal?(edition)
+        ordered.concat(run)
+      end
+    end
+  end
+
+  # The periodical an issue belongs to ("Hutchinson's Magazine" for
+  # "Hutchinson's Magazine, vol. 6, no. 33"), or nil when the edition is not a
+  # dated issue.
+  def serial_run_key
+    return unless publication_date_parts[:year] && publication_date_parts[:mon]
+
+    name.to_s.sub(/,?\s+(?:vol\.|no\.).*\z/im, "").squish.downcase.presence
+  end
+
+  def publication_month_index
+    publication_date_parts[:year] * 12 + publication_date_parts[:mon]
+  end
+
   def publication_sort_key
     parts = publication_date_parts
     year = parts[:year]
