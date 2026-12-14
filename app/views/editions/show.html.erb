@@ -6,7 +6,7 @@
     "#{@edition.display_title}: an illustrated edition of H. Rider Haggard's #{seo_novel_title}" \
     "#{seo_citation.present? ? " (#{seo_citation.chomp('.')})" : ''}, with its illustrations and illustrators."
   seo_image = @edition.display_cover_source(style: :original).presence ||
-    @edition.illustrations.map { |illustration| illustration.display_image_source(style: :original) }.find(&:present?)
+    @edition.ordered_illustrations.map { |illustration| illustration.display_image_source(style: :original) }.find(&:present?)
   content_for :social_image, absolute_image_url(seo_image) if seo_image.present?
   seo_illustrators = @edition.illustrations.filter_map(&:illustrator).uniq.reject(&:synthetic_placeholder?)
   seo_publisher = @edition.publisher.presence unless @edition.publisher == "Unknown"
@@ -32,7 +32,7 @@
   lead_illustration_source = nil
 
   if cover_source.blank?
-    lead_illustration = @edition.illustrations.find do |illustration|
+    lead_illustration = @edition.ordered_illustrations.find do |illustration|
       illustration.display_image_source(style: :original).present?
     end
     lead_illustration_source = lead_illustration&.display_image_source(style: :original)
@@ -144,7 +144,7 @@
         </div>
 
         <div class="record-gallery-grid">
-          <% @edition.illustrations.each do |illustration| %>
+          <% @edition.ordered_illustrations.each do |illustration| %>
             <%= link_to illustration_path(illustration), class: "record-gallery-card record-gallery-card-link", data: { back_to_top_target: "item" } do %>
               <% if illustration.display_image_source(style: :original).present? %>
                 <%= image_tag illustration.display_image_source(style: :original), alt: illustration.name, loading: "lazy", decoding: "async" %>

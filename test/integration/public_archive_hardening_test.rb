@@ -173,6 +173,23 @@ class PublicArchiveHardeningTest < ActionDispatch::IntegrationTest
     assert_select %(span[data-pagefind-filter="record_type"]), text: "illustrator"
   end
 
+  test "edition page lists illustrations in page order and leads with the first" do
+    novel = Novel.create!(name: "Lead Image Novel")
+    edition = novel.editions.create!(name: "Lead Image Edition")
+    # Entered out of order, with the higher id first, so neither entry order
+    # nor storage order matches the book.
+    edition.illustrations.create!(id: 900_003, name: "Later plate", page_number: "30", image_url: "https://example.com/later.jpg")
+    edition.illustrations.create!(id: 900_001, name: "Middle plate", page_number: "12", image_url: "https://example.com/middle.jpg")
+    edition.illustrations.create!(id: 900_002, name: "Frontispiece plate", page_number: "Frontispiece", image_url: "https://example.com/front.jpg")
+
+    get edition_path(edition)
+
+    assert_response :success
+    assert_select ".record-figure img[src='https://example.com/front.jpg']", count: 1
+    gallery = css_select(".record-gallery-card img").map { |img| img["src"] }
+    assert_equal %w[front middle later].map { |name| "https://example.com/#{name}.jpg" }, gallery
+  end
+
   test "illustration record shows edition publication metadata" do
     novel = Novel.create!(name: "Maiwa's Revenge; Or, The War of the Little Hand")
     edition = novel.editions.create!(

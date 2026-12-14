@@ -9,6 +9,21 @@ class Illustration < ApplicationRecord
   STRING_MAXIMUM = 255
   DESCRIPTION_MAXIMUM = 100_000
 
+  # Where each kind of page_number falls within an edition, from the outside
+  # of the book in. Numbered pages sit between front and end material.
+  PAGE_POSITION_RANKS = [
+    [/\Adust ?jackets?\z/i, 0],
+    [/\Aboards?\z/i, 1],
+    [/\A(covers?|wrappers?)\z/i, 2],
+    [/\Afrontispiece\z/i, 3],
+    [/\Afront mat(erial|ter)\z/i, 4]
+  ].freeze
+  ROMAN_PAGE_RANK = 5
+  ARABIC_PAGE_RANK = 6
+  END_MATERIAL_RANK = 7
+  UNPLACED_PAGE_RANK = 8
+  ROMAN_NUMERAL_VALUES = { "i" => 1, "v" => 5, "x" => 10, "l" => 50, "c" => 100 }.freeze
+
   belongs_to :edition
   belongs_to :illustrator, optional: true
   belongs_to :original_illustration, optional: true
@@ -133,6 +148,27 @@ class Illustration < ApplicationRecord
 
   def display_image_source(style: :original)
     image.attached? ? image : resolved_image_url(style:)
+  end
+
+  # Sort key for ordering illustrations within an edition: jacket, boards,
+  # cover, frontispiece and front material, then roman and arabic page
+  # numbers in order, then end material, then anything unlabeled. Ties keep
+  # entry (id) order.
+  def page_sort_key
+    marker = page_number.to_s.strip
+    rank, number =
+      if (fixed = PAGE_POSITION_RANKS.find { |pattern, _| marker.match?(pattern) })
+        [fixed.last, 0]
+      elsif marker.match?(/\A\d+\z/)
+        [ARABIC_PAGE_RANK, marker.to_i]
+      elsif marker.match?(/\A[ivxlc]+\z/i)
+        [ROMAN_PAGE_RANK, roman_numeral_value(marker)]
+      elsif marker.match?(/\Aend mat(erial|ter)\z/i)
+        [END_MATERIAL_RANK, 0]
+      else
+        [UNPLACED_PAGE_RANK, 0]
+      end
+    [rank, number, id.to_i]
   end
 
   def cover_related?
@@ -331,6 +367,14 @@ class Illustration < ApplicationRecord
     return unless supported
 
     public_send("#{group_column}=", public_send(group_column).to_s.strip.presence)
+  end
+
+  def roman_numeral_value(numeral)
+    values = numeral.downcase.chars.map { |char| ROMAN_NUMERAL_VALUES.fetch(char) }
+    values.each_with_index.sum do |value, index|
+      following = values[index + 1]
+      following && following > value ? -value : value
+    end
   end
 
   def paperclip_image_url(style:)

@@ -24,7 +24,7 @@
 %>
 <%
   visible_editions = @novel.visible_editions.to_a.sort_by(&:publication_sort_key)
-  visible_illustrations = visible_editions.flat_map(&:illustrations)
+  visible_illustrations = visible_editions.flat_map(&:ordered_illustrations)
   all_illustrations = visible_illustrations.select do |illustration|
     illustration.display_image_source(style: :original).present?
   end
@@ -142,7 +142,7 @@
           <% visible_editions.each do |edition| %>
             <% cover_source = edition.display_cover_source(style: :original) %>
             <% if cover_source.blank? %>
-              <% lead_illustration = edition.illustrations.find { |illustration| illustration.display_image_source(style: :original).present? } %>
+              <% lead_illustration = edition.ordered_illustrations.find { |illustration| illustration.display_image_source(style: :original).present? } %>
               <% cover_source = lead_illustration&.display_image_source(style: :original) %>
             <% end %>
             <article class="edition-card">

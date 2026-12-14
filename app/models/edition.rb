@@ -130,6 +130,12 @@ class Edition < ApplicationRecord
     candidates.compact.uniq
   end
 
+  # Illustrations as they fall in the book: jacket, boards, cover, front
+  # material, numbered pages, end material. See Illustration#page_sort_key.
+  def ordered_illustrations
+    illustrations.sort_by(&:page_sort_key)
+  end
+
   def display_cover_source(style: :original)
     cover_image.attached? ? cover_image : resolved_cover_url(style:)
   end
