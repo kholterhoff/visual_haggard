@@ -3,7 +3,7 @@
 ## Editor's Notes Belong To The Editor
 - Never write, edit, or append to an illustration's `editor_notes` (shown on the site as the Editor's Note). Kate Holterhoff writes every editor's note herself.
 - This applies to every route: scripts, `bin/rails runner`, seeds, migrations, rake tasks, ActiveAdmin forms, and bulk imports. Leave `editor_notes` blank on any record you create.
-- Put provenance or collection credit in its own field (e.g. the edition's `source`, such as "The Wade Burgess Collection"), never in `editor_notes`.
+- Put provenance or collection credit in its own field, never in `editor_notes`. Credit lives on each illustration's `source` (e.g. "The Wade Burgess Collection"); new illustrations default to their edition's `source`. When one edition holds images from different collectors, set each illustration's `source` so each collector is credited for their own images.
 - If a note seems useful (source details, a correction, what a plate illustrates), propose the wording to Kate in chat and let her decide whether to add it.
 - Do not delete or rewrite an existing editor's note unless Kate asks.
 

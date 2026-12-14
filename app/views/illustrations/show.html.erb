@@ -60,7 +60,7 @@
       edition.publisher,
       edition.publication_date,
       edition.publication_city,
-      edition.source,
+      @illustration.credit_source,
       @illustration.novel.name
     ]
   ) %>
@@ -142,9 +142,9 @@
             <dd><%= @illustration.page_number %></dd>
           <% end %>
 
-          <% if edition.source.present? && edition.source != "Unknown" %>
-            <dt>Edition Source</dt>
-            <dd><%= edition.source %></dd>
+          <% if @illustration.credit_source.present? %>
+            <dt>Source</dt>
+            <dd><%= @illustration.credit_source %></dd>
           <% end %>
 
           <% if @illustration.description.present? %>

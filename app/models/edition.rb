@@ -165,6 +165,15 @@ class Edition < ApplicationRecord
     name.presence || publication_date.presence || "Untitled Edition"
   end
 
+  # Every collection or library credited in this edition: the edition's own
+  # source (its cover) followed by any other credits on its illustrations.
+  def credit_sources
+    [source, *illustrations.map(&:source)]
+      .map { |value| value.to_s.strip }
+      .reject { |value| value.blank? || value == "Unknown" }
+      .uniq
+  end
+
   def publication_citation
     parts = []
     parts << publication_city if publication_city.present?

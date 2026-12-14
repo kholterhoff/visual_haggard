@@ -57,7 +57,7 @@
       edition_title: @edition.display_title,
       novel_name: @edition.novel.name,
       image: public_asset_url(pagefind_image_source),
-      summary: [@edition.publication_citation, @edition.source].compact.join(" "),
+      summary: [@edition.publication_citation, *@edition.credit_sources].compact.join(" "),
       publication_citation: @edition.publication_citation
     },
     body: [
@@ -65,7 +65,7 @@
       @edition.publisher,
       @edition.publication_date,
       @edition.publication_city,
-      @edition.source
+      *@edition.credit_sources
     ]
   ) %>
 
@@ -126,9 +126,12 @@
             <dd><%= @edition.publication_date %></dd>
           <% end %>
 
-          <% if @edition.source.present? && @edition.source != "Unknown" %>
-            <dt>Edition Source</dt>
-            <dd><%= @edition.source %></dd>
+          <% credit_sources = @edition.credit_sources %>
+          <% if credit_sources.any? %>
+            <dt><%= credit_sources.many? ? "Sources" : "Source" %></dt>
+            <% credit_sources.each do |credit_source| %>
+              <dd><%= credit_source %></dd>
+            <% end %>
           <% end %>
         </dl>
       </aside>

@@ -213,8 +213,30 @@ class PublicArchiveHardeningTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "1923"
     assert_includes response.body, "Publication City"
     assert_includes response.body, "London"
-    assert_includes response.body, "Edition Source"
+    assert_select "dt", text: "Source"
     assert_includes response.body, "Private Collection"
+  end
+
+  test "illustrations from different collectors in one edition are credited separately" do
+    novel = Novel.create!(name: "Shared Issue Novel")
+    edition = novel.editions.create!(name: "Shared Issue", source: "The Cover Collection")
+    cover = edition.illustrations.create!(name: "Cover image", page_number: "Cover", image_url: "https://example.com/cover.jpg")
+    plate = edition.illustrations.create!(name: "Plate image", source: "The Plate Collection", image_url: "https://example.com/plate.jpg")
+
+    get illustration_path(plate)
+    assert_response :success
+    assert_select "dt", text: "Source"
+    assert_select "dd", text: "The Plate Collection"
+    assert_select "dd", text: "The Cover Collection", count: 0
+
+    get illustration_path(cover)
+    assert_select "dd", text: "The Cover Collection"
+    assert_select "dd", text: "The Plate Collection", count: 0
+
+    get edition_path(edition)
+    assert_select "dt", text: "Sources"
+    assert_select "dd", text: "The Cover Collection"
+    assert_select "dd", text: "The Plate Collection"
   end
 
   test "biography page links referenced novels into the archive" do
@@ -614,7 +636,7 @@ class PublicArchiveHardeningTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "1923"
     assert_includes response.body, "Publication City"
     assert_includes response.body, "London"
-    assert_includes response.body, "Edition Source"
+    assert_select "dt", text: "Source"
     assert_includes response.body, "Private Collection"
   end
 

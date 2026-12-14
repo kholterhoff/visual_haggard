@@ -109,7 +109,7 @@ class HomeController < ApplicationController
         title: illustration.edition.display_title,
         subtitle: illustration.novel.name,
         detail: illustration.edition.publication_date,
-        source: illustration.edition.source,
+        source: illustration.credit_source,
         image_source: illustration.display_image_source(style: :original),
         path: illustration_path(illustration)
       }

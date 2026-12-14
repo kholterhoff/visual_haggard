@@ -39,11 +39,12 @@ class Illustration < ApplicationRecord
 
   before_validation :normalize_identical_image_group
   before_validation :normalize_text_moment_group
+  before_validation :inherit_edition_source, on: :create
   after_save :store_image_upload_in_legacy_s3
 
   validates :edition, presence: true
   validates :name, presence: true, length: { maximum: STRING_MAXIMUM }
-  validates :artist, :page_number,
+  validates :artist, :page_number, :source,
             length: { maximum: STRING_MAXIMUM }, allow_blank: true
   validates :identical_image_group, :text_moment_group, length: { maximum: STRING_MAXIMUM }, allow_blank: true
   validates :image_url, :image_thumbnail_url, :google_book_link, :gutenberg_link, :internet_archive_link,
@@ -54,6 +55,14 @@ class Illustration < ApplicationRecord
   validate :validate_image_upload
 
   delegate :novel, to: :edition
+
+  # The collection or library credited for this image. Credit lives on the
+  # illustration so images from different collectors can share an edition.
+  def credit_source
+    value = source.to_s.strip
+    value = edition&.source.to_s.strip if value.blank?
+    value.presence unless value == "Unknown"
+  end
 
   scope :browseable, lambda {
     joins(edition: :novel)
@@ -256,6 +265,10 @@ class Illustration < ApplicationRecord
   end
 
   private
+
+  def inherit_edition_source
+    self.source = edition&.source if source.blank?
+  end
 
   def validate_image_upload
     return if image_upload.blank?

@@ -8,6 +8,7 @@ ActiveAdmin.register Illustration do
                 :edition_id,
                 :illustrator_id,
                 :page_number,
+                :source,
                 :google_book_link,
                 :gutenberg_link,
                 :internet_archive_link,
@@ -66,6 +67,7 @@ ActiveAdmin.register Illustration do
       row("Novel") { |illustration| illustration.edition&.novel }
       row :illustrator
       row :page_number
+      row :source
       row :description
       row("Editor's Notes") { |illustration| illustration.editor_notes }
       row :tag_list
@@ -205,6 +207,7 @@ ActiveAdmin.register Illustration do
       f.input :name
       f.input :artist
       f.input :page_number
+      f.input :source, hint: "Collection or library credited for this image (e.g. The Chris Coquet Collection). Leave blank to use the edition's source."
       f.input :description, input_html: { rows: 8 }
       f.input :editor_notes, label: "Editor's Notes", input_html: { rows: 8 }
       f.input :tag_list,
