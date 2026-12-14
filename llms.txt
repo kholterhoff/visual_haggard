@@ -1,6 +1,6 @@
 # Visual Haggard: The Illustration Archive
 
-> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2183 illustrations from 559 editions of 64 works by 71 illustrators.
+> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2250 illustrations from 559 editions of 64 works by 73 illustrators.
 
 Each illustration page records its artist, edition, page number, publication date, publisher, publication city, and image source, and links to its novel, edition, and illustrator pages. Many illustrations also link to digitized copies of the text on Google Books, Project Gutenberg, or the Internet Archive.
 
@@ -104,6 +104,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Edmund Frederick](https://www.visualhaggard.org/illustrators/60/)
 - [Edward Whymper](https://www.visualhaggard.org/illustrators/15/)
 - [Ellis Silas](https://www.visualhaggard.org/illustrators/66/)
+- [Emanuel Hadherny](https://www.visualhaggard.org/illustrators/2/)
 - [Enos B. Comstock](https://www.visualhaggard.org/illustrators/16/)
 - [Esteban Maroto](https://www.visualhaggard.org/illustrators/73/)
 - [F. H. Townsend](https://www.visualhaggard.org/illustrators/17/)
@@ -137,6 +138,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Metro-Goldwyn-Mayer](https://www.visualhaggard.org/illustrators/58/)
 - [Michael Herring](https://www.visualhaggard.org/illustrators/68/)
 - [N. C. Wyeth](https://www.visualhaggard.org/illustrators/67/)
+- [Paul Hardy](https://www.visualhaggard.org/illustrators/5/)
 - [Quint](https://www.visualhaggard.org/illustrators/42/)
 - [R. Caton Woodville](https://www.visualhaggard.org/illustrators/29/)
 - [Robert Abbett](https://www.visualhaggard.org/illustrators/75/)
