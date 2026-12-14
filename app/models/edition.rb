@@ -13,7 +13,10 @@ class Edition < ApplicationRecord
   }.freeze
 
   belongs_to :novel
-  has_many :illustrations, dependent: :destroy
+  # Explicit order: without it Postgres returns rows in physical storage
+  # order, which shifts whenever a row is updated. Lower ids come first, so an
+  # edition's cover or front page is entered (or renumbered) to the lowest id.
+  has_many :illustrations, -> { order(:id) }, dependent: :destroy
   has_many :blog_posts, dependent: :destroy
 
   has_one_attached :cover_image, dependent: :purge_later
