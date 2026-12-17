@@ -65,7 +65,39 @@ class StaticSiteExporterTest < ActiveSupport::TestCase
     rewritten = exporter.rewrite_html_for_static(html)
 
     assert_includes rewritten, %(href="/novels/page/2/")
-    assert_includes rewritten, %(href="/novels#novel-archive-browse")
+    assert_includes rewritten, %(href="/novels/#novel-archive-browse")
+  end
+
+  test "links to exported pages with a trailing slash so they need no redirect" do
+    exporter = StaticSiteExporter.new(
+      output_root: Pathname("/tmp/visual_haggard_dist"),
+      precompile_assets: false,
+      copy_public_assets: false,
+      run_pagefind: false
+    )
+    html = <<~HTML
+      <html>
+        <body>
+          <a href="/illustrators/37">Jackson</a>
+          <a href="/editions/463#gallery">Gallery</a>
+          <a href="/illustrations/1004/">Already slashed</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="https://example.com/page">External</a>
+          <a href="//cdn.example.com/x">Protocol relative</a>
+          <form action="/search"></form>
+        </body>
+      </html>
+    HTML
+
+    rewritten = exporter.rewrite_html_for_static(html)
+
+    assert_includes rewritten, %(href="/illustrators/37/")
+    assert_includes rewritten, %(href="/editions/463/#gallery")
+    assert_includes rewritten, %(href="/illustrations/1004/")
+    assert_includes rewritten, %(href="/sitemap.xml")
+    assert_includes rewritten, %(href="https://example.com/page")
+    assert_includes rewritten, %(href="//cdn.example.com/x")
+    assert_includes rewritten, %(action="/search/")
   end
 
   test "writes github pages support files when exporting" do

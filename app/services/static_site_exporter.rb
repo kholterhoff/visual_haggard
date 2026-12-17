@@ -397,17 +397,36 @@ class StaticSiteExporter
     return value if value.blank?
     return value unless value.start_with?("/")
 
+    return value if value.start_with?("//")
+
     uri = URI.parse(value)
-    return value unless uri.path == novels_path
+    return static_page_path(uri) unless uri.path == novels_path
 
     query = Rack::Utils.parse_nested_query(uri.query)
-    return value if query["page"].blank?
+    return static_page_path(uri) if query["page"].blank?
 
     page_number = query["page"].to_i
-    rewritten = page_number <= 1 ? novels_path : "/novels/page/#{page_number}/"
+    rewritten = page_number <= 1 ? "#{novels_path}/" : "/novels/page/#{page_number}/"
     rewritten += "##{uri.fragment}" if uri.fragment.present?
     rewritten
   rescue URI::InvalidURIError
     value
+  end
+
+  # Every exported page is a directory index, so GitHub Pages answers
+  # "/novels/63" with a 301 to "/novels/63/". Linking to the slashed form
+  # directly saves crawlers a redirect hop for every internal link.
+  def static_page_path(uri)
+    path = uri.path.to_s
+    last_segment = path.split("/").last.to_s
+    file_like = last_segment.include?(".")
+    unless path.end_with?("/") || file_like || path.start_with?("/admin", "/rails/")
+      path = "#{path}/"
+    end
+
+    rewritten = path
+    rewritten += "?#{uri.query}" if uri.query.present?
+    rewritten += "##{uri.fragment}" if uri.fragment.present?
+    rewritten
   end
 end
