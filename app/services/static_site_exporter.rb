@@ -121,6 +121,11 @@ class StaticSiteExporter
         specs << RouteSpec.new(request_path: path, output_path: output_path_for(path))
       end
 
+      OriginalIllustration.order(:id).pluck(:id).each do |id|
+        path = original_illustration_path(id)
+        specs << RouteSpec.new(request_path: path, output_path: output_path_for(path))
+      end
+
       specs
     end
   end

@@ -46,6 +46,21 @@ class StaticSiteExporterTest < ActiveSupport::TestCase
     assert_equal Pathname("/tmp/visual_haggard_dist/illustrations/962/index.html"), exporter.output_path_for("/illustrations/962")
   end
 
+  test "exports a page for every original illustration" do
+    novel = Novel.create!(name: "Eric Brighteyes")
+    illustrator = Illustrator.create!(name: "Lancelot Speed")
+    original = OriginalIllustration.create!(novel: novel, illustrator: illustrator, title: "The Death of Eric")
+    exporter = StaticSiteExporter.new(
+      output_root: Pathname("/tmp/visual_haggard_dist"),
+      precompile_assets: false,
+      copy_public_assets: false,
+      run_pagefind: false
+    )
+
+    assert_includes exporter.route_specs.map { |spec| spec.output_path.to_s },
+                    "/tmp/visual_haggard_dist/original_illustrations/#{original.id}/index.html"
+  end
+
   test "rewrites novel pagination query links to static paths" do
     exporter = StaticSiteExporter.new(
       output_root: Pathname("/tmp/visual_haggard_dist"),
