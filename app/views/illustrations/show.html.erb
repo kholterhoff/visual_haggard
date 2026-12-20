@@ -117,6 +117,16 @@
             <dd><%= @illustration.artist %></dd>
           <% end %>
 
+          <% if (engraver = @illustration.engraver) %>
+            <dt><%= engraver.kind == "firm" ? "Engraving firm" : "Engraver" %></dt>
+            <dd>
+              <%= link_to engraver.name, engraver_path(engraver) %>
+              <% if @illustration.print_maker_mark.present? %>
+                (marked &ldquo;<%= @illustration.print_maker_mark %>&rdquo;)
+              <% end %>
+            </dd>
+          <% end %>
+
           <dt>Title</dt>
           <dd><%= display_illustration_title(@illustration) %></dd>
 
@@ -156,16 +166,6 @@
             <dd>
               <%= link_to printing_type.name, illustrations_path(printing_type: printing_type.slug), title: printing_type.definition %>
               <%= "(probable)" if @illustration.printing_type_certainty == "probable" %>
-            </dd>
-          <% end %>
-
-          <% if @illustration.print_maker.present? %>
-            <dt>Engraver or printer</dt>
-            <dd>
-              <%= link_to @illustration.print_maker, illustrations_path(print_maker: @illustration.print_maker) %>
-              <% if @illustration.print_maker_mark.present? %>
-                (marked &ldquo;<%= @illustration.print_maker_mark %>&rdquo;)
-              <% end %>
             </dd>
           <% end %>
 

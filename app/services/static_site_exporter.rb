@@ -90,6 +90,7 @@ class StaticSiteExporter
         RouteSpec.new(request_path: search_path, output_path: output_path_for(search_path)),
         RouteSpec.new(request_path: illustrations_path, output_path: output_path_for(illustrations_path)),
         RouteSpec.new(request_path: illustrators_path, output_path: output_path_for(illustrators_path)),
+        RouteSpec.new(request_path: engravers_path, output_path: output_path_for(engravers_path)),
         RouteSpec.new(request_path: novels_path, output_path: output_path_for(novels_path))
       ]
 
@@ -118,6 +119,11 @@ class StaticSiteExporter
 
       Illustrator.publicly_visible.order(:id).pluck(:id).each do |id|
         path = illustrator_path(id)
+        specs << RouteSpec.new(request_path: path, output_path: output_path_for(path))
+      end
+
+      Engraver.publicly_visible.order(:id).pluck(:id).each do |id|
+        path = engraver_path(id)
         specs << RouteSpec.new(request_path: path, output_path: output_path_for(path))
       end
 
@@ -290,6 +296,7 @@ class StaticSiteExporter
     lines << "- [Biography of H. Rider Haggard](#{site_url}/biography/): The author's life and career"
     lines << "- [Novels](#{site_url}/novels/): All works in the archive, by illustrated edition"
     lines << "- [Illustrators](#{site_url}/illustrators/): The artists who illustrated Haggard's fiction"
+    lines << "- [Engravers and Printers](#{site_url}/engravers/): The engravers and process firms who made the printing blocks"
     lines << "- [Illustrations](#{site_url}/illustrations/): Browse individual illustrations"
     lines << "- [Sitemap](#{site_url}/sitemap.xml): Every page in the archive"
     lines << ""

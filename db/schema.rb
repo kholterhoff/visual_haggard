@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_20_000000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_20_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -103,6 +103,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_20_000000) do
     t.index ["novel_id"], name: "index_editions_on_novel_id"
   end
 
+  create_table "engravers", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "kind", default: "person", null: false
+    t.text "bio"
+    t.bigint "illustrator_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["illustrator_id"], name: "index_engravers_on_illustrator_id"
+    t.index ["name"], name: "index_engravers_on_name", unique: true
+  end
+
   create_table "illustrations", id: :serial, force: :cascade do |t|
     t.string "name", limit: 255
     t.string "artist", limit: 255
@@ -132,13 +143,13 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_20_000000) do
     t.string "source"
     t.string "printing_type"
     t.string "printing_type_certainty"
-    t.string "print_maker"
     t.string "print_maker_mark"
+    t.bigint "engraver_id"
     t.index ["edition_id"], name: "index_illustrations_on_edition_id"
+    t.index ["engraver_id"], name: "index_illustrations_on_engraver_id"
     t.index ["identical_image_group"], name: "index_illustrations_on_identical_image_group"
     t.index ["illustrator_id"], name: "index_illustrations_on_illustrator_id"
     t.index ["original_illustration_id"], name: "index_illustrations_on_original_illustration_id"
-    t.index ["print_maker"], name: "index_illustrations_on_print_maker"
     t.index ["printing_type"], name: "index_illustrations_on_printing_type"
     t.index ["text_moment_group"], name: "index_illustrations_on_text_moment_group"
   end
@@ -216,7 +227,9 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_20_000000) do
   add_foreign_key "blog_posts", "illustrations", on_delete: :nullify
   add_foreign_key "blog_posts", "novels", on_delete: :nullify
   add_foreign_key "editions", "novels", on_delete: :cascade
+  add_foreign_key "engravers", "illustrators", on_delete: :nullify
   add_foreign_key "illustrations", "editions", on_delete: :cascade
+  add_foreign_key "illustrations", "engravers", on_delete: :nullify
   add_foreign_key "illustrations", "illustrators", on_delete: :nullify
   add_foreign_key "illustrations", "original_illustrations"
   add_foreign_key "original_illustrations", "illustrators"

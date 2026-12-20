@@ -16,8 +16,9 @@ const SECTION_CONFIG = {
     label: "Novel"
   },
   illustrators: {
-    filter: "illustrator",
-    singular: "illustrator",
+    // Engravers and printing firms are listed with the illustrators.
+    filter: { any: ["illustrator", "engraver"] },
+    singular: "artist",
     batchSize: 12,
     sectionId: "pagefind-search-illustrators",
     label: "Illustrator"
@@ -791,7 +792,7 @@ export default class extends Controller {
     return `
       <a class="search-card search-card--illustrator" href="${this.escapeAttribute(record.url)}">
         <div class="search-card-body">
-          <p class="search-card-kicker">Illustrator</p>
+          <p class="search-card-kicker">${this.escapeHtml(this.metaValue(record, "kicker") || "Illustrator")}</p>
           <h3>${this.escapeHtml(title)}</h3>
           ${this.renderFormattedExcerpt(summaryHtml, summary)}
         </div>

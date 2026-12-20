@@ -117,10 +117,12 @@ class ArchiveSearch
     query_tokens.reduce(scope) do |relation, token|
       relation.where(<<~SQL.squish, pattern: word_pattern(token), terms: SearchSynonyms.terms_for(token).presence || [""])
         concat_ws(' ', illustrations.name, illustrations.artist, illustrations.description,
-                  illustrations.printing_type, illustrations.print_maker, illustrations.print_maker_mark,
+                  illustrations.printing_type, illustrations.print_maker_mark,
                   illustrations.source, editions.name, editions.publisher, editions.publication_date, novels.name) ~* :pattern
         OR illustrations.printing_type IN (:terms)
-        OR illustrations.print_maker IN (:terms)
+        OR EXISTS (SELECT 1 FROM engravers
+                   WHERE engravers.id = illustrations.engraver_id
+                     AND (engravers.name ~* :pattern OR engravers.name IN (:terms)))
         OR EXISTS (SELECT 1 FROM illustrators
                    WHERE illustrators.id = illustrations.illustrator_id AND illustrators.name ~* :pattern)
         OR EXISTS (SELECT 1 FROM taggings

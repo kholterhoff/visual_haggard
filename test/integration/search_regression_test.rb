@@ -42,7 +42,7 @@ class SearchRegressionTest < ActionDispatch::IntegrationTest
   test "synonyms, plurals, and engravers find tagged illustrations without loose matches" do
     edition = Novel.create!(name: "Synonym Novel").editions.create!(name: "Synonym Edition")
     plate = edition.illustrations.create!(
-      name: "Plate one", tag_list: "Woman, Gun", printing_type: "Halftone", print_maker: "Swan Electric Engraving Company"
+      name: "Plate one", tag_list: "Woman, Gun", printing_type: "Halftone", engraver: Engraver.find_or_create_by!(name: "Swan Electric Engraving Company", kind: "firm")
     )
     edition.illustrations.create!(name: "Plate two", tag_list: "Manor house", printing_type: "Wood engraving")
 

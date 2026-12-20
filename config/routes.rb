@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   resources :illustrations, only: [:index, :show]
   resources :original_illustrations, only: [:show]
   resources :illustrators, only: [:index, :show]
+  resources :engravers, only: [:index, :show]
   resources :blog_posts, only: [:index, :show], path: 'blog'
   
   # Search route

@@ -49,7 +49,7 @@ class Illustration < ApplicationRecord
   validates :identical_image_group, :text_moment_group, length: { maximum: STRING_MAXIMUM }, allow_blank: true
   validates :image_url, :image_thumbnail_url, :google_book_link, :gutenberg_link, :internet_archive_link,
             length: { maximum: STRING_MAXIMUM }, allow_blank: true
-  validates :print_maker, :print_maker_mark, length: { maximum: STRING_MAXIMUM }, allow_blank: true
+  validates :print_maker_mark, length: { maximum: STRING_MAXIMUM }, allow_blank: true
   validates :printing_type, inclusion: { in: PrintingType::NAMES }, allow_blank: true
   validates :printing_type_certainty, inclusion: { in: PrintingType::CERTAINTIES }, allow_blank: true
   validates :description, :editor_notes, length: { maximum: DESCRIPTION_MAXIMUM }, allow_blank: true
@@ -58,6 +58,11 @@ class Illustration < ApplicationRecord
   validate :validate_image_upload
 
   delegate :novel, to: :edition
+  belongs_to :engraver, optional: true
+
+  def print_maker
+    engraver&.name
+  end
 
   # Everyday alternates for this image's tags, printing type, and engraver
   # ("firearm" for "Gun"), so a visitor's own words still find it.
@@ -121,11 +126,11 @@ class Illustration < ApplicationRecord
   end
 
   def self.ransackable_associations(_auth_object = nil)
-    %w[base_tags blog_posts edition illustrator tag_taggings taggings tags]
+    %w[base_tags blog_posts edition engraver illustrator tag_taggings taggings tags]
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[artist created_at description edition_id editor_notes id illustrator_id name page_number print_maker printing_type updated_at]
+    %w[artist created_at description edition_id editor_notes id illustrator_id name engraver_id page_number printing_type updated_at]
   end
 
   include PgSearch::Model

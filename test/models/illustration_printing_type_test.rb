@@ -17,7 +17,7 @@ class IllustrationPrintingTypeTest < ActiveSupport::TestCase
 
   test "search alternates cover tags, printing type, and engraver" do
     illustration = @edition.illustrations.create!(
-      name: "Plate", tag_list: "Gun", printing_type: "Halftone", print_maker: "Swan Electric Engraving Company"
+      name: "Plate", tag_list: "Gun", printing_type: "Halftone", engraver: Engraver.create!(name: "Swan Electric Engraving Company", kind: "firm")
     )
 
     assert_includes illustration.search_alternates, "firearm"

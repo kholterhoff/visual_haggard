@@ -123,6 +123,9 @@
         <% else %>
           <p class="illustrator-bio-fallback">No biographical note is currently available for this illustrator.</p>
         <% end %>
+        <% if @illustrator.engraver.present? %>
+          <p class="record-crosslink"><%= link_to "#{@illustrator.name} as engraver", engraver_path(@illustrator.engraver), class: "section-link" %></p>
+        <% end %>
       </div>
 
       <div class="illustrator-show-image">

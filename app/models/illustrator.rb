@@ -10,6 +10,8 @@ class Illustrator < ApplicationRecord
 
   has_many :illustrations, dependent: :destroy
   has_many :original_illustrations, dependent: :nullify
+  # The engraver record for an illustrator who also engraved.
+  has_one :engraver, dependent: :nullify
 
   validates :name, presence: true, length: { maximum: STRING_MAXIMUM }
   validates :bio, length: { maximum: BIO_MAXIMUM }, allow_blank: true

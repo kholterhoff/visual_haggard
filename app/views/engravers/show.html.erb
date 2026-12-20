@@ -1,0 +1,124 @@
+<% content_for :title, @engraver.name %>
+<%
+  content_for :description,
+    seo_excerpt(@engraver.bio, length: 220).presence ||
+      "#{@engraver.name}, #{@engraver.kind_label.downcase} of illustrations for H. Rider Haggard's fiction in Visual Haggard."
+  hero_image = @engraver.representative_image_source
+  content_for :social_image, absolute_image_url(hero_image) if hero_image.present?
+  add_structured_data(
+    "@type" => "ProfilePage",
+    "name" => @engraver.name,
+    "url" => canonical_url,
+    "isPartOf" => website_reference,
+    "mainEntity" => {
+      "@type" => @engraver.kind == "firm" ? "Organization" : "Person",
+      "name" => @engraver.name,
+      "description" => page_description,
+      "url" => canonical_url
+    }
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Engravers and Printers", engravers_path], [@engraver.name, nil]]))
+  total = @illustration_groups.sum { |group| group[:illustrations].size }
+%>
+
+<div class="illustrator-show-page engraver-show-page" data-pagefind-body>
+  <%= pagefind_record_data(
+    filters: { record_type: "engraver" },
+    meta: {
+      record_type: "engraver",
+      title: @engraver.name,
+      illustrator_name: @engraver.name,
+      kicker: @engraver.kind_label,
+      image: public_asset_url(hero_image),
+      summary: plain_text_excerpt(@engraver.bio.presence || @engraver.illustrator&.bio, length: 220),
+      summary_html: search_excerpt_html(@engraver.bio.presence || @engraver.illustrator&.bio, length: 220)
+    },
+    body: [@engraver.kind_label, @engraver.bio, SearchSynonyms.alternates_for(@engraver.name).join(", ")]
+  ) %>
+
+  <div class="page-shell">
+    <section class="illustrator-show-hero surface-panel">
+      <div class="illustrator-show-copy">
+        <p class="page-eyebrow"><%= link_to "Engravers and printers", engravers_path %> / <%= @engraver.kind_label %></p>
+        <h1 class="page-title"><%= @engraver.name %></h1>
+        <% bio = @engraver.bio.presence || @engraver.illustrator&.bio %>
+        <% if bio.present? %>
+          <div class="illustrator-bio">
+            <%= normalized_simple_format(bio) %>
+          </div>
+        <% elsif @engraver.kind == "unidentified" %>
+          <p class="illustrator-bio-fallback">This mark appears on the blocks listed below. Its maker has not yet been identified.</p>
+        <% else %>
+          <p class="illustrator-bio-fallback">Known in the archive from the signature on the blocks listed below.</p>
+        <% end %>
+        <% if @engraver.illustrator.present? %>
+          <p class="record-crosslink"><%= link_to "#{@engraver.illustrator.name} as illustrator", illustrator_path(@engraver.illustrator), class: "section-link" %></p>
+        <% end %>
+      </div>
+
+      <% if hero_image.present? %>
+        <div class="illustrator-show-image">
+          <div class="illustrator-show-image-frame">
+            <%= image_tag hero_image, alt: "Illustration engraved by #{@engraver.name}", class: "illustrator-show-image-img" %>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <% if @illustration_groups.any? %>
+      <section class="surface-panel illustrator-work-section" id="engraver-work-archive">
+        <div class="section-heading">
+          <div>
+            <h2><%= pluralize(total, "illustration") %> engraved by <%= @engraver.name %></h2>
+          </div>
+        </div>
+
+        <div class="meta-chip-row illustrator-work-jumps">
+          <% @illustration_groups.each do |group| %>
+            <%= link_to novel_work_title(group[:novel], short: true), "##{group[:anchor_id]}", class: "meta-chip meta-chip-link" %>
+          <% end %>
+        </div>
+
+        <div class="illustrator-work-groups">
+          <% @illustration_groups.each do |group| %>
+            <section class="illustrator-work-group" id="<%= group[:anchor_id] %>">
+              <div class="section-heading illustrator-work-group-heading">
+                <div>
+                  <p class="page-eyebrow"><%= group[:novel].record_label %></p>
+                  <h3>Illustrations from <%= novel_work_title(group[:novel]) %></h3>
+                </div>
+              </div>
+
+              <div class="illustrator-work-grid">
+                <% group[:illustrations].each do |illustration| %>
+                  <% edition_label = condensed_edition_label(illustration.edition, novel: group[:novel]) %>
+                  <article class="illustrator-work-card">
+                    <%= link_to illustration_path(illustration), class: "illustrator-work-link" do %>
+                      <div class="illustrator-work-image-frame">
+                        <% if (image_source = illustration.display_image_source(style: :original)).present? %>
+                          <%= image_tag image_source, alt: illustration.name, class: "illustrator-work-image", loading: "lazy", decoding: "async" %>
+                        <% else %>
+                          <div class="illustrator-grid-placeholder">No image available</div>
+                        <% end %>
+                      </div>
+                      <div class="illustrator-work-copy">
+                        <p class="illustrator-card-kicker"><%= illustration.printing_type.presence || "Illustration" %></p>
+                        <h4><span class="illustrator-work-title"><%= illustration.name.presence || "Untitled illustration" %></span></h4>
+                        <% if illustration.illustrator.present? %>
+                          <p>Drawn by <%= illustration.illustrator.name %></p>
+                        <% end %>
+                        <% if edition_label.present? %>
+                          <p><%= formatted_edition_label(edition_label) %></p>
+                        <% end %>
+                      </div>
+                    <% end %>
+                  </article>
+                <% end %>
+              </div>
+            </section>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+  </div>
+</div>

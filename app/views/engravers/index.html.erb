@@ -1,0 +1,59 @@
+<% content_for :title, "Engravers and Printers" %>
+<% content_for :description, "The wood engravers and process engraving firms who turned illustrators' drawings into printable blocks for H. Rider Haggard's fiction, from Edward Whymper to the Swan Electric Engraving Company." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Engravers and printers of H. Rider Haggard's illustrations",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Engravers and Printers", nil]]))
+  sections = {
+    "person" => ["Engravers", "Craftsmen who cut or etched the printing blocks, usually signing with “Sc.” (sculpsit, “engraved it”)."],
+    "firm" => ["Engraving firms", "Process houses that made photomechanical blocks: halftones, line blocks, and color work."],
+    "unidentified" => ["Unidentified marks", "Initials and monograms found on blocks whose makers have not yet been identified."]
+  }
+%>
+
+<div class="illustrators-page engravers-page">
+  <div class="page-shell">
+    <section class="page-hero illustrators-hero">
+      <div>
+        <p class="page-eyebrow">Engravers and printers</p>
+        <h1 class="page-title">The hands between the drawing and the page.</h1>
+        <p class="page-lead">An illustrator's drawing reached readers only after an engraver or process firm made it into a printing block. Each record lists the illustrations carrying that maker's mark.</p>
+        <div class="meta-chip-row illustrators-hero-meta">
+          <% sections.each do |kind, (heading, _)| %>
+            <% if @engravers_by_kind[kind].present? %>
+              <%= link_to heading, "#engravers-#{kind}", class: "meta-chip meta-chip-link" %>
+            <% end %>
+          <% end %>
+          <%= link_to "Illustrators", illustrators_path, class: "meta-chip meta-chip-link" %>
+        </div>
+      </div>
+    </section>
+
+    <% sections.each do |kind, (heading, explanation)| %>
+      <% engravers = @engravers_by_kind[kind] %>
+      <% next if engravers.blank? %>
+      <section class="surface-panel illustrator-directory" id="engravers-<%= kind %>">
+        <div class="section-heading">
+          <div>
+            <h2><%= heading %></h2>
+            <p class="engravers-section-note"><%= explanation %></p>
+          </div>
+        </div>
+
+        <div class="illustrator-directory-links engravers-directory-links">
+          <% engravers.each do |engraver| %>
+            <%= link_to engraver_path(engraver), class: "illustrator-link" do %>
+              <span class="illustrator-link-last-name"><%= engraver.name %></span>
+              <span class="illustrator-link-full-name"><%= pluralize(engraver.illustrations.size, "illustration") %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+  </div>
+</div>

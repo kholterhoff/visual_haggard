@@ -18,7 +18,7 @@ ActiveAdmin.register Illustration do
                 :tag_list,
                 :printing_type,
                 :printing_type_certainty,
-                :print_maker,
+                :engraver_id,
                 :print_maker_mark,
                 :image_upload
 
@@ -77,7 +77,7 @@ ActiveAdmin.register Illustration do
       row :tag_list
       row :printing_type
       row :printing_type_certainty
-      row :print_maker
+      row :engraver
       row :print_maker_mark
       row :image_url
       row :image_thumbnail_url
@@ -226,15 +226,10 @@ ActiveAdmin.register Illustration do
     f.inputs "Printing" do
       f.input :printing_type, as: :radio, collection: PrintingType::NAMES
       f.input :printing_type_certainty, as: :radio, collection: [["Certain", "certain"], ["Probable", "probable"]]
-      f.input :print_maker,
+      f.input :engraver,
               label: "Engraver or printer",
-              hint: "The engraver or process house that made the block, e.g. Swan Electric Engraving Company. Not the illustrator.",
-              input_html: { list: "print-makers" }
-      f.template.concat(
-        f.template.content_tag(:datalist, id: "print-makers") do
-          f.template.safe_join(Illustration.where.not(print_maker: [nil, ""]).distinct.order(:print_maker).pluck(:print_maker).map { |maker| f.template.tag.option(value: maker) })
-        end
-      )
+              collection: Engraver.order(:name),
+              hint: "Who made the printing block, e.g. Swan Electric Engraving Company. Add new ones under Engravers and Printers."
       f.input :print_maker_mark, label: "Mark", hint: "The mark as it appears in the image, e.g. Swantype."
     end
 
