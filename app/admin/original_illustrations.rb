@@ -79,7 +79,7 @@ ActiveAdmin.register OriginalIllustration do
       f.input :year, hint: "Optional year the artwork was created."
       f.input :medium, hint: "E.g. Oil on canvas, watercolor, pencil."
       f.input :dimensions, hint: "E.g. 24 × 36 cm."
-      f.input :source, hint: "Where the scan or image came from."
+      f.input :source, hint: %(Where the scan or image came from. URLs become links on the public page; use <a href="...">label</a> for custom link text.)
     end
 
     f.inputs "Image" do

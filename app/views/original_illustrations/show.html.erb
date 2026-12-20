@@ -61,7 +61,7 @@
 
           <% if @original_illustration.source.present? %>
             <dt>Source</dt>
-            <dd><%= @original_illustration.source %></dd>
+            <dd><%= linked_source(@original_illustration.source) %></dd>
           <% end %>
         </dl>
       </aside>

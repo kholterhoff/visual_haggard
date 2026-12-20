@@ -14,6 +14,26 @@ module ApplicationHelper
     link_to name, path, options.merge(class: classes.presence, aria: aria_options)
   end
 
+  # Renders a free-text source/citation field with working hyperlinks. Bare
+  # URLs in the text become links automatically; a hand-written
+  # <a href="...">label</a> tag is honored for custom link text. All other
+  # markup is stripped so unsafe HTML can't reach the public site.
+  def linked_source(text)
+    return if text.blank?
+
+    sanitized = sanitize(text, tags: %w[a], attributes: %w[href])
+    return sanitized if sanitized.include?("<a")
+
+    safe_join(
+      text.split(%r{(https?://[^\s<>"']+)}).map do |part|
+        next part unless part.match?(%r{\Ahttps?://})
+
+        url = part.sub(/[),.;:]+\z/, "")
+        safe_join([link_to(url, url), part[url.length..]])
+      end
+    )
+  end
+
   def normalized_simple_format(content)
     return "".html_safe if content.blank?
 
