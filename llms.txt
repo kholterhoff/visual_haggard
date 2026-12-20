@@ -1,6 +1,6 @@
 # Visual Haggard: The Illustration Archive
 
-> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2264 illustrations from 570 editions of 64 works by 74 illustrators.
+> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2270 illustrations from 570 editions of 64 works by 75 illustrators.
 
 Each illustration page records its artist, edition, page number, publication date, publisher, publication city, and image source, and links to its novel, edition, and illustrator pages. Many illustrations also link to digitized copies of the text on Google Books, Project Gutenberg, or the Internet Archive.
 
@@ -10,6 +10,7 @@ Each illustration page records its artist, edition, page number, publication dat
 - [Biography of H. Rider Haggard](https://www.visualhaggard.org/biography/): The author's life and career
 - [Novels](https://www.visualhaggard.org/novels/): All works in the archive, by illustrated edition
 - [Illustrators](https://www.visualhaggard.org/illustrators/): The artists who illustrated Haggard's fiction
+- [Engravers and Printers](https://www.visualhaggard.org/engravers/): The engravers and process firms who made the printing blocks
 - [Illustrations](https://www.visualhaggard.org/illustrations/): Browse individual illustrations
 - [Sitemap](https://www.visualhaggard.org/sitemap.xml): Every page in the archive
 
@@ -132,6 +133,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Ken Barr](https://www.visualhaggard.org/illustrators/61/)
 - [Lancelot Speed](https://www.visualhaggard.org/illustrators/27/)
 - [Laslett John Pott](https://www.visualhaggard.org/illustrators/53/)
+- [Lawrence Sterne Stevens](https://www.visualhaggard.org/illustrators/38/)
 - [Lee-Bradford](https://www.visualhaggard.org/illustrators/36/)
 - [Martin](https://www.visualhaggard.org/illustrators/71/)
 - [Maurice Greiffenhagen](https://www.visualhaggard.org/illustrators/4/)
