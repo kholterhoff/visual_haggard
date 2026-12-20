@@ -17,6 +17,9 @@
     <% if illustrator_name.present? %>
       <p><%= illustrator_name %></p>
     <% end %>
+    <% if illustration.printing_type.present? %>
+      <p><%= [illustration.printing_type, illustration.print_maker.presence].compact.join(", ") %></p>
+    <% end %>
     <% if edition&.publication_citation.present? %>
       <p class="search-card-citation"><%= edition.publication_citation %></p>
     <% end %>

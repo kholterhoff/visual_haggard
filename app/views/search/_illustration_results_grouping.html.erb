@@ -59,6 +59,8 @@
                 <p class="search-illustration-group-meta"><%= novel_work_title(group[:novel]) %></p>
               <% when :illustrator %>
                 <h3>Illustrations by <%= group[:title] %></h3>
+              <% else %>
+                <h3><%= group[:title] %></h3>
               <% end %>
             </div>
             <p class="search-illustration-group-count"><%= pluralize(group[:illustrations].size, "illustration") %></p>

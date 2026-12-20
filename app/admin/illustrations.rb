@@ -16,6 +16,10 @@ ActiveAdmin.register Illustration do
                 :is_same_gutenberg_edition,
                 :is_same_internet_archive_edition,
                 :tag_list,
+                :printing_type,
+                :printing_type_certainty,
+                :print_maker,
+                :print_maker_mark,
                 :image_upload
 
   includes :illustrator, { edition: :novel }, image_attachment: :blob
@@ -71,6 +75,10 @@ ActiveAdmin.register Illustration do
       row :description
       row("Editor's Notes") { |illustration| illustration.editor_notes }
       row :tag_list
+      row :printing_type
+      row :printing_type_certainty
+      row :print_maker
+      row :print_maker_mark
       row :image_url
       row :image_thumbnail_url
       row :identical_image_group if Illustration.identical_image_group_supported?
@@ -212,7 +220,22 @@ ActiveAdmin.register Illustration do
       f.input :editor_notes, label: "Editor's Notes", input_html: { rows: 8 }
       f.input :tag_list,
               input_html: { value: f.object.tag_list.join(", ") },
-              hint: "Comma-separated keywords used by archive search."
+              hint: "Comma-separated keywords used by archive search. Use one singular form (Elephant, not Elephants); plurals and synonyms are found automatically."
+    end
+
+    f.inputs "Printing" do
+      f.input :printing_type, as: :radio, collection: PrintingType::NAMES
+      f.input :printing_type_certainty, as: :radio, collection: [["Certain", "certain"], ["Probable", "probable"]]
+      f.input :print_maker,
+              label: "Engraver or printer",
+              hint: "The engraver or process house that made the block, e.g. Swan Electric Engraving Company. Not the illustrator.",
+              input_html: { list: "print-makers" }
+      f.template.concat(
+        f.template.content_tag(:datalist, id: "print-makers") do
+          f.template.safe_join(Illustration.where.not(print_maker: [nil, ""]).distinct.order(:print_maker).pluck(:print_maker).map { |maker| f.template.tag.option(value: maker) })
+        end
+      )
+      f.input :print_maker_mark, label: "Mark", hint: "The mark as it appears in the image, e.g. Swantype."
     end
 
     f.inputs "Image" do

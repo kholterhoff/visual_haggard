@@ -38,4 +38,39 @@ class SearchRegressionTest < ActionDispatch::IntegrationTest
     assert_select %(#search-novels a.search-card[href="#{novel_path(novel)}"] .search-card-excerpt cite.work-title), text: "Search Formatting Novel"
     assert_select %(#search-novels a.search-card[href="#{novel_path(novel)}"] .search-card-excerpt cite.work-title), text: "She"
   end
+
+  test "synonyms, plurals, and engravers find tagged illustrations without loose matches" do
+    edition = Novel.create!(name: "Synonym Novel").editions.create!(name: "Synonym Edition")
+    plate = edition.illustrations.create!(
+      name: "Plate one", tag_list: "Woman, Gun", printing_type: "Halftone", print_maker: "Swan Electric Engraving Company"
+    )
+    edition.illustrations.create!(name: "Plate two", tag_list: "Manor house", printing_type: "Wood engraving")
+
+    ["women", "firearm", "Swantype", "half-tone", "women halftone"].each do |query|
+      assert_equal [plate.id], ArchiveSearch.new(query:, page: 1).illustrations.map(&:id), query
+    end
+    assert_equal 0, ArchiveSearch.new(query: "man", page: 1).illustration_count
+  end
+
+  test "printing type radio buttons narrow illustration results" do
+    edition = Novel.create!(name: "Radio Novel").editions.create!(name: "Radio Edition")
+    halftone = edition.illustrations.create!(name: "Zebra one", printing_type: "Halftone")
+    engraving = edition.illustrations.create!(name: "Zebra two", printing_type: "Wood engraving")
+
+    get search_path, params: { search: "zebra", printing_type: "halftone" }
+
+    assert_response :success
+    assert_select %(#search-illustrations input[type="radio"][name="printing_type"][value="halftone"][checked])
+    assert_select %(#search-illustrations input[type="radio"][name="printing_type"]), count: PrintingType::ALL.size + 1
+    assert_select %(#search-illustrations a[href="#{illustration_path(halftone)}"])
+    assert_select %(#search-illustrations a[href="#{illustration_path(engraving)}"]), count: 0
+
+    get illustration_path(halftone)
+    assert_select %([data-pagefind-filter*="printing_type"])
+    assert_select %(a[href="#{illustrations_path(printing_type: "halftone")}"]), text: "Halftone"
+
+    get illustrations_path
+    assert_select %(input[type="radio"][name="printing_type"]), count: PrintingType::ALL.size + 1
+    assert_select %(a[data-printing-type="Halftone"][href="#{illustration_path(halftone)}"])
+  end
 end

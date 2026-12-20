@@ -12,12 +12,12 @@
 %>
 
 <div class="illustrations-page">
-  <div class="page-shell">
+  <div class="page-shell" data-controller="illustration-filter">
     <section class="page-hero illustrations-hero">
       <div>
         <p class="page-eyebrow">Illustration archive</p>
         <h1 class="page-title">Browse individual artworks across the archive.</h1>
-        <p class="page-lead">Move from an image to its edition, novel, and illustrator without losing the surrounding bibliographic context.</p>
+        <p class="page-lead">Sort by printing type, engraver, or printer, then follow any image to its edition, novel, and illustrator.</p>
       </div>
 
       <div class="meta-chip-row illustrations-hero-meta">
@@ -29,11 +29,48 @@
     </section>
 
     <% if @illustrations.any? %>
+      <section class="surface-panel illustrations-filter" aria-label="Filter illustrations">
+        <%= render "shared/printing_type_radios",
+          name: "printing_type",
+          counts: @illustrations.filter_map(&:printing_type).tally,
+          selected: nil,
+          input_data: { illustration_filter_target: "type", action: "illustration-filter#update" } %>
+        <p class="printing-type-definition" data-illustration-filter-target="definition" aria-live="polite"></p>
+
+        <div class="illustrations-filter-row">
+          <div class="illustrations-filter-field">
+            <%= label_tag :print_maker, "Engraver or printer" %>
+            <%= select_tag :print_maker,
+              options_for_select(@illustrations.filter_map { |illustration| illustration.print_maker.presence }.tally.sort_by { |maker, _| maker.downcase }.map { |maker, count| ["#{maker} (#{count})", maker] }),
+              include_blank: "All engravers and printers",
+              data: { illustration_filter_target: "maker", action: "illustration-filter#update" } %>
+          </div>
+
+          <fieldset class="illustrations-filter-arrange">
+            <legend>Group by</legend>
+            <% [["", "Archive order"], ["printing_type", "Printing type"], ["print_maker", "Engraver or printer"]].each do |value, text| %>
+              <label class="printing-type-option">
+                <%= radio_button_tag :arrange, value, value.blank?, id: "arrange_#{value.presence || "archive"}",
+                  data: { illustration_filter_target: "arrange", action: "illustration-filter#update" } %>
+                <span><%= text %></span>
+              </label>
+            <% end %>
+          </fieldset>
+
+          <p class="illustrations-filter-status">
+            <span data-illustration-filter-target="count" role="status"><%= number_with_delimiter(@illustrations.size) %> illustrations shown</span>
+            <button type="button" class="ui-button ui-button--secondary" data-action="illustration-filter#reset">Clear filters</button>
+          </p>
+        </div>
+      </section>
+
       <section class="surface-panel illustrations-grid-panel">
-        <div class="illustrations-grid-page">
+        <p data-illustration-filter-target="empty" hidden>No illustrations match these choices.</p>
+        <div class="illustrations-grid-page" data-illustration-filter-target="grid">
           <% @illustrations.each do |illustration| %>
             <% image_source = illustration.display_image_source(style: :original) %>
-            <%= link_to illustration_path(illustration), class: "illustration-card illustration-card--linked" do %>
+            <%= link_to illustration_path(illustration), class: "illustration-card illustration-card--linked",
+              data: { illustration_filter_target: "card", printing_type: illustration.printing_type, print_maker: illustration.print_maker } do %>
               <% if image_source.present? %>
                 <div class="illustration-card-image-frame">
                   <%= image_tag image_source, alt: illustration.name, loading: "lazy", decoding: "async" %>
@@ -49,6 +86,9 @@
                 <h2><%= display_illustration_title(illustration, class_name: "illustration-card-title-link") %></h2>
                 <p class="illustration-card-meta"><%= formatted_edition_title(illustration.edition) %></p>
                 <p class="illustration-card-meta"><%= novel_work_title(illustration.novel) %></p>
+                <% if illustration.printing_type.present? %>
+                  <p class="illustration-card-meta"><%= illustration.printing_type %></p>
+                <% end %>
               </div>
             <% end %>
           <% end %>

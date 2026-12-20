@@ -11,6 +11,14 @@ module SearchHelper
     illustrator: {
       tab_label: "By illustrator",
       eyebrow: "Illustrator"
+    },
+    printing_type: {
+      tab_label: "By printing type",
+      eyebrow: "Printing type"
+    },
+    print_maker: {
+      tab_label: "By engraver or printer",
+      eyebrow: "Engraver or printer"
     }
   }.freeze
 
@@ -31,7 +39,9 @@ module SearchHelper
     groups = {
       novel: build_search_illustration_groups(records, :novel),
       edition: build_search_illustration_groups(records, :edition),
-      illustrator: build_search_illustration_groups(records, :illustrator)
+      illustrator: build_search_illustration_groups(records, :illustrator),
+      printing_type: build_search_illustration_groups(records, :printing_type),
+      print_maker: build_search_illustration_groups(records, :print_maker)
     }
 
     visible_groupings = SEARCH_ILLUSTRATION_GROUPING_CONFIG.keys.select { |grouping| groups[grouping].size > 1 }
@@ -86,6 +96,12 @@ module SearchHelper
               title: record[:illustrator_name]
             }
           ]
+        when :printing_type
+          title = record[:illustration].printing_type.presence || "Printing type not recorded"
+          ["printing-type-#{title}", { title: title }]
+        when :print_maker
+          title = record[:illustration].print_maker.presence || "No engraver or printer identified"
+          ["print-maker-#{title}", { title: title }]
         end
 
       groups[group_key] ||= group_data.merge(illustrations: [])

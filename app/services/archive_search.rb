@@ -2,11 +2,14 @@ class ArchiveSearch
   ILLUSTRATIONS_PER_PAGE = 36
   SECTION_LIMIT = 12
 
-  attr_reader :query, :page
+  attr_reader :query, :page, :printing_type
 
-  def initialize(query:, page:)
+  # printing_type narrows the illustration results to one PrintingType name or
+  # slug; anything else is ignored.
+  def initialize(query:, page:, printing_type: nil)
     @query = query.to_s.squish
     @page = page
+    @printing_type = PrintingType::ALL.find { |type| [type.name, type.slug].include?(printing_type.to_s) }&.name
   end
 
   def blank?
@@ -36,6 +39,17 @@ class ArchiveSearch
 
   def illustration_count
     blank? ? 0 : ranked_count(illustration_ranked_sql)
+  end
+
+  # How many matches each printing type holds, before any type is chosen.
+  def printing_type_counts
+    return {} if blank?
+
+    @printing_type_counts ||= Illustration
+      .where("illustrations.id IN (SELECT id FROM (#{illustration_matches_sql(nil)}) printing_type_matches)")
+      .where.not(printing_type: [nil, ""])
+      .group(:printing_type)
+      .count
   end
 
   def novels
@@ -87,11 +101,34 @@ class ArchiveSearch
   end
 
   def illustration_ranked_sql
-    @illustration_ranked_sql ||= ranked_sql(
-      Illustration.browseable.search_all(query),
-      apply_token_filters(Illustration.browseable.joins(edition: :novel).distinct, "novels.name"),
-      apply_token_filters(Illustration.browseable.joins(:tags).distinct, "tags.name")
-    )
+    @illustration_ranked_sql ||= illustration_matches_sql(printing_type)
+  end
+
+  def illustration_matches_sql(type)
+    scope = Illustration.browseable
+    scope = scope.where(printing_type: type) if type
+
+    ranked_sql(scope.search_all(query), illustrations_matching_every_word(scope))
+  end
+
+  # Each word may match a different part of the record, so "Ayesha halftone" or
+  # "women elephant" finds illustrations where both hold.
+  def illustrations_matching_every_word(scope)
+    query_tokens.reduce(scope) do |relation, token|
+      relation.where(<<~SQL.squish, pattern: word_pattern(token), terms: SearchSynonyms.terms_for(token).presence || [""])
+        concat_ws(' ', illustrations.name, illustrations.artist, illustrations.description,
+                  illustrations.printing_type, illustrations.print_maker, illustrations.print_maker_mark,
+                  illustrations.source, editions.name, editions.publisher, editions.publication_date, novels.name) ~* :pattern
+        OR illustrations.printing_type IN (:terms)
+        OR illustrations.print_maker IN (:terms)
+        OR EXISTS (SELECT 1 FROM illustrators
+                   WHERE illustrators.id = illustrations.illustrator_id AND illustrators.name ~* :pattern)
+        OR EXISTS (SELECT 1 FROM taggings
+                   INNER JOIN tags ON tags.id = taggings.tag_id
+                   WHERE taggings.taggable_type = 'Illustration' AND taggings.taggable_id = illustrations.id
+                     AND (tags.name ~* :pattern OR tags.name IN (:terms)))
+      SQL
+    end
   end
 
   def illustration_page_ids
@@ -101,7 +138,7 @@ class ArchiveSearch
   def novel_ranked_sql
     @novel_ranked_sql ||= ranked_sql(
       Novel.publicly_visible.search_by_name_and_description(query),
-      apply_token_filters(Novel.publicly_visible.joins(:tags).distinct, "tags.name")
+      apply_tag_filters(Novel.publicly_visible.joins(:tags).distinct)
     )
   end
 
@@ -125,10 +162,7 @@ class ArchiveSearch
   def illustrator_ranked_sql
     @illustrator_ranked_sql ||= ranked_sql(
       Illustrator.publicly_visible.search_by_name_and_bio(query),
-      apply_token_filters(
-        Illustrator.publicly_visible.joins(illustrations: [:tags, { edition: :novel }]).distinct,
-        "tags.name"
-      )
+      apply_tag_filters(Illustrator.publicly_visible.joins(illustrations: [:tags, { edition: :novel }]).distinct)
     )
   end
 
@@ -137,7 +171,7 @@ class ArchiveSearch
   end
 
   def matching_tag_scope
-    @matching_tag_scope ||= apply_token_filters(ActsAsTaggableOn::Tag.order(:name), "tags.name")
+    @matching_tag_scope ||= apply_tag_filters(ActsAsTaggableOn::Tag.order(:name))
   end
 
   def ordered_records(scope, ids)
@@ -182,10 +216,19 @@ class ArchiveSearch
     connection.select_value("SELECT COUNT(*) FROM (#{sql}) ranked_match_count").to_i
   end
 
-  def apply_token_filters(scope, column_name)
+  def apply_tag_filters(scope)
     query_tokens.reduce(scope) do |relation, token|
-      relation.where("#{column_name} ILIKE ?", wildcard(token))
+      relation.where("tags.name ~* :pattern OR tags.name IN (:terms)",
+                     pattern: word_pattern(token), terms: SearchSynonyms.terms_for(token).presence || [""])
     end
+  end
+
+  # Matches whole words in singular or plural. Longer words may also start a
+  # word ("eleph"), but "man" must not find "manor".
+  def word_pattern(token)
+    forms = SearchSynonyms.word_forms(token).map { |form| form.split.map { |word| Regexp.escape(word) }.join("[^[:alnum:]]+") }
+    ending = token.length >= 4 ? "" : "\\M"
+    "\\m(#{forms.join('|')})#{ending}"
   end
 
   def apply_token_filters_with_or(scope, column_names)
@@ -196,7 +239,7 @@ class ArchiveSearch
   end
 
   def query_tokens
-    @query_tokens ||= query.scan(/[[:alnum:]]+/).presence || [query]
+    @query_tokens ||= SearchSynonyms.units_in(query).presence || [query]
   end
 
   def wildcard(token)

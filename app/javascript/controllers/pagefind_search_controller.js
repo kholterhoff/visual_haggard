@@ -24,6 +24,11 @@ const SECTION_CONFIG = {
   }
 }
 
+// Printing groups only make sense across the whole result set, so choosing one
+// loads up to this many results at once.
+const PRINTING_GROUPING_LIMIT = 300
+const UNIDENTIFIED_PRINTER = "No engraver or printer identified"
+
 const ILLUSTRATION_GROUPING_CONFIG = {
   novel: {
     tabLabel: "By novel",
@@ -36,6 +41,14 @@ const ILLUSTRATION_GROUPING_CONFIG = {
   illustrator: {
     tabLabel: "By illustrator",
     eyebrow: "Illustrator"
+  },
+  printingType: {
+    tabLabel: "By printing type",
+    eyebrow: "Printing type"
+  },
+  printMaker: {
+    tabLabel: "By engraver or printer",
+    eyebrow: "Engraver or printer"
   }
 }
 
@@ -46,6 +59,7 @@ export default class extends Controller {
     "status",
     "announcer",
     "jumpChips",
+    "printingType",
     "illustrationsSection",
     "illustrationsCount",
     "illustrationsResults",
@@ -106,6 +120,8 @@ export default class extends Controller {
 
     try {
       pagefind = await import("/pagefind/pagefind.js")
+      // Result counts per printing type are only returned once filters are loaded.
+      await pagefind.filters()
     } catch (error) {
       console.error("Pagefind could not be loaded", error)
       this.setBusy(false)
@@ -125,9 +141,14 @@ export default class extends Controller {
             filters: { record_type: config.filter }
           })
 
+          if (key === "illustrations") {
+            this.showPrintingTypeCounts(response)
+            this.noteAvailablePrinters(response)
+          }
           return [key, response.results || []]
         })
       )
+      this.pagefind = pagefind
 
       this.resultHandles = Object.fromEntries(searches)
 
@@ -153,6 +174,52 @@ export default class extends Controller {
       this.showStatus("Static search is unavailable right now. Rebuild the Pagefind index before previewing the published archive.")
       this.announce("Static search is unavailable right now.")
     }
+  }
+
+  // Counts come from the unfiltered search, so every choice stays in view while
+  // one is selected.
+  showPrintingTypeCounts(response) {
+    const counts = response.filters?.printing_type || {}
+
+    this.printingTypeTargets.forEach((input) => {
+      const name = input.dataset.printingTypeName
+      if (!name) {
+        input.checked = true
+        return
+      }
+
+      const count = counts[name] || 0
+      const option = input.closest("label")
+      input.disabled = count === 0
+      input.checked = false
+      option.classList.toggle("is-empty", count === 0)
+      option.querySelector("[data-printing-type-count]").textContent = `(${this.formatNumber(count)})`
+    })
+  }
+
+  async filterPrintingType(event) {
+    if (!this.pagefind) return
+
+    const query = this.query
+    const name = event.currentTarget.dataset.printingTypeName
+    const filters = { record_type: SECTION_CONFIG.illustrations.filter }
+    if (name) filters.printing_type = name
+
+    const request = (this.printingTypeRequest = (this.printingTypeRequest || 0) + 1)
+    const response = await this.pagefind.search(query, { filters })
+    if (request !== this.printingTypeRequest || query !== this.query) return
+
+    this.noteAvailablePrinters(response)
+    this.resultHandles.illustrations = response.results || []
+    await this.renderNextBatch("illustrations", { reset: true })
+    this.renderJumpChips()
+
+    const count = this.resultHandles.illustrations.length
+    this.announce(`${this.formatNumber(count)} ${this.pluralize(count, "illustration")}${name ? `, ${name}` : ""}.`)
+  }
+
+  submitPrintingType(event) {
+    event.currentTarget.form.requestSubmit()
   }
 
   async loadMore(event) {
@@ -269,7 +336,7 @@ export default class extends Controller {
     return this.pagefindAvailabilityPromise
   }
 
-  async renderNextBatch(type, { reset = false } = {}) {
+  async renderNextBatch(type, { reset = false, size = null } = {}) {
     const config = SECTION_CONFIG[type]
     const handles = this.resultHandles[type] || []
     const sectionTarget = this[`${type}SectionTarget`]
@@ -294,7 +361,7 @@ export default class extends Controller {
     }
 
     const alreadyRendered = this.renderedCounts[type] || 0
-    const nextHandles = handles.slice(alreadyRendered, alreadyRendered + config.batchSize)
+    const nextHandles = handles.slice(alreadyRendered, alreadyRendered + (size || config.batchSize))
     const records = await Promise.all(nextHandles.map((handle) => handle.data()))
     const accumulatedRecords = reset ? records : (this.renderedRecords[type] || []).concat(records)
     this.renderedRecords[type] = accumulatedRecords
@@ -313,7 +380,7 @@ export default class extends Controller {
     moreTarget.hidden = this.renderedCounts[type] >= handles.length
   }
 
-  switchIllustrationGrouping(event) {
+  async switchIllustrationGrouping(event) {
     const grouping = event.params.grouping
     if (!grouping) return
 
@@ -322,6 +389,19 @@ export default class extends Controller {
 
     this.illustrationGrouping = grouping
     this.applyIllustrationGrouping(root, grouping)
+
+    const missing = Math.min(this.resultHandles.illustrations.length, PRINTING_GROUPING_LIMIT) - this.renderedCounts.illustrations
+    if (["printingType", "printMaker"].includes(grouping) && missing > 0) {
+      await this.renderNextBatch("illustrations", { size: missing })
+    }
+  }
+
+  // Offer the engraver grouping when some, but not all, results share a maker,
+  // even if none of the results loaded so far has one.
+  noteAvailablePrinters(response) {
+    const total = (response.results || []).length
+    const counts = Object.values(response.filters?.print_maker || {})
+    this.printersVary = counts.some((count) => count > 0 && count < total)
   }
 
   renderJumpChips() {
@@ -396,6 +476,7 @@ export default class extends Controller {
     const novelWorkType = this.metaValue(record, "novel_work_type")
     const illustratorName = this.metaValue(record, "illustrator_name")
     const publicationCitation = this.metaValue(record, "publication_citation")
+    const printing = [this.metaValue(record, "printing_type"), this.metaValue(record, "print_maker")].filter(Boolean).join(", ")
     const image = this.metaValue(record, "image")
     const renderedTitle = novelName && title === novelName ? this.renderNarrativeTitle(title, novelWorkType) : this.escapeHtml(title)
 
@@ -407,6 +488,7 @@ export default class extends Controller {
           <h3>${renderedTitle}</h3>
           ${novelName ? `<p><strong>${this.renderNarrativeTitle(novelName, novelWorkType)}</strong></p>` : ""}
           ${illustratorName ? `<p>${this.escapeHtml(illustratorName)}</p>` : ""}
+          ${printing ? `<p>${this.escapeHtml(printing)}</p>` : ""}
           ${publicationCitation ? `<p class="search-card-citation">${this.escapeHtml(publicationCitation)}</p>` : ""}
         </div>
       </a>
@@ -433,7 +515,9 @@ export default class extends Controller {
     const groupMaps = {
       novel: new Map(),
       edition: new Map(),
-      illustrator: new Map()
+      illustrator: new Map(),
+      printingType: new Map(),
+      printMaker: new Map()
     }
 
     records.forEach((record) => {
@@ -447,14 +531,23 @@ export default class extends Controller {
       this.pushIllustrationGroup(groupMaps.novel, `novel:${novelName}`, { novelName, novelWorkType, novelRecordLabel }, record)
       this.pushIllustrationGroup(groupMaps.edition, `edition:${novelName}:${editionTitle}:${publicationCitation}`, { title: editionTitle, novelName, novelWorkType }, record)
       this.pushIllustrationGroup(groupMaps.illustrator, `illustrator:${illustratorName}`, { title: illustratorName }, record)
+
+      const printingType = this.metaValue(record, "printing_type") || "Printing type not recorded"
+      const printMaker = this.metaValue(record, "print_maker") || UNIDENTIFIED_PRINTER
+      this.pushIllustrationGroup(groupMaps.printingType, `printingType:${printingType}`, { title: printingType }, record)
+      this.pushIllustrationGroup(groupMaps.printMaker, `printMaker:${printMaker}`, { title: printMaker }, record)
     })
 
     const groups = {
       novel: Array.from(groupMaps.novel.values()),
       edition: Array.from(groupMaps.edition.values()),
-      illustrator: Array.from(groupMaps.illustrator.values())
+      illustrator: Array.from(groupMaps.illustrator.values()),
+      printingType: Array.from(groupMaps.printingType.values()),
+      printMaker: Array.from(groupMaps.printMaker.values()).sort((a, b) => this.isUnidentifiedPrinter(a) - this.isUnidentifiedPrinter(b))
     }
-    const visibleGroupings = Object.keys(ILLUSTRATION_GROUPING_CONFIG).filter((grouping) => groups[grouping].length > 1)
+    const visibleGroupings = Object.keys(ILLUSTRATION_GROUPING_CONFIG).filter((grouping) => {
+      return groups[grouping].length > 1 || (grouping === "printMaker" && this.printersVary)
+    })
 
     const activeGrouping =
       visibleGroupings.includes(this.illustrationGrouping) ? this.illustrationGrouping :
@@ -466,6 +559,10 @@ export default class extends Controller {
       visibleGroupings,
       activeGrouping
     }
+  }
+
+  isUnidentifiedPrinter(group) {
+    return Number(group.title === UNIDENTIFIED_PRINTER)
   }
 
   pushIllustrationGroup(groupMap, key, attributes, record) {
@@ -559,6 +656,9 @@ export default class extends Controller {
         return `<h3>${this.renderEditionLabel(group.title)}</h3>`
       case "illustrator":
         return `<h3>Illustrations by ${this.escapeHtml(group.title)}</h3>`
+      case "printingType":
+      case "printMaker":
+        return `<h3>${this.escapeHtml(group.title)}</h3>`
       default:
         return ""
     }

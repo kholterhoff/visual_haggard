@@ -49,12 +49,23 @@ class Illustration < ApplicationRecord
   validates :identical_image_group, :text_moment_group, length: { maximum: STRING_MAXIMUM }, allow_blank: true
   validates :image_url, :image_thumbnail_url, :google_book_link, :gutenberg_link, :internet_archive_link,
             length: { maximum: STRING_MAXIMUM }, allow_blank: true
+  validates :print_maker, :print_maker_mark, length: { maximum: STRING_MAXIMUM }, allow_blank: true
+  validates :printing_type, inclusion: { in: PrintingType::NAMES }, allow_blank: true
+  validates :printing_type_certainty, inclusion: { in: PrintingType::CERTAINTIES }, allow_blank: true
   validates :description, :editor_notes, length: { maximum: DESCRIPTION_MAXIMUM }, allow_blank: true
   validates_http_url_or_legacy_reference :image_url, :image_thumbnail_url
   validates_http_url :google_book_link, :gutenberg_link, :internet_archive_link
   validate :validate_image_upload
 
   delegate :novel, to: :edition
+
+  # Everyday alternates for this image's tags, printing type, and engraver
+  # ("firearm" for "Gun"), so a visitor's own words still find it.
+  def search_alternates
+    (tag_list.to_a + [printing_type, print_maker].compact_blank)
+      .flat_map { |term| SearchSynonyms.alternates_for(term) }
+      .uniq(&:downcase)
+  end
 
   # The collection or library credited for this image. Credit lives on the
   # illustration so images from different collectors can share an edition.
@@ -114,7 +125,7 @@ class Illustration < ApplicationRecord
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[artist created_at description edition_id editor_notes id illustrator_id name page_number updated_at]
+    %w[artist created_at description edition_id editor_notes id illustrator_id name page_number print_maker printing_type updated_at]
   end
 
   include PgSearch::Model

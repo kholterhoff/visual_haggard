@@ -37,7 +37,11 @@
 
 <div class="illustration-page" data-pagefind-body>
   <%= pagefind_record_data(
-    filters: { record_type: "illustration" },
+    filters: {
+      record_type: "illustration",
+      printing_type: @illustration.printing_type,
+      print_maker: @illustration.print_maker
+    },
     meta: {
       record_type: "illustration",
       title: @illustration.name,
@@ -48,12 +52,15 @@
       illustrator_name: illustration_artist,
       image: public_asset_url(original_source),
       summary: plain_text_excerpt(@illustration.description.presence || @illustration.editor_notes, length: 220),
-      publication_citation: edition.publication_citation
+      publication_citation: edition.publication_citation,
+      printing_type: @illustration.printing_type,
+      print_maker: @illustration.print_maker
     },
     body: [
       @illustration.description,
       @illustration.editor_notes,
-      @illustration.tag_list.join(" "),
+      @illustration.tag_list.join(", "),
+      [@illustration.printing_type, @illustration.print_maker, @illustration.print_maker_mark].compact_blank.join(", "),
       illustration_artist,
       @illustration.page_number,
       edition.display_title,
@@ -64,6 +71,8 @@
       @illustration.novel.name
     ]
   ) %>
+  <%# Weighted low so images with the exact tag rank above those found by an alternate word. %>
+  <div hidden data-pagefind-weight="0.2"><%= @illustration.search_alternates.join(", ") %></div>
 
   <div class="page-shell">
     <section class="record-header record-header--breadcrumbs-only">
@@ -142,6 +151,24 @@
             <dd><%= @illustration.page_number %></dd>
           <% end %>
 
+          <% if (printing_type = PrintingType.find(@illustration.printing_type)) %>
+            <dt>Printing type</dt>
+            <dd>
+              <%= link_to printing_type.name, illustrations_path(printing_type: printing_type.slug), title: printing_type.definition %>
+              <%= "(probable)" if @illustration.printing_type_certainty == "probable" %>
+            </dd>
+          <% end %>
+
+          <% if @illustration.print_maker.present? %>
+            <dt>Engraver or printer</dt>
+            <dd>
+              <%= link_to @illustration.print_maker, illustrations_path(print_maker: @illustration.print_maker) %>
+              <% if @illustration.print_maker_mark.present? %>
+                (marked &ldquo;<%= @illustration.print_maker_mark %>&rdquo;)
+              <% end %>
+            </dd>
+          <% end %>
+
           <% if @illustration.credit_source.present? %>
             <dt>Source</dt>
             <dd><%= @illustration.credit_source %></dd>
@@ -155,6 +182,17 @@
           <% if @illustration.editor_notes.present? %>
             <dt>Editor's Notes</dt>
             <dd><%= normalized_simple_format(@illustration.editor_notes) %></dd>
+          <% end %>
+
+          <% if @illustration.tag_list.any? %>
+            <dt>Keywords</dt>
+            <dd>
+              <ul class="illustration-keywords">
+                <% @illustration.tag_list.sort_by(&:downcase).each do |tag| %>
+                  <li><%= link_to tag, search_path(search: tag), class: "tag", rel: "nofollow" %></li>
+                <% end %>
+              </ul>
+            </dd>
           <% end %>
 
           <% if @illustration.internet_archive_link.present? %>

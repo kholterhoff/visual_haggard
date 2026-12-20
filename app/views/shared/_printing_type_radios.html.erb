@@ -1,0 +1,25 @@
+<%# locals: name, counts (by printing type name), selected (a PrintingType name or nil), input_data (data attributes for each radio) %>
+<fieldset class="printing-type-filter">
+  <legend>Printing type</legend>
+  <label class="printing-type-option printing-type-option--all">
+    <%= radio_button_tag name, "", selected.blank?, id: "#{name}_all", data: input_data %>
+    <span>All printing types</span>
+  </label>
+  <div class="printing-type-families">
+    <% PrintingType.by_family.each do |family, types| %>
+      <div class="printing-type-family" role="group" aria-label="<%= family %>">
+        <p class="printing-type-family-name"><%= family %></p>
+        <% types.each do |type| %>
+          <% count = counts.fetch(type.name, 0) %>
+          <label class="printing-type-option <%= "is-empty" if count.zero? %>" title="<%= type.definition %>">
+            <%= radio_button_tag name, type.slug, selected == type.name,
+              id: "#{name}_#{type.slug}",
+              disabled: count.zero?,
+              data: input_data.merge(printing_type_name: type.name, definition: type.definition) %>
+            <span><%= type.name %> <span class="printing-type-count" data-printing-type-count>(<%= number_with_delimiter(count) %>)</span></span>
+          </label>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</fieldset>

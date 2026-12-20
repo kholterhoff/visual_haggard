@@ -1416,6 +1416,23 @@ a.ui-button--secondary:focus-visible {
   border: 0;
 }
 
+/* Keep five menu links on one line beside the search box on small laptops and tablets. */
+@media (min-width: 781px) and (max-width: 1180px) {
+  .site-nav ul {
+    gap: 0;
+  }
+
+  .site-nav a {
+    padding: 0.35rem 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  .site-search {
+    flex: 0 1 220px;
+  }
+}
+
 @media (max-width: 1120px) {
   .page-hero {
     grid-template-columns: 1fr;
