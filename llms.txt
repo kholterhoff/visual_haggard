@@ -12,6 +12,8 @@ Each illustration page records its artist, edition, page number, publication dat
 - [Illustrators](https://www.visualhaggard.org/illustrators/): The artists who illustrated Haggard's fiction
 - [Engravers and Printers](https://www.visualhaggard.org/engravers/): The engravers and process firms who made the printing blocks
 - [Illustrations](https://www.visualhaggard.org/illustrations/): Browse individual illustrations
+- [Covers and Jackets](https://www.visualhaggard.org/covers/): Book and magazine covers, boards, and dust jackets, in publication order
+- [Original Artwork](https://www.visualhaggard.org/original_illustrations/): Surviving drawings and paintings behind the printed illustrations
 - [Sitemap](https://www.visualhaggard.org/sitemap.xml): Every page in the archive
 
 ## How to cite
