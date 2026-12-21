@@ -1,14 +1,32 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["dialog", "trigger"]
+  static targets = ["dialog", "grid", "card"]
 
-  connect() {
-    this.syncTrigger(false)
+  openAll(event) {
+    this.showCards(this.cardTargets)
+    this.open(event)
+  }
+
+  openPair(event) {
+    const id = String(event.params.id)
+    this.showCards(
+      this.cardTargets.filter((card) => card.dataset.current === "true" || card.dataset.illustrationId === id)
+    )
+    this.open(event)
+  }
+
+  showCards(visibleCards) {
+    this.cardTargets.forEach((card) => {
+      card.hidden = !visibleCards.includes(card)
+    })
+    this.gridTarget.classList.toggle("is-pair", visibleCards.length === 2)
+    this.gridTarget.scrollLeft = 0
   }
 
   open(event) {
     event.preventDefault()
+    this.trigger = event.currentTarget
     if (!this.hasDialogTarget) return
 
     if (typeof this.dialogTarget.showModal === "function") {
@@ -39,8 +57,9 @@ export default class extends Controller {
   handleClose() {
     this.syncTrigger(false)
 
-    if (this.hasTriggerTarget) {
-      window.requestAnimationFrame(() => this.triggerTarget.focus())
+    const trigger = this.trigger
+    if (trigger) {
+      window.requestAnimationFrame(() => trigger.focus())
     }
   }
 
@@ -60,8 +79,8 @@ export default class extends Controller {
   }
 
   syncTrigger(open) {
-    if (!this.hasTriggerTarget) return
+    if (!this.trigger?.hasAttribute("aria-expanded")) return
 
-    this.triggerTarget.setAttribute("aria-expanded", String(open))
+    this.trigger.setAttribute("aria-expanded", String(open))
   }
 }

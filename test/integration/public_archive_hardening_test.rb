@@ -478,6 +478,10 @@ class PublicArchiveHardeningTest < ActionDispatch::IntegrationTest
     assert_select %(section.illustration-identical-images a.illustration-card--linked[href="#{illustration_path(identical)}"]), count: 1
     assert_select "section.illustration-identical-images .illustration-card-title-link", text: "Second plate"
     assert_select "section.illustration-identical-images .illustration-card-meta", text: "1915 edition"
+    assert_select %(section.illustration-identical-images button.illustration-card-compare[data-illustration-compare-id-param="#{identical.id}"]), text: "Compare side by side", count: 1
+    assert_select "section.illustration-identical-images a button", count: 0
+    assert_select %(dialog a[data-illustration-id="#{current.id}"][data-current="true"]), count: 1
+    assert_select %(dialog a[data-illustration-id="#{identical.id}"][data-current="false"]), count: 1
     assert_select "section.illustration-identical-images .illustration-card-meta cite.work-title", text: "Grouped Illustration Novel"
     assert_select "section.illustration-identical-images .illustration-card-citation", text: "London: Longmans, 1915."
     assert_select "section.illustration-identical-images .illustration-card", count: 1

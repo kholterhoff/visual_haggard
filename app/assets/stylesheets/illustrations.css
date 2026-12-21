@@ -167,6 +167,26 @@
   flex: 0 0 auto;
 }
 
+/* The button sits inside the card's border but outside its link, since a link cannot contain a button. */
+.illustration-card-with-compare {
+  display: grid;
+}
+
+.illustration-card-with-compare > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.illustration-card-with-compare > .illustration-card:not(:only-child) {
+  padding-bottom: 4.25rem;
+}
+
+.illustration-card-compare {
+  z-index: 1;
+  align-self: end;
+  margin: 0 1rem 1rem;
+}
+
 .illustration-compare-dialog {
   width: min(1320px, calc(100vw - 2rem));
   max-width: none;
@@ -216,6 +236,16 @@
   scroll-snap-type: x proximity;
 }
 
+.illustration-compare-dialog-grid.is-pair {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-x: visible;
+}
+
+.illustration-compare-card[hidden] {
+  display: none;
+}
+
 .illustration-compare-card {
   display: flex;
   flex-direction: column;
@@ -243,16 +273,12 @@
   background: linear-gradient(180deg, hsl(var(--secondary)), hsl(var(--card)) 100%);
 }
 
-.illustration-compare-card-image-link {
-  display: block;
-}
-
-.illustration-compare-card-image-link img,
+.illustration-compare-card-media img,
 .illustration-compare-card-placeholder {
   width: 100%;
-  height: min(48vh, 420px);
+  height: min(52vh, 620px);
   object-fit: contain;
-  object-position: center top;
+  object-position: center;
   border-radius: calc(var(--radius) - 0.1rem);
   background: hsl(var(--secondary));
 }
@@ -272,21 +298,6 @@
   flex-direction: column;
   gap: 0.35rem;
   padding: 1rem;
-}
-
-.illustration-compare-card-badge {
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 0.25rem 0.7rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: 999px;
-  background: hsl(var(--secondary));
-  color: hsl(var(--muted-foreground));
-  font-family: var(--font-ui);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .illustration-compare-card-body h3 {
@@ -355,9 +366,27 @@
     grid-auto-columns: minmax(250px, 84vw);
   }
 
-  .illustration-compare-card-image-link img,
+  .illustration-compare-dialog-grid.is-pair {
+    gap: 0.6rem;
+  }
+
+  .is-pair .illustration-compare-card-media,
+  .is-pair .illustration-compare-card-body {
+    padding: 0.6rem;
+  }
+
+
+  .illustration-compare-card-media img,
   .illustration-compare-card-placeholder {
     height: min(44vh, 320px);
+  }
+
+  .is-pair .illustration-compare-card-media img {
+    height: min(66vw, 44vh);
+  }
+
+  .is-pair .illustration-compare-card-body h3 {
+    font-size: 1rem;
   }
 }
 
