@@ -63,6 +63,11 @@
             <dt>Source</dt>
             <dd><%= linked_source(@original_illustration.source) %></dd>
           <% end %>
+
+          <% if @original_illustration.editor_notes.present? %>
+            <dt>Editor's Notes</dt>
+            <dd><%= normalized_simple_format(@original_illustration.editor_notes) %></dd>
+          <% end %>
         </dl>
       </aside>
     </section>

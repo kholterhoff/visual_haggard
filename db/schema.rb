@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_20_010000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_21_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -180,6 +180,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_20_010000) do
     t.datetime "updated_at", null: false
     t.bigint "illustrator_id"
     t.string "image_url"
+    t.text "editor_notes"
     t.index ["illustrator_id"], name: "index_original_illustrations_on_illustrator_id"
     t.index ["novel_id"], name: "index_original_illustrations_on_novel_id"
   end

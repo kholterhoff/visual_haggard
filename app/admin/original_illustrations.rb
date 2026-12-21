@@ -6,6 +6,7 @@ ActiveAdmin.register OriginalIllustration do
                 :medium,
                 :source,
                 :year,
+                :editor_notes,
                 :image_url,
                 :image_upload
 
@@ -32,6 +33,7 @@ ActiveAdmin.register OriginalIllustration do
       row :medium
       row :dimensions
       row :source
+      row("Editor's Notes") { |original| original.editor_notes }
       row :image_url
       row :created_at
       row :updated_at
@@ -80,6 +82,7 @@ ActiveAdmin.register OriginalIllustration do
       f.input :medium, hint: "E.g. Oil on canvas, watercolor, pencil."
       f.input :dimensions, hint: "E.g. 24 × 36 cm."
       f.input :source, hint: %(Where the scan or image came from. URLs become links on the public page; use <a href="...">label</a> for custom link text.)
+      f.input :editor_notes, label: "Editor's Notes", input_html: { rows: 8 }
     end
 
     f.inputs "Image" do

@@ -34,6 +34,16 @@ class OriginalArtworkCompareTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "original artwork page shows editor's notes only when present" do
+    get original_illustration_path(@original)
+    assert_select "dt", text: "Editor's Notes", count: 0
+
+    @original.update!(editor_notes: 'Cover art for <a href="https://example.com/book">a book</a>.')
+    get original_illustration_path(@original)
+    assert_select "dt", text: "Editor's Notes", count: 1
+    assert_select ".record-meta dd a[href='https://example.com/book']", text: "a book"
+  end
+
   test "edition page shows versions only when it has one illustration" do
     get edition_path(@sole_edition)
     assert_response :success

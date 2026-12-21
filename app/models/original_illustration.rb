@@ -1,5 +1,6 @@
 class OriginalIllustration < ApplicationRecord
   STRING_MAXIMUM = 255
+  EDITOR_NOTES_MAXIMUM = 100_000
 
   belongs_to :novel
   belongs_to :illustrator
@@ -16,6 +17,7 @@ class OriginalIllustration < ApplicationRecord
   validates :novel, :illustrator, presence: true
   validates :title, :dimensions, :medium, :source, :year, :image_url,
             length: { maximum: STRING_MAXIMUM }, allow_blank: true
+  validates :editor_notes, length: { maximum: EDITOR_NOTES_MAXIMUM }, allow_blank: true
   validate :validate_image_upload
 
   def display_title
