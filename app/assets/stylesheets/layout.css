@@ -445,7 +445,8 @@ h6 {
   min-width: 0;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav summary {
   display: inline-flex;
   align-items: center;
   min-height: 34px;
@@ -460,16 +461,70 @@ h6 {
   text-transform: uppercase;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav summary:hover,
+.site-nav-menu[open] > summary {
   color: hsl(var(--foreground));
   background: hsl(var(--card));
   border-color: hsl(var(--border));
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav summary.is-current {
   color: hsl(var(--foreground));
   background: hsl(var(--secondary));
   border-color: hsl(var(--border));
+}
+
+.site-nav-menu {
+  position: relative;
+}
+
+.site-nav summary {
+  gap: 0.35rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.site-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.12em) rotate(45deg);
+}
+
+.site-nav-menu[open] > summary::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+.site-nav-menu > ul {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 10;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: max-content;
+  padding: 0.4rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: hsl(var(--card));
+  box-shadow: var(--shadow-soft);
+}
+
+.site-nav-menu > ul a {
+  width: 100%;
+}
+
+.site-nav-menu > ul a:hover {
+  background: hsl(var(--secondary));
 }
 
 .site-search {
@@ -1422,7 +1477,8 @@ a.ui-button--secondary:focus-visible {
     gap: 0;
   }
 
-  .site-nav a {
+  .site-nav a,
+  .site-nav summary {
     padding: 0.35rem 0.4rem;
     font-size: 0.72rem;
     letter-spacing: 0.02em;
@@ -1430,6 +1486,16 @@ a.ui-button--secondary:focus-visible {
 
   .site-search {
     flex: 0 1 220px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1180px) {
+  .site-nav {
+    flex-shrink: 0;
+  }
+
+  .site-nav > ul {
+    flex-wrap: nowrap;
   }
 }
 
@@ -1513,13 +1579,28 @@ a.ui-button--secondary:focus-visible {
     gap: 0.45rem;
   }
 
-  .site-nav a {
+  .site-nav a,
+  .site-nav summary {
     width: 100%;
     justify-content: flex-start;
     min-height: 40px;
     padding: 0.65rem 0.85rem;
     border-color: hsl(var(--border));
     background: hsl(var(--secondary));
+  }
+
+  .site-nav summary {
+    justify-content: space-between;
+  }
+
+  .site-nav-menu > ul {
+    position: static;
+    min-width: 0;
+    margin-top: 0.45rem;
+    padding: 0 0 0 1rem;
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
 
   .site-search {

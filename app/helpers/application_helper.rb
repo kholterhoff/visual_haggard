@@ -14,6 +14,22 @@ module ApplicationHelper
     link_to name, path, options.merge(class: classes.presence, aria: aria_options)
   end
 
+  # A drop-down in the top menu. Native <details> keeps it usable by touch,
+  # keyboard, and without JavaScript; nav-menu adds the closing behavior.
+  def primary_nav_menu(name, links)
+    current = links.any? { |_, path| current_page?(path) }
+    summary = content_tag(:summary, name, class: ("is-current" if current))
+    items = safe_join(links.map { |label, path| content_tag(:li, primary_nav_link_to(label, path)) })
+
+    content_tag(:li) do
+      content_tag(:details, summary + content_tag(:ul, items), class: "site-nav-menu", data: {
+        controller: "nav-menu",
+        action: "click@window->nav-menu#closeOnOutside focusin@window->nav-menu#closeOnOutside " \
+                "keydown.esc->nav-menu#closeWithKey turbo:before-cache@document->nav-menu#close"
+      })
+    end
+  end
+
   # Renders a free-text source/citation field with working hyperlinks. Bare
   # URLs in the text become links automatically; a hand-written
   # <a href="...">label</a> tag is honored for custom link text. All other

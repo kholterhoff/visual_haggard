@@ -1,0 +1,54 @@
+<% content_for :title, "Covers and Jackets" %>
+<% content_for :description, "Browse book and magazine covers, boards, and dust jackets from editions of H. Rider Haggard's fiction in publication order, each linked to its edition, novel, and illustrator." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Covers and jackets from H. Rider Haggard's fiction",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Illustrations", illustrations_path], ["Covers and Jackets", nil]]))
+%>
+
+<div class="illustrations-page">
+  <div class="page-shell">
+    <section class="page-hero illustrations-hero">
+      <div>
+        <p class="page-eyebrow">Covers and jackets</p>
+        <h1 class="page-title">Browse the covers and jackets.</h1>
+        <p class="page-lead">Book and magazine covers, boards, and dust jackets appear in publication order, with undated editions last. Follow any image to its edition, novel, and illustrator.</p>
+      </div>
+
+      <div class="meta-chip-row illustrations-hero-meta">
+        <span class="meta-chip"><%= pluralize(@illustrations.size, "image") %></span>
+      </div>
+    </section>
+
+    <section class="surface-panel illustrations-grid-panel">
+      <div class="illustrations-grid-page">
+        <% @illustrations.each do |illustration| %>
+          <% image_source = illustration.display_image_source(style: :original) %>
+          <%= link_to illustration_path(illustration), class: "illustration-card illustration-card--linked" do %>
+            <div class="illustration-card-image-frame">
+              <% if image_source.present? %>
+                <%= image_tag image_source, alt: "#{illustration.page_number.strip}: #{illustration.name}", loading: "lazy", decoding: "async" %>
+              <% else %>
+                <div class="illustration-card-placeholder">No image</div>
+              <% end %>
+            </div>
+
+            <div class="illustration-card-body">
+              <p class="illustration-card-kicker"><%= illustration.page_number.strip %></p>
+              <h2><%= novel_work_title(illustration.novel) %></h2>
+              <p class="illustration-card-meta"><%= formatted_edition_title(illustration.edition) %></p>
+              <% if illustration.edition.publication_citation.present? %>
+                <p class="illustration-card-citation"><%= illustration.edition.publication_citation %></p>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  </div>
+</div>

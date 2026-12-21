@@ -17,7 +17,8 @@ Rails.application.routes.draw do
   end
   
   resources :illustrations, only: [:index, :show]
-  resources :original_illustrations, only: [:show]
+  get 'covers', to: 'illustrations#covers'
+  resources :original_illustrations, only: [:index, :show]
   resources :illustrators, only: [:index, :show]
   resources :engravers, only: [:index, :show]
   resources :blog_posts, only: [:index, :show], path: 'blog'

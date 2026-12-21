@@ -7,6 +7,14 @@ class IllustrationsController < ApplicationController
     @illustrations = scope
   end
 
+  def covers
+    @illustrations = Illustration.browseable
+                                 .covers_and_jackets
+                                 .includes(:illustrator, { edition: :novel }, { image_attachment: :blob })
+                                 .to_a
+                                 .sort_by { |illustration| [illustration.edition.publication_sort_key, illustration.id] }
+  end
+
   def show
     grouped_scope = Illustration.browseable
                                 .includes(:illustrator, { edition: :novel }, { image_attachment: :blob })

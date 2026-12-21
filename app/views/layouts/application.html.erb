@@ -93,8 +93,8 @@
             <nav class="site-nav" aria-label="Primary">
               <ul>
                 <li><%= primary_nav_link_to "Novels", novels_path %></li>
-                <li><%= primary_nav_link_to "Illustrators", illustrators_path %></li>
-                <li><%= primary_nav_link_to "Illustrations", illustrations_path %></li>
+                <%= primary_nav_menu "Illustrators", [["Illustrators", illustrators_path], ["Engravers", engravers_path]] %>
+                <%= primary_nav_menu "Illustrations", [["All illustrations", illustrations_path], ["Covers and jackets", covers_path], ["Originals", original_illustrations_path]] %>
                 <li><%= primary_nav_link_to "Biography", biography_path %></li>
                 <li><%= primary_nav_link_to "Editor's Statement", editors_statement_path %></li>
               </ul>

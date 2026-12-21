@@ -1,0 +1,54 @@
+<% content_for :title, "Original Artwork" %>
+<% content_for :description, "Original drawings and paintings made for H. Rider Haggard's fiction, linked to the printed illustrations reproduced from them." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Original artwork for H. Rider Haggard's fiction",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Illustrations", illustrations_path], ["Original Artwork", nil]]))
+%>
+
+<div class="illustrations-page">
+  <div class="page-shell">
+    <section class="page-hero illustrations-hero">
+      <div>
+        <p class="page-eyebrow">Original artwork</p>
+        <h1 class="page-title">Browse the original artwork.</h1>
+        <p class="page-lead">These are the artworks behind the printed page. Follow any image to its medium, dimensions, and source.</p>
+      </div>
+
+      <div class="meta-chip-row illustrations-hero-meta">
+        <span class="meta-chip"><%= pluralize(@original_illustrations.size, "original artwork") %></span>
+      </div>
+    </section>
+
+    <section class="surface-panel illustrations-grid-panel">
+      <div class="illustrations-grid-page">
+        <% @original_illustrations.each do |original| %>
+          <%= link_to original_illustration_path(original), class: "illustration-card illustration-card--linked" do %>
+            <div class="illustration-card-image-frame">
+              <% if original.display_image_source.present? %>
+                <%= image_tag original.display_image_source, alt: original.display_title, loading: "lazy", decoding: "async" %>
+              <% else %>
+                <div class="illustration-card-placeholder">No image</div>
+              <% end %>
+            </div>
+
+            <div class="illustration-card-body">
+              <p class="illustration-card-kicker">Original artwork</p>
+              <h2><%= original.display_title %></h2>
+              <p class="illustration-card-meta"><%= original.illustrator.name %></p>
+              <p class="illustration-card-meta"><%= novel_work_title(original.novel) %></p>
+              <% if original.year.present? %>
+                <p class="illustration-card-meta"><%= original.year %></p>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  </div>
+</div>

@@ -87,6 +87,9 @@ class Illustration < ApplicationRecord
       .where.not(edition_id: Edition.test_placeholder_records.select(:id))
       .distinct
   }
+  scope :covers_and_jackets, lambda {
+    where("illustrations.page_number ~* ?", '^\s*(dust ?jackets?|covers?|wrappers?|boards?)\s*$')
+  }
   scope :with_display_source, lambda {
     left_outer_joins(:image_attachment)
       .where(
