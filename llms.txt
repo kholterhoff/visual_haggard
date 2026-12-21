@@ -1,6 +1,6 @@
 # Visual Haggard: The Illustration Archive
 
-> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2274 illustrations from 570 editions of 64 works by 75 illustrators.
+> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2274 illustrations from 570 editions of 64 works by 76 illustrators.
 
 Each illustration page records its artist, edition, page number, publication date, publisher, publication city, and image source, and links to its novel, edition, and illustrator pages. Many illustrations also link to digitized copies of the text on Google Books, Project Gutenberg, or the Internet Archive.
 
@@ -93,6 +93,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Alec Ball](https://www.visualhaggard.org/illustrators/52/)
 - [Amy Sawyer](https://www.visualhaggard.org/illustrators/9/)
 - [Amédée Forestier](https://www.visualhaggard.org/illustrators/40/)
+- [António Carneiro](https://www.visualhaggard.org/illustrators/44/)
 - [Arthur Layard](https://www.visualhaggard.org/illustrators/8/)
 - [Byam Shaw](https://www.visualhaggard.org/illustrators/10/)
 - [C. Whymper](https://www.visualhaggard.org/illustrators/11/)
