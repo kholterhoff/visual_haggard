@@ -71,6 +71,7 @@
       <section
         class="surface-panel illustrations-grid-panel original-illustration-printed-section"
         aria-labelledby="printed-illustrations-heading"
+        data-controller="illustration-compare"
       >
         <div class="section-heading">
           <div>
@@ -82,6 +83,7 @@
         <div class="illustrations-grid-page">
           <% @printed_illustrations.each do |illustration| %>
             <% image_source = illustration.display_image_source(style: :original) %>
+            <div class="illustration-card-with-compare">
             <%= link_to illustration_path(illustration), class: "illustration-card illustration-card--linked" do %>
               <% if image_source.present? %>
                 <div class="illustration-card-image-frame">
@@ -106,8 +108,19 @@
                 <% end %>
               </div>
             <% end %>
+
+            <%= render "illustrations/compare_button", item: illustration, dialog_id: "printed-illustrations-compare-dialog" %>
+            </div>
           <% end %>
         </div>
+
+        <%= render "illustrations/compare_dialog",
+          dialog_id: "printed-illustrations-compare-dialog",
+          eyebrow: "Original artwork",
+          title: "Compare the Original and the Print",
+          current: @original_illustration,
+          items: [@original_illustration, *@printed_illustrations],
+          kicker: "Printed illustration" %>
       </section>
     <% end %>
 

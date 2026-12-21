@@ -1,0 +1,15 @@
+<%# Opens the dialog with this item beside the current one. Accepts an Illustration or an OriginalIllustration. %>
+<% if compare_image_source(item).present? %>
+  <button
+    type="button"
+    class="ui-button ui-button--secondary illustration-card-compare"
+    aria-controls="<%= dialog_id %>"
+    aria-haspopup="dialog"
+    aria-label="Compare side by side with <%= compare_item_label(item) %>"
+    data-action="illustration-compare#openPair"
+    data-illustration-compare-id-param="<%= compare_item_id(item) %>"
+    data-pagefind-ignore
+  >
+    Compare side by side
+  </button>
+<% end %>

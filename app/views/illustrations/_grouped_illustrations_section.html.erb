@@ -1,7 +1,8 @@
 <%
-  compare_illustrations = ([current_illustration] + illustrations).uniq(&:id)
+  # The original artwork, when there is one, joins the group's compare viewer.
+  original_illustration = local_assigns[:original_illustration]
+  compare_items = [current_illustration, original_illustration, *illustrations].compact.uniq
   compare_dialog_id = "#{heading_id}-compare-dialog"
-  compare_title_id = "#{compare_dialog_id}-title"
 %>
 
 <section
@@ -56,84 +57,16 @@
         </div>
       <% end %>
 
-      <% if image_source.present? %>
-        <button
-          type="button"
-          class="ui-button ui-button--secondary illustration-card-compare"
-          aria-controls="<%= compare_dialog_id %>"
-          aria-haspopup="dialog"
-          aria-label="Compare side by side with <%= illustration.name %>, <%= illustration.edition.display_title %>"
-          data-action="illustration-compare#openPair"
-          data-illustration-compare-id-param="<%= illustration.id %>"
-          data-pagefind-ignore
-        >
-          Compare side by side
-        </button>
-      <% end %>
+      <%= render "illustrations/compare_button", item: illustration, dialog_id: compare_dialog_id %>
       </div>
     <% end %>
   </div>
 
-  <dialog
-    id="<%= compare_dialog_id %>"
-    class="illustration-compare-dialog"
-    aria-labelledby="<%= compare_title_id %>"
-    data-illustration-compare-target="dialog"
-    data-action="cancel->illustration-compare#handleCancel close->illustration-compare#handleClose click->illustration-compare#closeOnBackdrop"
-  >
-    <div class="illustration-compare-dialog-shell">
-      <div class="illustration-compare-dialog-header">
-        <div>
-          <p class="page-eyebrow"><%= compare_dialog_eyebrow %></p>
-          <h2 id="<%= compare_title_id %>"><%= compare_dialog_title %></h2>
-        </div>
-
-        <button
-          type="button"
-          class="ui-button ui-button--secondary illustration-compare-close"
-          data-action="illustration-compare#close"
-        >
-          Close
-        </button>
-      </div>
-
-      <div class="illustration-compare-dialog-grid" data-illustration-compare-target="grid">
-        <% compare_illustrations.each do |illustration| %>
-          <% image_source = illustration.display_image_source(style: :original) %>
-          <%= link_to illustration_path(illustration), class: "illustration-compare-card illustration-compare-card--linked", data: {
-            illustration_compare_target: "card",
-            illustration_id: illustration.id,
-            current: illustration == current_illustration
-          } do %>
-            <div class="illustration-compare-card-media">
-              <% if image_source.present? %>
-                <%= image_tag image_source, alt: illustration.name, loading: "lazy", decoding: "async" %>
-              <% else %>
-                <div class="illustration-compare-card-placeholder">No image</div>
-              <% end %>
-            </div>
-
-            <div class="illustration-compare-card-body">
-              <p class="illustration-card-kicker"><%= illustration == current_illustration ? "Current illustration" : kicker %></p>
-              <h3>
-                <%= display_illustration_title(illustration, class_name: "illustration-compare-card-title") %>
-              </h3>
-              <% artist = illustration.illustrator&.name.presence || illustration.artist.presence %>
-              <% if artist %>
-                <p class="illustration-card-meta illustration-compare-card-artist"><%= artist %></p>
-              <% end %>
-              <p class="illustration-card-meta"><%= formatted_edition_title(illustration.edition) %></p>
-              <p class="illustration-card-meta"><%= novel_work_title(illustration.novel) %></p>
-              <% if illustration.edition.publication_citation.present? %>
-                <p class="illustration-card-citation"><%= illustration.edition.publication_citation %></p>
-              <% end %>
-              <% if illustration.page_number.present? %>
-                <p class="illustration-card-meta">Page <%= illustration.page_number %></p>
-              <% end %>
-            </div>
-          <% end %>
-        <% end %>
-      </div>
-    </div>
-  </dialog>
+  <%= render "illustrations/compare_dialog",
+    dialog_id: compare_dialog_id,
+    eyebrow: compare_dialog_eyebrow,
+    title: compare_dialog_title,
+    current: current_illustration,
+    items: compare_items,
+    kicker: kicker %>
 </section>

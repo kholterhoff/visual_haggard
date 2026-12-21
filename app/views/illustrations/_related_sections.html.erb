@@ -1,0 +1,35 @@
+<%# Original artwork, variants and same-scene plates; set by RelatedIllustrations#load_related_illustrations. %>
+<% if @original_illustration.present? %>
+  <%= render "illustrations/original_illustration_section",
+    current_illustration: illustration,
+    original_illustration: @original_illustration %>
+<% end %>
+
+<% if @identical_illustrations.any? %>
+  <%= render "illustrations/grouped_illustrations_section",
+    current_illustration: illustration,
+    illustrations: @identical_illustrations,
+    original_illustration: @original_illustration,
+    section_class: "illustration-identical-images",
+    heading_id: "identical-images-heading",
+    eyebrow: "Variant images",
+    heading: "Other variants in the archive",
+    kicker: "Variant image",
+    compare_button_label: "Compare Variant Images",
+    compare_dialog_eyebrow: "Variant images",
+    compare_dialog_title: "Compare Variant Images" %>
+<% end %>
+
+<% if @same_moment_illustrations.any? %>
+  <%= render "illustrations/grouped_illustrations_section",
+    current_illustration: illustration,
+    illustrations: @same_moment_illustrations,
+    section_class: "illustration-text-moment-group",
+    heading_id: "text-moment-group-heading",
+    eyebrow: "Same Scene",
+    heading: "Other illustrations of this scene",
+    kicker: "Same Scene",
+    compare_button_label: "Compare Illustrations",
+    compare_dialog_eyebrow: "Same Scene",
+    compare_dialog_title: "Compare Illustrations of This Scene" %>
+<% end %>

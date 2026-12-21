@@ -1,10 +1,12 @@
 <%
   image_source = original_illustration.display_image_source
+  compare_dialog_id = "original-artwork-compare-dialog"
 %>
 
 <section
   class="surface-panel illustrations-grid-panel illustration-group-section illustration-original-artwork-section"
   aria-labelledby="original-artwork-heading"
+  data-controller="illustration-compare"
 >
   <div class="section-heading illustration-group-section-heading">
     <div class="illustration-group-section-header">
@@ -14,6 +16,7 @@
   </div>
 
   <div class="illustrations-grid-page">
+    <div class="illustration-card-with-compare">
     <%= link_to original_illustration_path(original_illustration), class: "illustration-card illustration-card--linked" do %>
       <% if image_source.present? %>
         <div class="illustration-card-image-frame">
@@ -37,5 +40,16 @@
         <% end %>
       </div>
     <% end %>
+
+    <%= render "illustrations/compare_button", item: original_illustration, dialog_id: compare_dialog_id %>
+    </div>
   </div>
+
+  <%= render "illustrations/compare_dialog",
+    dialog_id: compare_dialog_id,
+    eyebrow: "Original artwork",
+    title: "Compare the Original and the Print",
+    current: current_illustration,
+    items: [current_illustration, original_illustration],
+    kicker: "Printed illustration" %>
 </section>

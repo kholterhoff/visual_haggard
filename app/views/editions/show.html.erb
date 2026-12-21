@@ -164,6 +164,10 @@
       </section>
     <% end %>
 
+    <% if @sole_illustration %>
+      <%= render "illustrations/related_sections", illustration: @sole_illustration %>
+    <% end %>
+
     <div class="record-back-link">
       <%= link_to safe_join([content_tag(:span, "Back to", class: "record-back-label"), novel_work_title(@edition.novel)]), novel_path(@edition.novel, anchor: "edition-archive"), class: "ui-button ui-button--secondary" %>
     </div>

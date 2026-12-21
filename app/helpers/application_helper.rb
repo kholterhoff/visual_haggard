@@ -115,6 +115,21 @@ module ApplicationHelper
     to_relative_url(url_for(source))
   end
 
+  # The compare viewer mixes printed illustrations and original artwork, whose ids can overlap.
+  def compare_item_id(item)
+    item.is_a?(OriginalIllustration) ? "original-#{item.id}" : item.id.to_s
+  end
+
+  def compare_item_label(item)
+    return "the original artwork, #{item.display_title}" if item.is_a?(OriginalIllustration)
+
+    "#{item.name}, #{item.edition.display_title}"
+  end
+
+  def compare_image_source(item)
+    item.is_a?(OriginalIllustration) ? item.display_image_source : item.display_image_source(style: :original)
+  end
+
   def zoomable_image_link(source, alt: nil, image_options: {}, link_options: {}, &block)
     return if source.blank?
 

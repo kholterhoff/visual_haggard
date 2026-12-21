@@ -1,0 +1,72 @@
+<%# items may mix printed Illustrations and OriginalIllustrations; current is the one the page is about. %>
+<% title_id = "#{dialog_id}-title" %>
+<dialog
+  id="<%= dialog_id %>"
+  class="illustration-compare-dialog"
+  aria-labelledby="<%= title_id %>"
+  data-illustration-compare-target="dialog"
+  data-action="cancel->illustration-compare#handleCancel close->illustration-compare#handleClose click->illustration-compare#closeOnBackdrop"
+>
+  <div class="illustration-compare-dialog-shell">
+    <div class="illustration-compare-dialog-header">
+      <div>
+        <p class="page-eyebrow"><%= eyebrow %></p>
+        <h2 id="<%= title_id %>"><%= title %></h2>
+      </div>
+
+      <button
+        type="button"
+        class="ui-button ui-button--secondary illustration-compare-close"
+        data-action="illustration-compare#close"
+      >
+        Close
+      </button>
+    </div>
+
+    <div class="illustration-compare-dialog-grid" data-illustration-compare-target="grid">
+      <% items.each do |item| %>
+        <% original = item.is_a?(OriginalIllustration) %>
+        <% image_source = compare_image_source(item) %>
+        <%= link_to original ? original_illustration_path(item) : illustration_path(item), class: "illustration-compare-card illustration-compare-card--linked", data: {
+          illustration_compare_target: "card",
+          illustration_id: compare_item_id(item),
+          current: item == current
+        } do %>
+          <div class="illustration-compare-card-media">
+            <% if image_source.present? %>
+              <%= image_tag image_source, alt: original ? item.display_title : item.name, loading: "lazy", decoding: "async" %>
+            <% else %>
+              <div class="illustration-compare-card-placeholder">No image</div>
+            <% end %>
+          </div>
+
+          <div class="illustration-compare-card-body">
+            <% if original %>
+              <p class="illustration-card-kicker">Original artwork</p>
+              <h3 class="illustration-compare-card-title"><%= item.display_title %></h3>
+              <p class="illustration-card-meta illustration-compare-card-artist"><%= item.illustrator.name %></p>
+              <% [item.year, item.medium, item.dimensions].compact_blank.each do |detail| %>
+                <p class="illustration-card-meta"><%= detail %></p>
+              <% end %>
+            <% else %>
+              <p class="illustration-card-kicker"><%= item == current ? "Current illustration" : kicker %></p>
+              <h3><%= display_illustration_title(item, class_name: "illustration-compare-card-title") %></h3>
+              <% artist = item.illustrator&.name.presence || item.artist.presence %>
+              <% if artist %>
+                <p class="illustration-card-meta illustration-compare-card-artist"><%= artist %></p>
+              <% end %>
+              <p class="illustration-card-meta"><%= formatted_edition_title(item.edition) %></p>
+              <p class="illustration-card-meta"><%= novel_work_title(item.novel) %></p>
+              <% if item.edition.publication_citation.present? %>
+                <p class="illustration-card-citation"><%= item.edition.publication_citation %></p>
+              <% end %>
+              <% if item.page_number.present? %>
+                <p class="illustration-card-meta">Page <%= item.page_number %></p>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</dialog>
