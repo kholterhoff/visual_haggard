@@ -105,10 +105,14 @@ class Periodical
     editions.map { |edition| edition.publisher.to_s.squish }.compact_blank.uniq
   end
 
-  def year_range
-    years = editions.filter_map(&:publication_year_value)
-    return if years.empty?
+  # The dates a work ran in this periodical, from its first issue to its
+  # last: "7 July – 28 July 1888", "September 1894 – July 1895".
+  def self.date_span(issues)
+    first, last = [issues.first, issues.last].map { |issue| issue.publication_date.to_s.squish }
+    return first.presence || last.presence if first.blank? || last.blank? || first == last
 
-    years.minmax.uniq.join("–")
+    first_year = first[/\d{4}\z/]
+    first = first.delete_suffix(first_year).strip if first_year && first_year == last[/\d{4}\z/]
+    "#{first} – #{last}"
   end
 end

@@ -1,5 +1,5 @@
 <% content_for :title, "#{@periodical.title} | Periodicals" %>
-<% content_for :description, "Illustrations of H. Rider Haggard's fiction printed in #{@periodical.title}#{" (#{@periodical.year_range})" if @periodical.year_range}, sorted by work and issue." %>
+<% content_for :description, "Illustrations of H. Rider Haggard's fiction printed in #{@periodical.title}, sorted by work and issue." %>
 <%
   add_structured_data(
     "@type" => "CollectionPage",
@@ -18,7 +18,7 @@
         <p class="page-eyebrow"><%= link_to "Periodicals", periodicals_path %></p>
         <h1 class="page-title"><%= work_title(@periodical.title) %></h1>
         <% if @periodical.publishers.any? %>
-          <p class="page-lead"><%= [@periodical.publishers.join("; "), @periodical.year_range].compact.join(", ") %></p>
+          <p class="page-lead"><%= @periodical.publishers.join("; ") %></p>
         <% end %>
       </div>
 
@@ -34,7 +34,7 @@
         <div class="section-heading">
           <div>
             <h2><%= link_to novel_work_title(novel), novel_path(novel) %></h2>
-            <p class="periodical-entry-meta"><%= [issues.first.publication_date, issues.last.publication_date].compact_blank.uniq.join(" – ") %></p>
+            <p class="periodical-entry-meta"><%= Periodical.date_span(issues) %></p>
           </div>
         </div>
 

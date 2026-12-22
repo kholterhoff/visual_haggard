@@ -33,15 +33,15 @@
           <li class="periodical-entry">
             <div class="periodical-entry-heading">
               <h2><%= link_to work_title(periodical.title), periodical_path(periodical) %></h2>
-              <p class="periodical-entry-meta">
-                <%= [periodical.year_range, periodical.publishers.join("; ").presence].compact.join(" · ") %>
-              </p>
+              <% if periodical.publishers.any? %>
+                <p class="periodical-entry-meta"><%= periodical.publishers.join("; ") %></p>
+              <% end %>
             </div>
             <ul class="periodical-works">
               <% periodical.runs.each do |novel, issues| %>
                 <li>
                   <%= link_to novel_work_title(novel), novel_path(novel) %>
-                  <span class="periodical-works-count"><%= pluralize(issues.size, "issue") %>, <%= pluralize(issues.sum { |issue| issue.illustrations.size }, "illustration") %></span>
+                  <span class="periodical-works-count"><%= [Periodical.date_span(issues), pluralize(issues.size, "issue")].compact.join(" · ") %>, <%= pluralize(issues.sum { |issue| issue.illustrations.size }, "illustration") %></span>
                 </li>
               <% end %>
             </ul>
