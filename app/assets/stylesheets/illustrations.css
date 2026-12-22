@@ -543,3 +543,84 @@
 .search-section .printing-type-filter {
   margin: 1rem 0 1.5rem;
 }
+
+/* Periodicals: index of magazines and newspapers, and each periodical's issues. */
+.periodical-directory,
+.periodical-run {
+  margin-top: 1.5rem;
+}
+
+.periodical-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.periodical-entry {
+  padding-top: 1rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.periodical-entry-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.periodical-entry-heading h2 a {
+  color: inherit;
+}
+
+.periodical-entry-meta {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.periodical-works {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.periodical-works li {
+  margin: 0.3rem 0;
+}
+
+.periodical-works-count {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.periodical-issue {
+  margin-top: 1.5rem;
+}
+
+.periodical-issue-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.periodical-issue-date,
+.periodical-issue-empty {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: hsl(var(--muted-foreground));
+}
+
+.periodical-card-title {
+  margin: 0.55rem 0 0.5rem;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}

@@ -7,7 +7,7 @@ class PrimaryNavigationTest < ActionDispatch::IntegrationTest
     assert_response :success
     menus = css_select(".site-nav-menu").to_h { |menu| [menu.at("summary").text, menu.css("a").map { |a| a["href"] }] }
     assert_equal [illustrators_path, engravers_path], menus["Illustrators"]
-    assert_equal [illustrations_path, covers_path, original_illustrations_path], menus["Illustrations"]
+    assert_equal [illustrations_path, covers_path, periodicals_path, original_illustrations_path], menus["Illustrations"]
     assert_select ".site-nav summary.is-current", text: "Illustrations", count: 1
     assert_select %(.site-nav a[aria-current="page"]), text: "Covers and jackets", count: 1
   end

@@ -1,0 +1,78 @@
+<% content_for :title, "#{@periodical.title} | Periodicals" %>
+<% content_for :description, "Illustrations of H. Rider Haggard's fiction printed in #{@periodical.title}#{" (#{@periodical.year_range})" if @periodical.year_range}, sorted by work and issue." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "#{@periodical.title}: illustrations of H. Rider Haggard's fiction",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Periodicals", periodicals_path], [@periodical.title, nil]]))
+%>
+
+<div class="illustrations-page periodicals-page">
+  <div class="page-shell">
+    <section class="page-hero illustrations-hero">
+      <div>
+        <p class="page-eyebrow"><%= link_to "Periodicals", periodicals_path %></p>
+        <h1 class="page-title"><%= work_title(@periodical.title) %></h1>
+        <% if @periodical.publishers.any? %>
+          <p class="page-lead"><%= [@periodical.publishers.join("; "), @periodical.year_range].compact.join(", ") %></p>
+        <% end %>
+      </div>
+
+      <div class="meta-chip-row illustrations-hero-meta">
+        <span class="meta-chip"><%= pluralize(@periodical.novels.size, "work") %></span>
+        <span class="meta-chip"><%= pluralize(@periodical.editions.size, "issue") %></span>
+        <span class="meta-chip"><%= pluralize(@periodical.illustrations.size, "illustration") %></span>
+      </div>
+    </section>
+
+    <% @periodical.runs.each do |novel, issues| %>
+      <section class="surface-panel illustrations-grid-panel periodical-run">
+        <div class="section-heading">
+          <div>
+            <h2><%= link_to novel_work_title(novel), novel_path(novel) %></h2>
+            <p class="periodical-entry-meta"><%= [issues.first.publication_date, issues.last.publication_date].compact_blank.uniq.join(" – ") %></p>
+          </div>
+        </div>
+
+        <% issues.each do |issue| %>
+          <div class="periodical-issue">
+            <h3 class="periodical-issue-title">
+              <%= linked_edition_title(issue) %>
+              <% if issue.publication_date.present? %><span class="periodical-issue-date"><%= issue.publication_date %></span><% end %>
+            </h3>
+            <% plates = issue.illustrations.sort_by(&:page_sort_key) %>
+            <% if plates.empty? %>
+              <p class="periodical-issue-empty">No illustrations recorded for this issue.</p>
+            <% else %>
+              <div class="illustrations-grid-page">
+                <% plates.each do |illustration| %>
+                  <% image_source = illustration.display_image_source(style: :original) %>
+                  <%= link_to illustration_path(illustration), class: "illustration-card illustration-card--linked" do %>
+                    <div class="illustration-card-image-frame">
+                      <% if image_source.present? %>
+                        <%= image_tag image_source, alt: "#{illustration.page_number.to_s.strip}: #{illustration.name}", loading: "lazy", decoding: "async" %>
+                      <% else %>
+                        <div class="illustration-card-placeholder">No image</div>
+                      <% end %>
+                    </div>
+                    <div class="illustration-card-body">
+                      <p class="illustration-card-kicker"><%= illustration.page_number.to_s.strip %></p>
+                      <h4 class="periodical-card-title"><%= display_illustration_title(illustration) %></h4>
+                      <% if illustration.illustrator %>
+                        <p class="illustration-card-meta"><%= illustration.illustrator.name %></p>
+                      <% end %>
+                    </div>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+</div>

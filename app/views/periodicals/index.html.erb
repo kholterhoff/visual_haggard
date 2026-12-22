@@ -1,0 +1,53 @@
+<% content_for :title, "Periodicals" %>
+<% content_for :description, "The magazines and newspapers that serialized and illustrated H. Rider Haggard's fiction, from The Graphic and the Illustrated London News to the American pulps, each with its works, issues, and illustrations." %>
+<%
+  add_structured_data(
+    "@type" => "CollectionPage",
+    "name" => "Periodicals that serialized H. Rider Haggard's fiction",
+    "description" => page_description,
+    "url" => canonical_url,
+    "isPartOf" => website_reference
+  )
+  add_structured_data(breadcrumb_structured_data([["Home", root_path], ["Illustrations", illustrations_path], ["Periodicals", nil]]))
+  illustration_total = @periodicals.sum { |periodical| periodical.illustrations.size }
+%>
+
+<div class="illustrations-page periodicals-page">
+  <div class="page-shell">
+    <section class="page-hero illustrations-hero">
+      <div>
+        <p class="page-eyebrow">Periodicals</p>
+        <h1 class="page-title">Haggard in the magazines and newspapers.</h1>
+        <p class="page-lead">Much of Haggard's fiction first reached readers in weekly papers and monthly magazines, often with pictures by different artists from the later books. Each periodical below lists the works it printed; follow it to see every illustration by issue.</p>
+      </div>
+
+      <div class="meta-chip-row illustrations-hero-meta">
+        <span class="meta-chip"><%= pluralize(@periodicals.size, "periodical") %></span>
+        <span class="meta-chip"><%= pluralize(illustration_total, "illustration") %></span>
+      </div>
+    </section>
+
+    <section class="surface-panel illustrations-grid-panel periodical-directory">
+      <ol class="periodical-list">
+        <% @periodicals.each do |periodical| %>
+          <li class="periodical-entry">
+            <div class="periodical-entry-heading">
+              <h2><%= link_to work_title(periodical.title), periodical_path(periodical) %></h2>
+              <p class="periodical-entry-meta">
+                <%= [periodical.year_range, periodical.publishers.join("; ").presence].compact.join(" · ") %>
+              </p>
+            </div>
+            <ul class="periodical-works">
+              <% periodical.runs.each do |novel, issues| %>
+                <li>
+                  <%= link_to novel_work_title(novel), novel_path(novel) %>
+                  <span class="periodical-works-count"><%= pluralize(issues.size, "issue") %>, <%= pluralize(issues.sum { |issue| issue.illustrations.size }, "illustration") %></span>
+                </li>
+              <% end %>
+            </ul>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+  </div>
+</div>

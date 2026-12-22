@@ -91,6 +91,7 @@ class StaticSiteExporter
         RouteSpec.new(request_path: illustrations_path, output_path: output_path_for(illustrations_path)),
         RouteSpec.new(request_path: covers_path, output_path: output_path_for(covers_path)),
         RouteSpec.new(request_path: original_illustrations_path, output_path: output_path_for(original_illustrations_path)),
+        RouteSpec.new(request_path: periodicals_path, output_path: output_path_for(periodicals_path)),
         RouteSpec.new(request_path: illustrators_path, output_path: output_path_for(illustrators_path)),
         RouteSpec.new(request_path: engravers_path, output_path: output_path_for(engravers_path)),
         RouteSpec.new(request_path: novels_path, output_path: output_path_for(novels_path))
@@ -121,6 +122,11 @@ class StaticSiteExporter
 
       Illustrator.publicly_visible.order(:id).pluck(:id).each do |id|
         path = illustrator_path(id)
+        specs << RouteSpec.new(request_path: path, output_path: output_path_for(path))
+      end
+
+      Periodical.all.each do |periodical|
+        path = periodical_path(periodical)
         specs << RouteSpec.new(request_path: path, output_path: output_path_for(path))
       end
 
@@ -300,6 +306,7 @@ class StaticSiteExporter
     lines << "- [Illustrators](#{site_url}/illustrators/): The artists who illustrated Haggard's fiction"
     lines << "- [Engravers and Printers](#{site_url}/engravers/): The engravers and process firms who made the printing blocks"
     lines << "- [Illustrations](#{site_url}/illustrations/): Browse individual illustrations"
+    lines << "- [Periodicals](#{site_url}/periodicals/): The magazines and newspapers that serialized and illustrated Haggard's fiction, with their illustrations by issue"
     lines << "- [Covers and Jackets](#{site_url}/covers/): Book and magazine covers, boards, and dust jackets, in publication order"
     lines << "- [Original Artwork](#{site_url}/original_illustrations/): Surviving drawings and paintings behind the printed illustrations"
     lines << "- [Sitemap](#{site_url}/sitemap.xml): Every page in the archive"
