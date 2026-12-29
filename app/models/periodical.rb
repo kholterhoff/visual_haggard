@@ -101,8 +101,10 @@ class Periodical
     editions.flat_map { |edition| edition.illustrations.sort_by(&:page_sort_key) }
   end
 
+  # Each publisher with its city: "Harper & Brothers, New York".
   def publishers
-    editions.map { |edition| edition.publisher.to_s.squish }.compact_blank.uniq
+    editions.map { |edition| [edition.publisher, edition.publication_city].map { |part| part.to_s.squish }.compact_blank.join(", ") }
+            .compact_blank.uniq
   end
 
   # The dates a work ran in this periodical, from its first issue to its
