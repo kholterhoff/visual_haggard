@@ -18,6 +18,10 @@ class ApplicationHelperTest < ActionView::TestCase
     assert_includes result, " in 2020."
   end
 
+  test "linked_source links a site credited by name to its www address" do
+    assert_equal %(<a href="https://www.southafricabooks.com">southafricabooks.com</a>), linked_source("southafricabooks.com")
+  end
+
   test "linked_source keeps trailing punctuation out of the link" do
     result = linked_source("See https://example.com/page.")
 

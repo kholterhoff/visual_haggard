@@ -171,7 +171,7 @@
 
           <% if @illustration.credit_source.present? %>
             <dt>Source</dt>
-            <dd><%= @illustration.credit_source %></dd>
+            <dd><%= linked_source(@illustration.credit_source) %></dd>
           <% end %>
 
           <% if @illustration.description.present? %>

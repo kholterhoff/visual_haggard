@@ -130,7 +130,7 @@
           <% if credit_sources.any? %>
             <dt><%= credit_sources.many? ? "Sources" : "Source" %></dt>
             <% credit_sources.each do |credit_source| %>
-              <dd><%= credit_source %></dd>
+              <dd><%= linked_source(credit_source) %></dd>
             <% end %>
           <% end %>
         </dl>

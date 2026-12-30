@@ -30,12 +30,21 @@ module ApplicationHelper
     end
   end
 
+  # Collectors credited by the name of their website. The "www" address is
+  # deliberate: the bare southafricabooks.com address does not load.
+  SOURCE_SITE_URLS = {
+    "southafricabooks.com" => "https://www.southafricabooks.com"
+  }.freeze
+
   # Renders a free-text source/citation field with working hyperlinks. Bare
   # URLs in the text become links automatically; a hand-written
   # <a href="...">label</a> tag is honored for custom link text. All other
   # markup is stripped so unsafe HTML can't reach the public site.
   def linked_source(text)
     return if text.blank?
+
+    site_url = SOURCE_SITE_URLS[text.strip.downcase]
+    return link_to(text.strip, site_url) if site_url
 
     sanitized = sanitize(text, tags: %w[a], attributes: %w[href])
     return sanitized if sanitized.include?("<a")
