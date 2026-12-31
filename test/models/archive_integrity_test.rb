@@ -215,6 +215,22 @@ class ArchiveIntegrityTest < ActiveSupport::TestCase
     assert_not_includes entries.map { |entry| entry[:edition].id }, seventh.id
   end
 
+  test "novel showcase carousel falls back to a spread of illustrations when there is no cover" do
+    novel = Novel.create!(name: "Coverless Story", work_type: "short_story")
+    edition = novel.editions.create!(name: "Magazine", publication_date: "1913")
+    plates = (1..9).map do |number|
+      edition.illustrations.create!(name: "Plate #{number}", page_number: "p. #{number}", image_url: "https://example.com/plate-#{number}.jpg")
+    end
+
+    entries = novel.showcase_carousel_entries
+
+    assert_empty novel.cover_carousel_entries
+    assert_equal plates.values_at(0, 2, 4, 6, 8).map(&:id), entries.map { |entry| entry[:illustration].id }
+
+    edition.update!(cover_url: "https://example.com/cover.jpg")
+    assert_equal ["https://example.com/cover.jpg"], Novel.find(novel.id).showcase_carousel_entries.map { |entry| entry[:source] }
+  end
+
   test "publication date parsing supports plain years, uncertain years, and circa years" do
     novel = Novel.create!(name: "Timeline Parsing Novel")
     plain_year = novel.editions.create!(name: "Plain year edition", publication_date: "1978")

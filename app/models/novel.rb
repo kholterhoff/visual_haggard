@@ -113,6 +113,15 @@ class Novel < ApplicationRecord
       .first(limit)
   end
 
+  # Covers and dust jackets when the work has any; otherwise a spread of its
+  # illustrations, since short stories rarely had a cover of their own.
+  def showcase_carousel_entries(style: :original, limit: 5)
+    cover_entries = cover_carousel_entries(style:, limit:)
+    return cover_entries if cover_entries.any?
+
+    illustration_carousel_entries(style:, limit:)
+  end
+
   def long_title
     name.to_s
   end
@@ -154,6 +163,19 @@ class Novel < ApplicationRecord
 
   def editions_for_cover_carousel
     visible_editions.to_a
+  end
+
+  def illustration_carousel_entries(style:, limit:)
+    entries = visible_editions.to_a.sort_by(&:publication_sort_key).flat_map do |edition|
+      edition.ordered_illustrations.filter_map do |illustration|
+        source = illustration.display_image_source(style:)
+        { edition:, illustration:, source:, entry_type: :illustration } if source.present?
+      end
+    end
+    return entries if entries.size <= limit
+    return entries.first(limit) if limit < 2
+
+    Array.new(limit) { |index| entries[(index * (entries.size - 1) / (limit - 1).to_f).round] }
   end
 
   def lead_illustrations_preloaded?

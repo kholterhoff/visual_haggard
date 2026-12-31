@@ -33,11 +33,26 @@
     .select(&:illustrator)
     .group_by(&:illustrator)
     .sort_by { |illustrator, _| illustrator.directory_sort_key }
-  cover_entries = @novel.cover_carousel_entries(style: :original, limit: 5)
+  cover_entries = @novel.showcase_carousel_entries(style: :original, limit: 5)
+  carousel_subject = cover_entries.first&.dig(:entry_type) == :illustration ? "Illustration" : "Cover and dust jacket"
   hero_cover_source = cover_entries.first&.dig(:source) || @novel.display_cover_source(style: :original)
   novel_cover_carousel_entries = cover_entries.map do |entry|
     edition = entry[:edition]
     illustration = entry[:illustration]
+
+    if entry[:entry_type] == :illustration
+      illustration_title = illustration.name.presence || "Untitled illustration"
+      next {
+        source: entry[:source],
+        path: illustration_path(illustration),
+        alt: illustration.name.presence || "Illustration from #{@novel.name}",
+        eyebrow: illustration.page_number.to_s.strip.sub(/\A(?=(?:\d+|[ivxlc]+)\z)/i, "Page ").presence || "Illustration",
+        title: illustration_title,
+        meta: [edition.display_title, edition.publication_citation.presence].compact.join(" · "),
+        dot_label: illustration_title
+      }
+    end
+
     cover_label = illustration&.page_number.presence || (illustration.present? ? "Dust jacket" : "Cover")
 
     {
@@ -80,8 +95,8 @@
       <div class="hero-image hero-image--carousel">
         <%= render "shared/archive_cover_carousel",
           entries: novel_cover_carousel_entries,
-          aria_label: "Cover and dust jacket carousel for #{@novel.name}",
-          empty_message: "No cover or dust jacket is currently available for this work." %>
+          aria_label: "#{carousel_subject} carousel for #{@novel.name}",
+          empty_message: "No image is currently available for this work." %>
       </div>
 
       <div class="hero-content">
