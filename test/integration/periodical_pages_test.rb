@@ -27,4 +27,27 @@ class PeriodicalPagesTest < ActionDispatch::IntegrationTest
     get periodical_path("not-a-periodical")
     assert_response :not_found
   end
+  test "newspapers and magazines from the southafricabooks.com serials have pages of their own" do
+    novel = Novel.create!(name: "Newspaper Novel")
+    novel.editions.create!(name: "American Boy, vol. 106, no. 10", publication_date: "October 1932")
+    novel.editions.create!(name: "San Francisco Examiner", container_type: "periodical", container_title: "San Francisco Examiner", publication_date: "23 March 1919")
+    novel.editions.create!(name: "Cassell's Magazine of Fiction", publication_date: "March - October 1919")
+
+    %w[american-boy san-francisco-examiner cassells-magazine-of-fiction].each do |slug|
+      get periodical_path(slug)
+      assert_response :success
+    end
+    get periodical_path("cassells-magazine")
+    assert_response :not_found
+  end
+
+  test "a run ending in an undated group of issues reads as one span of dates" do
+    issue = Struct.new(:publication_date)
+    span = ->(*dates) { Periodical.date_span(dates.map { |date| issue.new(date) }) }
+
+    assert_equal "July 1919 – March 1920", span["July 1919", "August 1919 - March 1920"]
+    assert_equal "March – December 1919", span["March - October 1919", "December 1919"]
+    assert_equal "March - October 1919", span["March - October 1919"]
+    assert_equal "7 July – 28 July 1888", span["7 July 1888", "28 July 1888"]
+  end
 end

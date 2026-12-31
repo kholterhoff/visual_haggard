@@ -6,23 +6,36 @@
 # Newnes' Sixpenny Novels never appear here.
 class Periodical
   TITLES = [
+    "Adventure",
+    "American Boy",
     "Arrowsmith’s Christmas Annual",
     "Atalanta Magazine",
+    "Boston Sunday Advertiser",
     "Boston Sunday Post",
     "Cassell's Magazine",
+    "Cassell's Magazine of Fiction",
     "Dawn of the Day",
     "Famous Fantastic Mysteries",
     "Harper's New Monthly Magazine",
     "Harper's Weekly",
+    "Harry Furniss's Christmas Annual",
     "Hutchinson's Magazine",
     "Hutchinson's Story Magazine",
     "Illustrated London News",
+    "Los Angeles Sunday Times",
     "New Story Magazine",
+    "Pears' Annual",
     "Pearson's Magazine",
+    "Pittsburgh Sunday Post",
+    "San Francisco Chronicle",
+    "San Francisco Examiner",
     "St. Louis Post-Dispatch",
+    "Sunday Leader Magazine",
+    "The African Review",
     "The Graphic",
     "The Idler",
     "The Lady's Realm",
+    "The Longbow",
     "The New York Herald",
     "The Nugget Weekly",
     "The Pall Mall Magazine",
@@ -31,7 +44,9 @@ class Periodical
     "The Red Magazine",
     "The Sandusky Register",
     "The Strand Magazine",
-    "The Windsor Magazine"
+    "The Sunday Inter Ocean",
+    "The Windsor Magazine",
+    "The World"
   ].freeze
 
   attr_reader :title, :editions
@@ -112,6 +127,13 @@ class Periodical
   def self.date_span(issues)
     first, last = [issues.first, issues.last].map { |issue| issue.publication_date.to_s.squish }
     return first.presence || last.presence if first.blank? || last.blank? || first == last
+
+    # An issue date can itself be a range ("August 1919 - March 1920").
+    range = /\s+[-–]\s+/
+    first_year = first[/\d{4}\z/]
+    first = first.split(range).first
+    first = "#{first} #{first_year}" if first_year && !first.match?(/\d{4}\z/)
+    last = last.split(range).last
 
     first_year = first[/\d{4}\z/]
     first = first.delete_suffix(first_year).strip if first_year && first_year == last[/\d{4}\z/]
