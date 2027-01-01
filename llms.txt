@@ -1,6 +1,6 @@
 # Visual Haggard: The Illustration Archive
 
-> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2351 illustrations from 647 editions of 65 works by 78 illustrators.
+> A scholarly digital archive, edited by Kate Holterhoff, that collects and curates the illustrations from H. Rider Haggard's (1856–1925) novels in their serialized periodical and book editions. It currently holds 2485 illustrations from 692 editions of 67 works by 87 illustrators.
 
 Each illustration page records its artist, edition, page number, publication date, publisher, publication city, and image source, and links to its novel, edition, and illustrator pages. Many illustrations also link to digitized copies of the text on Google Books, Project Gutenberg, or the Internet Archive.
 
@@ -29,6 +29,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Allan and the Ice Gods](https://www.visualhaggard.org/novels/66/): novel by H. Rider Haggard
 - [Allan's Wife](https://www.visualhaggard.org/novels/28/): novel by H. Rider Haggard
 - [Ayesha](https://www.visualhaggard.org/novels/35/): novel by H. Rider Haggard
+- [Barbara Who Came Back](https://www.visualhaggard.org/novels/7/): short story by H. Rider Haggard
 - [Beatrice](https://www.visualhaggard.org/novels/56/): novel by H. Rider Haggard
 - [Belshazzar](https://www.visualhaggard.org/novels/65/): novel by H. Rider Haggard
 - [Benita [The Spirit of Bambatse]](https://www.visualhaggard.org/novels/1/): novel by H. Rider Haggard
@@ -60,6 +61,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Mr. Meeson's Will](https://www.visualhaggard.org/novels/55/): novel by H. Rider Haggard
 - [My First Book](https://www.visualhaggard.org/novels/71/): novel by H. Rider Haggard
 - [Nada the Lily](https://www.visualhaggard.org/novels/13/): novel by H. Rider Haggard
+- [Only a Dream [A Wedding Gift]](https://www.visualhaggard.org/novels/5/): short story by H. Rider Haggard
 - [Pearl-Maiden: A Tale of the Fall of Jerusalem](https://www.visualhaggard.org/novels/18/): novel by H. Rider Haggard
 - [Queen Of The Dawn](https://www.visualhaggard.org/novels/62/): novel by H. Rider Haggard
 - [Queen Sheba's Ring](https://www.visualhaggard.org/novels/10/): novel by H. Rider Haggard
@@ -93,12 +95,15 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 
 - [A. C. Michael](https://www.visualhaggard.org/illustrators/6/)
 - [A. E. Jackson](https://www.visualhaggard.org/illustrators/37/)
+- [Adolf Wald](https://www.visualhaggard.org/illustrators/85/)
 - [Albert Morrow](https://www.visualhaggard.org/illustrators/7/)
 - [Alec Ball](https://www.visualhaggard.org/illustrators/52/)
+- [Alexandre de Bar](https://www.visualhaggard.org/illustrators/86/)
 - [Amy Sawyer](https://www.visualhaggard.org/illustrators/9/)
 - [Amédée Forestier](https://www.visualhaggard.org/illustrators/40/)
 - [António Carneiro](https://www.visualhaggard.org/illustrators/44/)
 - [Arthur Layard](https://www.visualhaggard.org/illustrators/8/)
+- [August Groh](https://www.visualhaggard.org/illustrators/84/)
 - [Byam Shaw](https://www.visualhaggard.org/illustrators/10/)
 - [C. Whymper](https://www.visualhaggard.org/illustrators/11/)
 - [Charles Kerr](https://www.visualhaggard.org/illustrators/3/)
@@ -116,21 +121,25 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Esteban Maroto](https://www.visualhaggard.org/illustrators/73/)
 - [F. H. Townsend](https://www.visualhaggard.org/illustrators/17/)
 - [F. S. Wilson](https://www.visualhaggard.org/illustrators/19/)
+- [Francis](https://www.visualhaggard.org/illustrators/87/)
 - [Frank T. Merrill](https://www.visualhaggard.org/illustrators/18/)
 - [François Batet](https://www.visualhaggard.org/illustrators/57/)
 - [Frederick Parker](https://www.visualhaggard.org/illustrators/78/)
 - [G. Montbard](https://www.visualhaggard.org/illustrators/41/)
 - [G. P. Jacomb-Hood](https://www.visualhaggard.org/illustrators/20/)
 - [Geoffrey Whittam](https://www.visualhaggard.org/illustrators/50/)
+- [Gilbert Holiday](https://www.visualhaggard.org/illustrators/82/)
 - [Gordon Browne](https://www.visualhaggard.org/illustrators/21/)
 - [H. M. Brock](https://www.visualhaggard.org/illustrators/22/)
 - [H. R. Millar](https://www.visualhaggard.org/illustrators/23/)
 - [H. Rider Haggard](https://www.visualhaggard.org/illustrators/24/)
 - [Hamilton King](https://www.visualhaggard.org/illustrators/56/)
+- [Harry Furniss](https://www.visualhaggard.org/illustrators/83/)
 - [Henri Dochy](https://www.visualhaggard.org/illustrators/76/)
 - [Henry French](https://www.visualhaggard.org/illustrators/25/)
 - [Heywood Hardy](https://www.visualhaggard.org/illustrators/47/)
 - [Hookway Cowles](https://www.visualhaggard.org/illustrators/51/)
+- [Howard Chandler Christy](https://www.visualhaggard.org/illustrators/81/)
 - [J. R. Skelton](https://www.visualhaggard.org/illustrators/26/)
 - [Jack Matthew](https://www.visualhaggard.org/illustrators/49/)
 - [John L. Bennett](https://www.visualhaggard.org/illustrators/74/)
@@ -141,6 +150,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Laslett John Pott](https://www.visualhaggard.org/illustrators/53/)
 - [Lawrence Sterne Stevens](https://www.visualhaggard.org/illustrators/38/)
 - [Lee-Bradford](https://www.visualhaggard.org/illustrators/36/)
+- [Manning deV. Lee](https://www.visualhaggard.org/illustrators/79/)
 - [Martin](https://www.visualhaggard.org/illustrators/71/)
 - [Maurice Greiffenhagen](https://www.visualhaggard.org/illustrators/4/)
 - [McEvoy](https://www.visualhaggard.org/illustrators/72/)
@@ -163,6 +173,7 @@ Holterhoff, Kate, ed. *Visual Haggard: The Illustration Archive*. https://www.vi
 - [Unknown](https://www.visualhaggard.org/illustrators/33/)
 - [Vincent Aderente](https://www.visualhaggard.org/illustrators/63/)
 - [Virgil Finlay](https://www.visualhaggard.org/illustrators/69/)
+- [W. F. Soare](https://www.visualhaggard.org/illustrators/80/)
 - [W. S. Stacey](https://www.visualhaggard.org/illustrators/48/)
 - [W.T. Horton](https://www.visualhaggard.org/illustrators/35/)
 - [Walter Paget](https://www.visualhaggard.org/illustrators/34/)
